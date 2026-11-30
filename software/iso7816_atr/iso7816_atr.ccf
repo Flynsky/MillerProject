@@ -1,0 +1,7 @@
+# ISO7816 ATR-Test, MillerV1. Signalweg laut Schaltplan: FPGA EA-Bank -> TXB0108 (U6) -> J2
+Pin_in  "clk10"   Loc = "IO_SB_A8";  # CLK0, 10-MHz-Oszillator (wie blinking-led-bit-source)
+Pin_out "led"     Loc = "IO_SB_B6";  # FPGA_LED (wie blinking-led-bit-source)
+Pin_out "iso_rst" Loc = "IO_EA_A4";  # TXB0108 A1 -> B1 ISO_RST
+Pin_out "iso_clk" Loc = "IO_EA_B4";  # TXB0108 A2 -> B2 ISO_CLK
+Pin_in  "iso_io"  Loc = "IO_EA_A5";  # TXB0108 A3 -> B3 ISO_IO (nur lesen)
+# EA_B7 / EA_A7 (Klassenwahl) bewusst nicht belegt: U16/U18 in Rev 1 nicht bestueckt (errata E-T3)
