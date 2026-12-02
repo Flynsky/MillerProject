@@ -5461,8 +5461,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5480,14 +5479,13 @@
 			)
 		)
 	)
-	(global_label "GPIO4"
+	(global_label "IBEX_~{RESET}"
 		(shape input)
 		(at 153.67 66.04 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5511,8 +5509,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5536,8 +5533,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5561,8 +5557,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5586,8 +5581,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5611,8 +5605,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5630,14 +5623,13 @@
 			)
 		)
 	)
-	(global_label "GPIO1"
+	(global_label "IBEX_~{TCK}"
 		(shape input)
 		(at 153.67 58.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5661,8 +5653,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5686,8 +5677,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5711,8 +5701,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5736,8 +5725,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5761,8 +5749,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5786,8 +5773,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5811,8 +5797,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5836,8 +5821,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5861,8 +5845,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5880,14 +5863,13 @@
 			)
 		)
 	)
-	(global_label "GPIO3"
+	(global_label "IBEX_~{TDI}"
 		(shape input)
 		(at 153.67 63.5 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5911,8 +5893,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5930,20 +5911,19 @@
 			)
 		)
 	)
-	(global_label "GPIO2"
+	(global_label "IBEX_~{TDO}"
 		(shape input)
 		(at 153.67 60.96 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
 		(uuid "7514ca7b-1c46-43b1-a243-1681f4042d51")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 164.0734 60.96 0)
+			(at 164.77 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5961,8 +5941,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -5986,8 +5965,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6011,8 +5989,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6036,8 +6013,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6061,8 +6037,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6086,8 +6061,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6111,8 +6085,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6136,8 +6109,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6161,8 +6133,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6180,14 +6151,13 @@
 			)
 		)
 	)
-	(global_label "GPIO0"
+	(global_label "IBEX_~{TMS}"
 		(shape input)
 		(at 153.67 55.88 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6211,8 +6181,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6236,8 +6205,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6261,8 +6229,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6286,8 +6253,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6311,8 +6277,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6336,8 +6301,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6361,8 +6325,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6386,8 +6349,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6411,8 +6373,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -6436,8 +6397,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify right)
 		)
@@ -6461,8 +6421,7 @@
 		(fields_autoplaced yes)
 		(effects
 			(font
-				(size 1.524 1.524)
-				(thickness 0.1905)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
@@ -10266,28 +10225,6 @@
 				)
 			)
 		)
-		(property private "KLC_S3.3" "The rectangle is not a symbol body but a graphical element"
-			(at 77.47 132.08 0)
-			(hide yes)
-			(show_name yes)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property private "KLC_S4.1" "Some pins are on 50mil grid to make the symbol small"
-			(at 77.47 134.62 0)
-			(hide yes)
-			(show_name yes)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Value 2M" ""
 			(at 77.47 119.38 0)
 			(hide yes)
@@ -10380,28 +10317,6 @@
 			(at 127 93.98 0)
 			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property private "KLC_S4.2_DVDD" "Not a standalone power converter; internal on-chip voltage regulator for digital core supply; DVDD is the digital core power supply, should be placed next to voltage regulator output."
-			(at 127 96.52 0)
-			(hide yes)
-			(show_name yes)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property private "KLC_S4.2_VREG_VOUT" "Should be placed next to DVDD."
-			(at 127 96.52 0)
-			(hide yes)
-			(show_name yes)
 			(do_not_autoplace no)
 			(effects
 				(font

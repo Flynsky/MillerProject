@@ -61,11 +61,11 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.2032,
+          "min_clearance": 0.25,
           "min_island_area": 10.0,
           "min_thickness": 0.127,
           "pad_connection": 1,
-          "remove_islands": 0,
+          "remove_islands": 1,
           "thermal_relief_gap": 0.508,
           "thermal_relief_spoke_width": 1.016
         }
@@ -166,7 +166,7 @@
         "min_silk_clearance": 0.0508,
         "min_text_height": 0.762,
         "min_text_thickness": 0.1905,
-        "min_through_hole_diameter": 0.3,
+        "min_through_hole_diameter": 0.25,
         "min_track_width": 0.125,
         "min_via_annular_width": 0.075,
         "min_via_diameter": 0.45,
@@ -573,60 +573,6 @@
         "via_diameter": 0.45,
         "via_drill": 0.3,
         "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.11176,
-        "diff_pair_gap": 0.254,
-        "diff_pair_width": 0.508,
-        "line_style": 0,
-        "microvia_diameter": 0.45,
-        "microvia_drill": 0.3,
-        "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgb(204, 102, 0)",
-        "track_width": 0.508,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.3,
-        "wire_width": 12
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.127,
-        "diff_pair_gap": 0.127,
-        "diff_pair_width": 0.127,
-        "line_style": 0,
-        "microvia_diameter": 0.45,
-        "microvia_drill": 0.3,
-        "name": "Zdiff=100R",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgb(132, 0, 132)",
-        "track_width": 0.127,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.127,
-        "diff_pair_gap": 0.127,
-        "diff_pair_width": 0.1651,
-        "line_style": 0,
-        "microvia_diameter": 0.45,
-        "microvia_drill": 0.3,
-        "name": "Zdiff=90R",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
-        "schematic_color": "rgb(194, 0, 0)",
-        "track_width": 0.1651,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.3,
-        "wire_width": 6
       }
     ],
     "meta": {
@@ -634,25 +580,18 @@
     },
     "net_chain_classes": {},
     "net_colors": {
-      "+1V8": "rgb(255, 12, 210)",
-      "+2V5": "rgb(203, 11, 255)",
-      "+3V3": "rgb(255, 47, 235)",
-      "+5V": "rgb(255, 0, 240)",
-      "/DirtyJtag/+1V1": "rgb(94, 255, 15)",
-      "/Power/VDD_PLL": "rgb(0, 73, 255)",
-      "/Power/VDD_SER": "rgb(22, 17, 255)",
-      "/Power/VDD_SER_PLL": "rgb(1, 4, 255)",
-      "GND": "rgb(18, 255, 146)",
-      "VDD_CORE": "rgb(254, 255, 2)"
+      "+1V8": "rgb(171, 0, 255)",
+      "+2V5": "rgb(255, 0, 250)",
+      "VDD_CORE": "rgb(255, 222, 12)"
     },
     "netclass_assignments": {},
     "netclass_patterns": [
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "+3V3"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "+5V"
       },
       {
@@ -732,11 +671,11 @@
         "pattern": "/BUZZER"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/CK+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/CK-"
       },
       {
@@ -748,11 +687,11 @@
         "pattern": "/CSn"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/D+"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/D-"
       },
       {
@@ -760,11 +699,11 @@
         "pattern": "/D0"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/D0+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/D0-"
       },
       {
@@ -772,11 +711,11 @@
         "pattern": "/D1"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/D1+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/D1-"
       },
       {
@@ -784,11 +723,11 @@
         "pattern": "/D2"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/D2+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/D2-"
       },
       {
@@ -812,11 +751,11 @@
         "pattern": "/D7"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/D_N"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/D_P"
       },
       {
@@ -908,35 +847,35 @@
         "pattern": "/GPIO9\\OE2#"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_CK+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_CK-"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_D0+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_D0-"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_D1+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_D1-"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_D2+"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/HDMI_D2-"
       },
       {
@@ -1000,11 +939,11 @@
         "pattern": "/SYNC"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/USB_D+"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/USB_D-"
       },
       {
@@ -1016,7 +955,7 @@
         "pattern": "/~{BOOTSEL}"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "GND"
       },
       {
@@ -1172,72 +1111,100 @@
         "pattern": "Net-(USB-PWR1-PadB8)"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "+2V5"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "+1V8"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "+1V2"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "VDD_CORE"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "/VDD_PLL"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "/VDD_SER_PLL"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "/VDD_SER"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "VDD_NA"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "VDD_NB"
       },
       {
-        "netclass": "Power",
+        "netclass": "Default",
         "pattern": "VDD_EB"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/SER_CLK_N"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/SER_CLK_P"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/SER_TX_N"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/SER_TX_P"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/SER_RX_N"
       },
       {
-        "netclass": "Zdiff=100R",
+        "netclass": "Default",
         "pattern": "/SER_RX_P"
       },
       {
-        "netclass": "Zdiff=90R",
+        "netclass": "Default",
         "pattern": "/USB_D(+ 2|- 2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Extern13"
       }
     ]
   },
@@ -1256,7 +1223,7 @@
       "svg": "",
       "vrml": ""
     },
-    "page_layout_descr_file": "/home/penko/Desktop/SVN_Checkout/important_DOCs/KiCad-New_Page_Layouts/A4-Landscape-2.kicad_wks"
+    "page_layout_descr_file": ""
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -1532,7 +1499,7 @@
         "uuid": "284a97db-b878-4d19-9282-298636eac808"
       }
     ],
-    "used_designators": "#FLG1-9,#PWR1-207,#PWR215,#PWR240-263,+1V1-2,+2V1,+3V1,BANK_MISC1,C1-105,C132-145,CFG_DONE1,CFG_DONE_LED1,CFG_FAIL1,CFG_FAILED_LED1,CFG_SET1,CLK0_EN1,CR1,D1-3,FPGA_BUT1-2,FPGA_LED1,FPGA_RST1-3,IC1,J1-3,JP1-2,JTAG_LED1,JUMP_CAP1-2,L1-13,MH1-4,PWR_LED1,Q1-2,R1-91,RM1-5,RP\\-BOOT1-2,RP\\-RST1,SW1,TRST1,U1-16,USB\\-C1-3,VDD_CORE1,VDD_CORE_E1,VDD_CORE_SET1,Y1",
+    "used_designators": "#FLG1-9,#PWR1-207,#PWR215,#PWR240-263,+1V1-2,+2V1,+3V1,BANK_MISC1,C1-105,C132-145,CFG_DONE1,CFG_DONE_LED1,CFG_FAIL1,CFG_FAILED_LED1,CFG_SET1,CLK0_EN1,CR1,D1-3,FPGA_BUT1-2,FPGA_LED1,FPGA_RST1-3,IC1,J1-4,JP1-2,JTAG_LED1,JUMP_CAP1-2,L1-13,MH1-4,PWR_LED1-2,Q1-2,R1-91,RM1-5,RP\\-BOOT1-2,RP\\-RST1,SW1,TRST1,U1-16,USB\\-C1-3,VDD_CORE1,VDD_CORE_E1,VDD_CORE_SET1,Y1",
     "variants": []
   },
   "sheets": [
