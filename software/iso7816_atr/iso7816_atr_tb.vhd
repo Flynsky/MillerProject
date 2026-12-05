@@ -62,7 +62,7 @@ begin
     card_d : process
     begin
         wait until rst_d = '1';
-        assert led_d = '0' report "LED vor dem ATR an" severity failure;
+        assert led_d = '1' report "LED vor dem ATR an (low-aktiv)" severity failure;
         wait for 3 * ETU;
         send_direct(io_d, x"3B");
         send_direct(io_d, x"03");               -- Paritaetsbit 0: darf keinen Fehlstart ausloesen
@@ -93,8 +93,8 @@ begin
         end loop;
         wait for 3 * ETU;
         assert mon_valid = '0' report "zusaetzliches Zeichen empfangen" severity failure;
-        assert led_d = '1' report "LED direct convention aus" severity failure;
-        assert led_i = '1' report "LED inverse convention aus" severity failure;
+        assert led_d = '0' report "LED direct convention aus (low-aktiv)" severity failure;
+        assert led_i = '0' report "LED inverse convention aus (low-aktiv)" severity failure;
         report "TB PASSED";
         done <= true;
         wait;

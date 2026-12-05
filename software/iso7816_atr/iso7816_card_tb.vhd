@@ -64,7 +64,7 @@ begin
                 assert mon_par = '1' report "Paritaet falsch" severity failure;
             end loop;
             wait for 5 * 372 * T_CLK;
-            assert led = '1' report "LED nach ATR aus" severity failure;
+            assert led = '0' report "LED nach ATR aus (low-aktiv)" severity failure;
             assert io_x = '1' report "I/O nach ATR nicht losgelassen" severity failure;
         end loop;
         report "TB PASSED";

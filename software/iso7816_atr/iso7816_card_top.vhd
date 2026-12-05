@@ -14,7 +14,7 @@ entity iso7816_card_top is
         iso_clk : in    std_logic;     -- Kartentakt vom Leser
         iso_rst : in    std_logic;     -- Reset vom Leser, low aktiv
         iso_io  : inout std_logic;     -- Open-Drain
-        led     : out   std_logic      -- ATR komplett gesendet
+        led     : out   std_logic      -- low = LED an = ATR komplett gesendet
     );
 end entity;
 
@@ -91,5 +91,5 @@ begin
     end process;
 
     iso_io <= '0' when pull_lo = '1' else 'Z';
-    led    <= sent;
+    led    <= not sent;                -- FPGA_LED ist low-aktiv (Kathode am FPGA-Pin, R25)
 end architecture;

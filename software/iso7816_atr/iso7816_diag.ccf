@@ -1,0 +1,10 @@
+# ISO7816 Kartenmodus mit Diagnose-UART, MillerV1.
+# UART-Richtung wie RIGSoC (constraints/pin_constraints.ccf): FPGA TX = T9, FPGA RX = R9 (hier unbenutzt).
+# Achtung: software/LAB_GUIDE.md nennt die Richtung vertauscht.
+Pin_in    "clk10"   Loc = "IO_SB_A8" | SCHMITT_TRIGGER=true;  # CLK0 (N14), 10-MHz-Oszillator
+Pin_out   "uart_tx" Loc = "IO_SA_B6";                         # T9 -> RP2040 GPIO13 (UART0 RX) -> COM-Port
+Pin_out   "led"     Loc = "IO_SB_B6";                         # FPGA_LED (P15), low-aktiv
+# Ohne Leser ist die B-Seite des TXB0108 unversorgt; Pull-downs halten CLK/RST definiert auf 0.
+Pin_in    "iso_rst" Loc = "IO_EA_A4" | PULLDOWN=true;
+Pin_in    "iso_clk" Loc = "IO_EA_B4" | PULLDOWN=true | SCHMITT_TRIGGER=true;
+Pin_inout "iso_io"  Loc = "IO_EA_A5";

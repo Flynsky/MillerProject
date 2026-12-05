@@ -1,6 +1,6 @@
 -- iso7816_atr_top.vhd: Aktivierung einer ISO7816-Karte und Empfang des ATR auf MillerV1.
 -- Ablauf nach Konfiguration: RST low, CLK an, nach RST_LOW_CLKS Kartentakten RST high, ATR empfangen.
--- led = 1, sobald das erste Byte ein gueltiges TS ist (x"3B" direct, x"03" = x"3F" inverse convention).
+-- LED an (Pin low), sobald das erste Byte ein gueltiges TS ist (x"3B" direct, x"03" = x"3F" inverse convention).
 -- Kartenversorgung (Netz ISO) muss vorher anliegen: U16/U18 sind in Rev 1 nicht bestueckt (errata E-T3).
 library ieee;
 use ieee.std_logic_1164.all;
@@ -15,7 +15,7 @@ entity iso7816_atr_top is
         iso_clk  : out std_logic;
         iso_rst  : out std_logic;
         iso_io   : in  std_logic;          -- nur Eingang: FPGA treibt die Open-Drain-Leitung nie
-        led      : out std_logic           -- gueltiges TS empfangen
+        led      : out std_logic           -- low = LED an = gueltiges TS empfangen
     );
 end entity;
 
@@ -77,5 +77,5 @@ begin
             end if;
         end if;
     end process;
-    led <= ts_ok;
+    led <= not ts_ok;                  -- FPGA_LED ist low-aktiv (Kathode am FPGA-Pin, R25)
 end architecture;

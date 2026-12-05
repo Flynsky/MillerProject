@@ -1,6 +1,6 @@
 # ISO7816 Kartenmodus, MillerV1: der Leser treibt CLK und RST, das FPGA antwortet auf IO.
 # Signalweg: Leser -> J2 -> TXB0108 (U6, B-Seite = Netz ISO = VCC vom Leser) -> FPGA EA-Bank
-Pin_in    "iso_rst" Loc = "IO_EA_A4";  # TXB0108 B1 ISO_RST -> A1
-Pin_in    "iso_clk" Loc = "IO_EA_B4";  # TXB0108 B2 ISO_CLK -> A2; kein dedizierter Taktpin, nextpnr muss ihn ins Taktnetz routen
+Pin_in    "iso_rst" Loc = "IO_EA_A4" | PULLDOWN=true;  # TXB0108 B1 ISO_RST -> A1
+Pin_in    "iso_clk" Loc = "IO_EA_B4" | PULLDOWN=true | SCHMITT_TRIGGER=true;  # TXB0108 B2 ISO_CLK -> A2; kein dedizierter Taktpin, nextpnr muss ihn ins Taktnetz routen
 Pin_inout "iso_io"  Loc = "IO_EA_A5";  # TXB0108 A3 <-> B3 ISO_IO, Open-Drain (nur 0 oder Z)
-Pin_out   "led"     Loc = "IO_SB_B6";  # FPGA_LED: ATR gesendet
+Pin_out   "led"     Loc = "IO_SB_B6";  # FPGA_LED (P15), low-aktiv: an = ATR gesendet
