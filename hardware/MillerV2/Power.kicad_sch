@@ -11269,7 +11269,7 @@
 	)
 	(text "Needed only for RAM"
 		(exclude_from_sim no)
-		(at 92.202 45.466 0)
+		(at 90.678 44.704 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11346,6 +11346,18 @@
 			(justify right bottom)
 		)
 		(uuid "5cc27828-c58a-425c-9180-361cdc5d7604")
+	)
+	(text "LDO controls ADJ\nto Vout-1.242V"
+		(exclude_from_sim no)
+		(at 114.046 42.926 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+				(color 255 153 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5edb758d-2741-414f-ba82-b5868e7b0c88")
 	)
 	(text "Voltage Converters Miscelanious"
 		(exclude_from_sim no)
@@ -11596,7 +11608,7 @@
 		(uuid "20e83251-cf35-4d79-bcf0-40a1f6d7a860")
 	)
 	(junction
-		(at 63.754 45.72)
+		(at 63.5 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "214a62a5-002c-46ab-92a7-017deeb6493f")
@@ -11656,7 +11668,7 @@
 		(uuid "337998f6-8671-4561-bc57-1499e38212eb")
 	)
 	(junction
-		(at 65.024 53.34)
+		(at 64.77 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "337a3c0d-a1a2-400b-9c0a-b533093e7008")
@@ -11728,7 +11740,7 @@
 		(uuid "44583625-14a9-458f-992a-9a44c6389ea1")
 	)
 	(junction
-		(at 24.13 34.29)
+		(at 22.86 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "44fe8c2f-e659-4c70-b377-dc8fa5e25d27")
@@ -12026,6 +12038,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9bcc2add-3a85-4c33-bc11-73741bcfd2c6")
+	)
+	(junction
+		(at 25.4 34.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9e527f86-f252-49df-b764-9d2ab52c4acf")
 	)
 	(junction
 		(at 173.99 74.93)
@@ -13053,7 +13071,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.754 53.34) (xy 63.754 52.07)
+			(xy 63.5 53.34) (xy 63.5 52.07)
 		)
 		(stroke
 			(width 0)
@@ -13213,7 +13231,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 33.02) (xy 24.13 34.29)
+			(xy 22.86 33.02) (xy 22.86 34.29)
 		)
 		(stroke
 			(width 0)
@@ -13313,7 +13331,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.294 45.72) (xy 66.294 46.99)
+			(xy 66.04 45.72) (xy 66.04 46.99)
 		)
 		(stroke
 			(width 0)
@@ -13393,7 +13411,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 40.64) (xy 24.13 41.91)
+			(xy 25.4 43.18) (xy 25.4 44.45)
 		)
 		(stroke
 			(width 0)
@@ -13673,6 +13691,16 @@
 	)
 	(wire
 		(pts
+			(xy 20.32 34.29) (xy 29.21 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f138ade-6773-4430-8cd6-720f6824eae9")
+	)
+	(wire
+		(pts
 			(xy 147.32 80.01) (xy 147.32 78.74)
 		)
 		(stroke
@@ -13893,13 +13921,23 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 45.72) (xy 66.294 45.72)
+			(xy 54.61 45.72) (xy 66.04 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6c16ae6d-5db5-4d69-affe-100c94d196d8")
+	)
+	(wire
+		(pts
+			(xy 20.32 43.18) (xy 20.32 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cb8a16a-e3bd-4212-badd-3c69c8eb2a54")
 	)
 	(wire
 		(pts
@@ -14213,7 +14251,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 34.29) (xy 24.13 35.56)
+			(xy 25.4 34.29) (xy 25.4 38.1)
 		)
 		(stroke
 			(width 0)
@@ -14240,6 +14278,16 @@
 			(type default)
 		)
 		(uuid "8303ec8a-a034-4223-b0f9-04f3f104a18e")
+	)
+	(wire
+		(pts
+			(xy 20.32 38.1) (xy 20.32 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "844355b1-747e-4d32-b30e-ab7e1d82cab5")
 	)
 	(wire
 		(pts
@@ -14343,7 +14391,7 @@
 	)
 	(wire
 		(pts
-			(xy 65.024 53.34) (xy 63.754 53.34)
+			(xy 64.77 53.34) (xy 63.5 53.34)
 		)
 		(stroke
 			(width 0)
@@ -14653,16 +14701,6 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 34.29) (xy 29.21 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f20c69e-7830-408d-b327-a5253eb3c5e1")
-	)
-	(wire
-		(pts
 			(xy 119.38 91.44) (xy 119.38 92.71)
 		)
 		(stroke
@@ -14823,7 +14861,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.294 53.34) (xy 66.294 52.07)
+			(xy 66.04 53.34) (xy 66.04 52.07)
 		)
 		(stroke
 			(width 0)
@@ -15513,7 +15551,7 @@
 	)
 	(wire
 		(pts
-			(xy 65.024 53.34) (xy 66.294 53.34)
+			(xy 64.77 53.34) (xy 66.04 53.34)
 		)
 		(stroke
 			(width 0)
@@ -15683,7 +15721,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.754 46.99) (xy 63.754 45.72)
+			(xy 63.5 46.99) (xy 63.5 45.72)
 		)
 		(stroke
 			(width 0)
@@ -15933,7 +15971,7 @@
 	)
 	(wire
 		(pts
-			(xy 65.024 54.61) (xy 65.024 53.34)
+			(xy 64.77 54.61) (xy 64.77 53.34)
 		)
 		(stroke
 			(width 0)
@@ -17433,7 +17471,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ToDo"
+		(property "Value" "22k"
 			(at 110.49 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17474,6 +17512,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C54920646"
+			(at 111.76 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -17801,6 +17850,130 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_RCL:C")
+		(at 25.4 40.64 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ba63ad1-96e3-46eb-9c55-0283270bf20b")
+		(property "Reference" "C91"
+			(at 24.892 38.608 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2u2"
+			(at 24.384 42.672 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 25.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 25.4 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fieldname 1" "Value 1"
+			(at 25.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Fieldname2" "Value2"
+			(at 25.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Fieldname3" "Value3"
+			(at 25.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 25.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "16e4869c-ec08-48dd-a98a-e57e37577087")
+		)
+		(pin "2"
+			(uuid "fa8b7348-cd6c-4ce9-b60e-fcdd6c81ac1a")
+		)
+		(instances
+			(project "MillerV2"
+				(path "/284a97db-b878-4d19-9282-298636eac808/8049b5e7-3b73-46ff-beae-d25df0419048"
+					(reference "C91")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OLIMEX_RCL:C")
 		(at 143.51 43.18 0)
 		(mirror y)
 		(unit 1)
@@ -17821,7 +17994,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 139.446 43.688 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17862,6 +18035,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C107369"
+			(at 143.51 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4f7b0508-b1ef-4cf0-bdd9-74955c638925")
 		)
@@ -17899,7 +18083,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "22u"
 			(at 117.348 35.052 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17910,7 +18094,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 115.57 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -17964,6 +18148,17 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
+			(at 115.57 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C6119899"
 			(at 115.57 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -18051,6 +18246,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5140078"
+			(at 218.44 125.73 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e8fa065d-7499-4ee6-a8f9-a412754207b4")
 		)
@@ -18088,7 +18294,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 160.02 77.978 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18098,7 +18304,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 162.56 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -18126,6 +18332,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 162.56 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -18145,122 +18362,9 @@
 		)
 	)
 	(symbol
-		(lib_id "OLIMEX_RCL:C")
-		(at 24.13 38.1 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "113705c3-f634-439c-a441-0131d2a88179")
-		(property "Reference" "C65"
-			(at 23.114 36.322 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22u"
-			(at 22.86 40.132 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 24.13 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 24.13 38.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 24.13 38.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fieldname 1" "Value 1"
-			(at 24.13 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Fieldname2" "Value2"
-			(at 24.13 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Fieldname3" "Value3"
-			(at 24.13 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f707f45e-4258-4a29-9927-89071d3af119")
-		)
-		(pin "2"
-			(uuid "03578e21-0763-4bca-bbdb-7c98da66234a")
-		)
-		(instances
-			(project "MillerV2"
-				(path "/284a97db-b878-4d19-9282-298636eac808/8049b5e7-3b73-46ff-beae-d25df0419048"
-					(reference "C65")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "GND_3")
 		(lib_id "OLIMEX_Power:GND")
-		(at 65.024 54.61 0)
+		(at 64.77 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18270,7 +18374,7 @@
 		(dnp no)
 		(uuid "13d1dcab-f3d1-40aa-bbe1-b25afabe48b9")
 		(property "Reference" "#PWR0155"
-			(at 65.024 60.96 0)
+			(at 64.77 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18281,7 +18385,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 65.024 58.166 0)
+			(at 64.77 58.166 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18292,7 +18396,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 65.024 54.61 0)
+			(at 64.77 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18302,7 +18406,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 65.024 54.61 0)
+			(at 64.77 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18312,7 +18416,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 65.024 54.61 0)
+			(at 64.77 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18343,10 +18447,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "16b46802-907e-46bc-ada3-542346f89421")
 		(property "Reference" "U12"
-			(at 96.52 49.53 0)
+			(at 99.822 65.278 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18395,6 +18498,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C145689"
+			(at 96.52 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -18730,7 +18844,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "OLIMEX_Power:GND")
-		(at 24.13 41.91 0)
+		(at 25.4 44.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18740,7 +18854,7 @@
 		(dnp no)
 		(uuid "1f58c9ab-84ff-43f5-a49c-bcc356e48354")
 		(property "Reference" "#PWR0123"
-			(at 24.13 48.26 0)
+			(at 25.4 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18751,7 +18865,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 24.13 45.72 0)
+			(at 25.4 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18762,7 +18876,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 24.13 41.91 0)
+			(at 25.4 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18772,7 +18886,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 24.13 41.91 0)
+			(at 25.4 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18782,7 +18896,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 24.13 41.91 0)
+			(at 25.4 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18792,7 +18906,7 @@
 			)
 		)
 		(property "Value 2M" ""
-			(at 24.13 41.91 0)
+			(at 25.4 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18889,6 +19003,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C435392"
+			(at 49.53 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "52a3e560-a7b9-4886-8905-e41b7e09a4fe")
 		)
@@ -18967,6 +19092,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C55585245"
+			(at 54.61 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -19083,7 +19219,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 165.1 135.128 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19093,7 +19229,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 167.64 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -19121,6 +19257,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 167.64 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -19161,7 +19308,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ToDo"
+		(property "Value" "10k"
 			(at 110.49 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19202,6 +19349,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C55584110"
+			(at 111.76 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -19279,6 +19437,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5140078"
+			(at 172.72 146.05 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -19393,7 +19562,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 87.884 98.552 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19516,6 +19685,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C56273104"
+			(at 149.86 39.37 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "2a337406-8550-4fdf-b663-66a21dd1bfac")
 		)
@@ -19629,7 +19809,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 165.1 98.298 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19639,7 +19819,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 167.64 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -19667,6 +19847,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 167.64 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -19707,7 +19898,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 139.446 58.928 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19745,6 +19936,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 143.51 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -19861,7 +20063,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "22u"
 			(at 116.078 62.992 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19872,7 +20074,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 114.3 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -19936,6 +20138,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C6119899"
+			(at 114.3 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "edf30443-2d0c-482c-ba41-3b3483f90f86")
 		)
@@ -19946,6 +20159,93 @@
 			(project "MillerV2"
 				(path "/284a97db-b878-4d19-9282-298636eac808/8049b5e7-3b73-46ff-beae-d25df0419048"
 					(reference "C77")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GND_7")
+		(lib_id "OLIMEX_Power:GND")
+		(at 20.32 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d2c40cb-918d-47fb-a7e2-a560740a6859")
+		(property "Reference" "#PWR0130"
+			(at 20.32 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 20.32 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 20.32 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value 2M" ""
+			(at 20.32 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "212027aa-2198-4c1f-b62b-35db8e3ea65f")
+		)
+		(instances
+			(project "MillerV2"
+				(path "/284a97db-b878-4d19-9282-298636eac808/8049b5e7-3b73-46ff-beae-d25df0419048"
+					(reference "#PWR0130")
 					(unit 1)
 				)
 			)
@@ -20126,7 +20426,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 149.86 77.978 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20136,7 +20436,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 152.4 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -20164,6 +20464,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 152.4 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -20398,6 +20709,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C145689"
+			(at 97.79 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "364d1b09-f7de-4fcb-bf94-def3ac9b242b")
 		)
@@ -20424,7 +20746,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 63.754 49.53 0)
+		(at 63.5 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20434,7 +20756,7 @@
 		(dnp no)
 		(uuid "61308ef3-32a7-4c26-848e-76f7790199a0")
 		(property "Reference" "R61"
-			(at 62.484 48.26 0)
+			(at 62.23 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20445,7 +20767,7 @@
 			)
 		)
 		(property "Value" "3.01k"
-			(at 62.484 50.8 0)
+			(at 62.23 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20456,7 +20778,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 63.754 49.53 0)
+			(at 63.5 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20467,7 +20789,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.754 49.53 0)
+			(at 63.5 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20478,13 +20800,24 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 63.754 49.53 0)
+			(at 63.5 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C56273321"
+			(at 63.5 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -20567,6 +20900,28 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5820994"
+			(at 36.83 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Value 2M" ""
+			(at 36.83 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -20925,6 +21280,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C368809"
+			(at 154.94 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0a31b8c0-1b8d-439b-b044-45ee8624b5d9")
 		)
@@ -21114,7 +21480,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 165.1 110.998 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21124,7 +21490,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 167.64 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -21152,6 +21518,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 167.64 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -21325,6 +21702,130 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_RCL:C")
+		(at 20.32 40.64 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75ce5118-f3e3-4897-b132-acbc36e79da5")
+		(property "Reference" "C92"
+			(at 20.066 38.354 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2u2"
+			(at 19.558 42.418 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 20.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fieldname 1" "Value 1"
+			(at 20.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Fieldname2" "Value2"
+			(at 20.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Fieldname3" "Value3"
+			(at 20.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 20.32 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4e106bb-558e-4865-ae45-39ced2fa7294")
+		)
+		(pin "2"
+			(uuid "1a069a6e-1497-4b48-a882-ff38ac126ee8")
+		)
+		(instances
+			(project "MillerV2"
+				(path "/284a97db-b878-4d19-9282-298636eac808/8049b5e7-3b73-46ff-beae-d25df0419048"
+					(reference "C92")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OLIMEX_RCL:C")
 		(at 82.55 88.9 0)
 		(mirror y)
 		(unit 1)
@@ -21346,7 +21847,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 80.772 90.932 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21411,6 +21912,17 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
+			(at 82.55 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
 			(at 82.55 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -21534,7 +22046,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ToDo"
+		(property "Value" "10k"
 			(at 114.3 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21575,6 +22087,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C55584110"
+			(at 115.57 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -21745,7 +22268,7 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_Power:+5V_USB")
-		(at 24.13 33.02 0)
+		(at 22.86 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21755,7 +22278,7 @@
 		(dnp no)
 		(uuid "7eb98930-4673-4af2-a850-24da508ad602")
 		(property "Reference" "#PWR0122"
-			(at 24.13 36.83 0)
+			(at 22.86 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21766,7 +22289,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 24.13 29.21 0)
+			(at 22.86 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21776,7 +22299,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 24.13 33.02 0)
+			(at 22.86 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21787,7 +22310,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 24.13 33.02 0)
+			(at 22.86 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21798,7 +22321,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 24.13 33.02 0)
+			(at 22.86 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22033,6 +22556,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C145689"
+			(at 101.6 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -22388,7 +22922,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 139.446 28.448 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22426,6 +22960,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 143.51 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -22542,7 +23087,7 @@
 				)
 			)
 		)
-		(property "Value" "CCGM1A1"
+		(property "Value" "CCGM1A2"
 			(at 196.342 153.162 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23653,6 +24198,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C56273104"
+			(at 149.86 24.13 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "87335ecf-ffa7-459e-81de-c20140a167f3")
 		)
@@ -23691,7 +24247,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 82.042 35.052 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23756,6 +24312,17 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
+			(at 83.82 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
 			(at 83.82 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -23924,6 +24491,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C56273104"
+			(at 149.86 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e7d3a0e1-7992-48d6-bdcb-3a39b17903e7")
 		)
@@ -24037,6 +24615,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C6119899"
+			(at 60.96 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "747f4fdb-4a82-4d24-a86b-4ce1dbb714b9")
 		)
@@ -24074,7 +24663,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 89.154 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24115,6 +24704,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C55584110"
+			(at 90.17 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -24231,6 +24831,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C368809"
+			(at 154.94 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7ae961de-d846-4666-91b4-3358fef2bbb2")
 		)
@@ -24308,6 +24919,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5140078"
+			(at 218.44 130.81 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "282f60ae-bd1e-4e0a-9868-7986fac41db3")
 		)
@@ -24345,7 +24967,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 165.1 77.978 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24355,7 +24977,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 167.64 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -24383,6 +25005,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 167.64 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -24423,7 +25056,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ToDo"
+		(property "Value" "10k"
 			(at 109.22 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24464,6 +25097,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C55584110"
+			(at 110.49 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -24570,6 +25214,17 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
+			(at 154.94 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C368809"
 			(at 154.94 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -24771,7 +25426,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 160.02 98.298 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24781,7 +25436,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 162.56 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -24809,6 +25464,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 162.56 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -24893,6 +25559,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C54920633"
+			(at 54.61 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "531ed095-aa74-4818-bff6-13564259a256")
 		)
@@ -24967,6 +25644,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5140078"
+			(at 218.44 143.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -25083,7 +25771,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 154.94 77.978 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25093,7 +25781,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 157.48 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -25121,6 +25809,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 157.48 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -25354,6 +26053,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C368809"
+			(at 161.29 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "894c0faf-ffd8-4ae5-919b-139b0782dc1a")
 		)
@@ -25391,7 +26101,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 139.7 77.978 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25401,7 +26111,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 142.24 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -25429,6 +26139,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 142.24 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -25543,7 +26264,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 144.78 77.978 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25553,7 +26274,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 147.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -25581,6 +26302,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 147.32 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -25697,7 +26429,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 160.02 122.428 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25707,7 +26439,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 162.56 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -25735,6 +26467,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 162.56 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -25775,7 +26518,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 54.102 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25819,6 +26562,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C55584110"
+			(at 55.88 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "22fb05fd-2238-4b06-85c1-2d83b31dbf80")
 		)
@@ -25856,7 +26610,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ToDo"
+		(property "Value" "6.04k"
 			(at 114.3 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25897,6 +26651,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C56273389"
+			(at 115.57 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -26145,7 +26910,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 66.294 49.53 0)
+		(at 66.04 49.53 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -26156,7 +26921,7 @@
 		(dnp yes)
 		(uuid "e6401d6b-3698-40dc-ae8e-4f56cb7aeac9")
 		(property "Reference" "R64"
-			(at 67.564 48.26 0)
+			(at 67.31 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26167,7 +26932,7 @@
 			)
 		)
 		(property "Value" "6.04k"
-			(at 67.564 50.8 0)
+			(at 67.31 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26178,7 +26943,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 66.294 49.53 0)
+			(at 66.04 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26189,7 +26954,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.294 49.53 0)
+			(at 66.04 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26200,13 +26965,24 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 66.294 49.53 0)
+			(at 66.04 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C56273389"
+			(at 66.04 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -26247,7 +27023,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 54.356 75.692 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26286,6 +27062,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 55.88 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -26402,7 +27189,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 160.02 135.128 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26412,7 +27199,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 162.56 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -26440,6 +27227,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 162.56 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -26480,7 +27278,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 160.02 110.998 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26490,7 +27288,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 162.56 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -26518,6 +27316,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 162.56 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -26602,6 +27411,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5140078"
+			(at 46.99 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ee775aa2-f18c-4f18-a396-d9b15609de04")
 		)
@@ -26639,7 +27459,7 @@
 				)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 165.1 122.428 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26649,7 +27469,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "LovelyLittleLibary:C_0402_1005Metric_tiny"
 			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -26677,6 +27497,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
+			(at 167.64 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -26794,7 +27625,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 82.042 62.992 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26859,6 +27690,17 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
 			(at 83.82 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -26982,7 +27824,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 121.158 90.932 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27047,6 +27889,17 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
+			(at 119.38 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "LCSC" "C107369"
 			(at 119.38 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -27134,6 +27987,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5140078"
+			(at 218.44 140.97 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "edc84a2e-dafa-4bb8-928f-b045e47d683c")
 		)
@@ -27171,7 +28035,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "ToDo"
+		(property "Value" "10k"
 			(at 109.22 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27212,6 +28076,17 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C55584110"
+			(at 110.49 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)

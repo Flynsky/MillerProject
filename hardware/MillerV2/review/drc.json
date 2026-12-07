@@ -1,0 +1,384 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-06T22:05:27",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Extra footprint",
+            "key": "extra_footprint"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "key": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "key": "silk_edge_clearance"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint not found in libraries",
+            "key": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "No pad found for pin A9 (+5V) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 73.787,
+                        "y": 93.87
+                    },
+                    "uuid": "2c737f1c-010c-4ca5-943b-4dd090cc5770"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin B9 (+5V) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 73.787,
+                        "y": 93.87
+                    },
+                    "uuid": "2c737f1c-010c-4ca5-943b-4dd090cc5770"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin A12 (GND) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 73.787,
+                        "y": 93.87
+                    },
+                    "uuid": "2c737f1c-010c-4ca5-943b-4dd090cc5770"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin B12 (GND) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 73.787,
+                        "y": 93.87
+                    },
+                    "uuid": "2c737f1c-010c-4ca5-943b-4dd090cc5770"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin A12 (GND) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 73.837,
+                        "y": 113.32
+                    },
+                    "uuid": "7e1d9a06-11cf-464a-a112-fb29d51f1021"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin B12 (GND) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 73.837,
+                        "y": 113.32
+                    },
+                    "uuid": "7e1d9a06-11cf-464a-a112-fb29d51f1021"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin A9 (Net-(D2-A)) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 73.837,
+                        "y": 113.32
+                    },
+                    "uuid": "7e1d9a06-11cf-464a-a112-fb29d51f1021"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin B9 (Net-(D2-A)) in schematic",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 73.837,
+                        "y": 113.32
+                    },
+                    "uuid": "7e1d9a06-11cf-464a-a112-fb29d51f1021"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "MillerV2.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1149 mm) (In1.Cu)",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and In1.Cu, priority 1",
+                    "pos": {
+                        "x": 164.743469,
+                        "y": 73.1
+                    },
+                    "uuid": "c29eb79c-e6d6-40e2-8c90-182a6fc7381d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.0366 mm) (B.Cu)",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 120.4296,
+                        "y": 101.7296
+                    },
+                    "uuid": "42363b4a-5c7f-439f-bbfc-a77404d13977"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 120.25,
+                        "y": 101.55
+                    },
+                    "uuid": "dc93c70a-20a4-4ac1-b653-4cee7536aeda"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.0570 mm) (B.Cu)",
+            "items": [
+                {
+                    "description": "Track [GND] on B.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 120.4296,
+                        "y": 101.7296
+                    },
+                    "uuid": "42363b4a-5c7f-439f-bbfc-a77404d13977"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 120.25,
+                        "y": 101.55
+                    },
+                    "uuid": "dc93c70a-20a4-4ac1-b653-4cee7536aeda"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.0746 mm) (B.Cu)",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and In1.Cu, priority 1",
+                    "pos": {
+                        "x": 164.743469,
+                        "y": 73.1
+                    },
+                    "uuid": "c29eb79c-e6d6-40e2-8c90-182a6fc7381d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1149 mm) (In2.Cu)",
+            "items": [
+                {
+                    "description": "Zone [+2V5] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 64.473,
+                        "y": 73.146
+                    },
+                    "uuid": "80f3bd12-6ac5-43a7-b1b5-cdb51ebdf742"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.0264 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.0990 mm",
+                    "pos": {
+                        "x": 138.83,
+                        "y": 127.72
+                    },
+                    "uuid": "ed1d726b-4258-4d4b-88d5-ac70d5442b5d"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 138.9,
+                        "y": 127.65
+                    },
+                    "uuid": "6119a367-adc6-4820-964b-ce3d7f8b82c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1127 mm) (In2.Cu)",
+            "items": [
+                {
+                    "description": "Zone [+2V5] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 64.473,
+                        "y": 73.146
+                    },
+                    "uuid": "80f3bd12-6ac5-43a7-b1b5-cdb51ebdf742"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1119 mm) (In2.Cu)",
+            "items": [
+                {
+                    "description": "Zone [+2V5] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 64.473,
+                        "y": 73.146
+                    },
+                    "uuid": "80f3bd12-6ac5-43a7-b1b5-cdb51ebdf742"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1125 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and In1.Cu, priority 1",
+                    "pos": {
+                        "x": 164.743469,
+                        "y": 73.1
+                    },
+                    "uuid": "c29eb79c-e6d6-40e2-8c90-182a6fc7381d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.0671 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 123.489569,
+                        "y": 101.54726
+                    },
+                    "uuid": "51b9abee-143c-431f-aae3-760056219b47"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 0.0423 mm",
+                    "pos": {
+                        "x": 123.489569,
+                        "y": 101.54726
+                    },
+                    "uuid": "59c4cbd6-960e-41e9-9b4a-c10a31a05a6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+1V8] on F.Cu, length 0.6900 mm",
+                    "pos": {
+                        "x": 83.95,
+                        "y": 88.75
+                    },
+                    "uuid": "a6d971b7-ca63-4d20-9e68-0cfb6cd93f7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

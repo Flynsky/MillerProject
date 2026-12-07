@@ -1,0 +1,273 @@
+\documentclass[a4paper,9pt]{extarticle}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}[Scale=0.95]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage[margin=13mm,top=15mm,headsep=4mm]{geometry}
+\usepackage{longtable,array,booktabs,xcolor,colortbl,multicol}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyhdr,titlesec,enumitem}
+\usepackage[most]{tcolorbox}
+\definecolor{sevE}{HTML}{C62828}\definecolor{sevW}{HTML}{E67E00}\definecolor{sevC}{HTML}{1565C0}\definecolor{sevN}{HTML}{757575}
+\setlength{\emergencystretch}{3em}\tolerance=2000
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\setlength{\columnsep}{6mm}
+\pagestyle{fancy}\fancyhf{}\lhead{\scriptsize Miller\allowbreak{}V2 schematic \& pinout review}\rhead{\scriptsize\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+{\LARGE\bfseries Miller\allowbreak{}V2 --- Schematic \& Pinout Review\par}\vspace{1mm}
+{\small branch Merging\allowbreak{}Olimex @ 78e9b9b + uncommitted edits; schematic saved 2026-12-07 23:04:25,\allowbreak{} PCB 23:04:29 (in sync) \textbar{} 2026-12-07 \textbar{} KiCad 10.0.8\par}\vspace{2mm}
+\begin{tcolorbox}[colback=red!6,colframe=sevE,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm]
+{\large\bfseries Ready to order: \textcolor{sevE}{NO -- 2 ERRORS}}\par\vspace{1mm}
+2 errors,\allowbreak{} both from the new LCSC numbers: U14 is the wrong package (E-11) and J2/\allowbreak{}J5 are a different connector with a different land pattern (E-12). The schematic itself is electrically ready and the PCB matches it. Also fill the missing LCSC numbers and clean the fields (W-18),\allowbreak{} and check the button land pattern (C-29).\par\vspace{1mm}
+\colorbox{sevE}{\textcolor{white}{\scriptsize\bfseries ERROR}} 2 \quad \colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} 7 \quad \colorbox{sevC}{\textcolor{white}{\scriptsize\bfseries CHECK}} 23 \quad \colorbox{sevN}{\textcolor{white}{\scriptsize\bfseries NOTE}} 24
+\end{tcolorbox}
+\textbf{Top risks}
+\begin{enumerate}
+\item \hyperlink{f:E11}{E-11}: U14 LCSC part is the SOT-23-6 TPS62A02APDDCR; the footprint is SOT-563 with a different pinout.
+\item \hyperlink{f:E12}{E-12}: J2/\allowbreak{}J5 LCSC part is USB4215-03-A; the footprint is USB4216-03-A,\allowbreak{} and the land patterns differ.
+\item \hyperlink{f:W18}{W-18}: LCSC numbers missing on IC1,\allowbreak{} U2,\allowbreak{} U10,\allowbreak{} U11,\allowbreak{} C82,\allowbreak{} Y1 (U1 consigned); some LCSC fields contain extra text or spaces.
+\item C-29: button LCSC part (G-Switch) vs Würth footprint --- compare land patterns.
+\item Gateware rules for the ISO supply: never iso\allowbreak{}V0 and iso\allowbreak{}V1 together (\hyperlink{f:W07}{W-07}); iso\allowbreak{}V2 = Z for class B,\allowbreak{} 0 for classes C and A (C-05); wait \ensuremath{\approx}1 s after switching the card off.
+\end{enumerate}
+{\small\textbf{Contents:} 1~\hyperref[s:ew]{Errors and warnings} \textbar{} 2~\hyperref[s:min]{Checks and notes} \textbar{} 3~\hyperref[s:app]{Appendix (method, coverage, datasheets, ERC)} \textbar{} 4~\hyperref[s:chg]{Changes since the previous review}\par}
+\section{Errors and warnings}\label{s:ew}
+\begin{multicols}{2}
+\hypertarget{f:E11}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevE,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevE}{\textcolor{white}{\scriptsize\bfseries ERROR}} \textbf{E-11} \quad{\footnotesize \texttt{U14 (LCSC C25687169)} \textbar{} \texttt{VDD\_\allowbreak{}CORE}}\par\vspace{0.5mm}
+{\small The LCSC number on U14 is TPS62A02APDDCR --- the SOT-23-6 (DDC) package. Symbol and footprint are the SOT-563 (DRL) TPS62A02A. The DDC part does not fit the 1.6 \ensuremath{\times} 1.6 mm footprint,\allowbreak{} and its pinout is different (e.g. EN is pin 4 on DRL but pin 1 on DDC,\allowbreak{} GND pin 1 vs 2,\allowbreak{} FB 5 vs 6,\allowbreak{} PG 6 vs 5). JLCPCB would place a part that cannot be soldered to this footprint.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Either put the LCSC number of TPS62A02ADRLR (SOT-563) on U14,\allowbreak{} or switch U14 to the SOT-23-6 footprint and DDC pin map (both 2 A,\allowbreak{} FPWM).}\par
+{\scriptsize\color{black!60} JLCPCB parts data for C25687169: ``TPS62A02APDDCR,\allowbreak{} TSOT-23-6''; TPS62A02A.pdf §4 Device Comparison Table and Table 5-1 (pin numbers for SOT563-6 vs SOT23-6); netlist U14 footprint Package\_\allowbreak{}TO\_\allowbreak{}SOT\_\allowbreak{}SMD:SOT-563. (CONFIRMED (JLC data + datasheet))}
+\end{tcolorbox}
+\hypertarget{f:E12}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevE,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevE}{\textcolor{white}{\scriptsize\bfseries ERROR}} \textbf{E-12} \quad{\footnotesize \texttt{J2,\allowbreak{} J5 (LCSC C37616412)} \textbar{} \texttt{USB}}\par\vspace{0.5mm}
+{\small The LCSC number on J2/\allowbreak{}J5 is GCT USB4215-03-A,\allowbreak{} but the footprint is USB4216-03-A. The two drawings have different land patterns: USB4216 has a 10.19 mm pad row,\allowbreak{} two Ø0.65 mm locating holes and four SMD shell pads; USB4215 has an 8.64 mm pad row and four oval through-hole slots for the shell tabs and no SMD shell pads. The ordered connector would not fit.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Use a USB4216-03-A (consigned if JLCPCB has none),\allowbreak{} or change both footprints to the USB4215-03-A layout (plated slots for the shell).}\par
+{\scriptsize\color{black!60} GCT drawings USB4215 and USB4216 (``Recommended PCB Layout'',\allowbreak{} both rev. 2024/\allowbreak{}2025); JLCPCB parts data for C37616412: ``USB4215-03-A''; netlist J2/\allowbreak{}J5 footprint USB421603A. (CONFIRMED (drawings))}
+\end{tcolorbox}
+\hypertarget{f:W07}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-07} \quad{\footnotesize \texttt{U3.\allowbreak{}6,\allowbreak{} U4.\allowbreak{}5; U1 iso\allowbreak{}V0/\allowbreak{}iso\allowbreak{}V1} \textbar{} \texttt{ISO}}\par\vspace{0.5mm}
+{\small Two card-supply sources (U3 5 V switch,\allowbreak{} U4 LDO) drive net ISO from independent FPGA pins with only a schematic note ("never both high") as interlock; both on puts 5 V on a class B/\allowbreak{}C card. Discharge only via the U4 divider R34+R35 = 53.6k into \ensuremath{\approx}7 \ensuremath{\mu}F (τ \ensuremath{\approx} 0.38 s,\allowbreak{} 5 V \ensuremath{\rightarrow} 0.4 V in \ensuremath{\approx}1 s).}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Hardware interlock (e.g. U4 EN gated by \textasciitilde{}iso\allowbreak{}V0),\allowbreak{} discharge FET,\allowbreak{} or a smart-card interface IC.}\par
+{\scriptsize\color{black!60} Netlist: ISO = U3.6 + U4.5; U3.ON = iso\allowbreak{}V0 (U1.G16),\allowbreak{} U4.EN = iso\allowbreak{}V1 (U1.G17). TPS22919.pdf p.5 (QOD); MIC5219.pdf. (CONFIRMED with correction (V4: a slow discharge path exists))}
+\end{tcolorbox}
+\hypertarget{f:W11}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-11} \quad{\footnotesize \texttt{U14,\allowbreak{} C40--C61 etc.\allowbreak{}} \textbar{} \texttt{VDD\_\allowbreak{}CORE}}\par\vspace{0.5mm}
+{\small \ensuremath{\approx}59 \ensuremath{\mu}F directly on VDD\_\allowbreak{}CORE (17 \ensuremath{\times} 2.2 \ensuremath{\mu}F + 22 \ensuremath{\mu}F,\allowbreak{} reduced from 102 \ensuremath{\mu}F at 21:28),\allowbreak{} plus 18.8 \ensuremath{\mu}F behind R39/\allowbreak{}R81/\allowbreak{}R82; TPS62A02A is characterized for 10--47 \ensuremath{\mu}F \ensuremath{\rightarrow} loop stability uncharacterized.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Effective value at 1.1 V is close to nominal (low DC bias),\allowbreak{} so still above 47 \ensuremath{\mu}F: drop a few 2.2 \ensuremath{\mu}F or verify stability by load-step test on the prototype.}\par
+{\scriptsize\color{black!60} Netlist: VDD\_\allowbreak{}CORE caps,\allowbreak{} none DNP. TPS62A02A.pdf p.13,\allowbreak{} Table 8-3 p.12. (CONFIRMED (V2))}
+\end{tcolorbox}
+\hypertarget{f:W12}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-12} \quad{\footnotesize \texttt{U7.\allowbreak{}2 (GPIO0),\allowbreak{} U7.\allowbreak{}6 (GPIO4),\allowbreak{} U7.\allowbreak{}3 (GPIO1); J3.\allowbreak{}6--10} \textbar{} \texttt{IBEX\_\allowbreak{}\ensuremath{\overline{\mbox{TMS}}},\allowbreak{} IBEX\_\allowbreak{}\ensuremath{\overline{\mbox{RESET}}},\allowbreak{} IBEX\_\allowbreak{}\ensuremath{\overline{\mbox{TCK}}}}}\par\vspace{0.5mm}
+{\small The Ibex soft-JTAG lines go to both RP2040 GPIO0--4 and header J3. The shipped dirty\allowbreak{}Jtag.uf2 drives GPIO0 (UART0 TX) and GPIO4 (UART1 TX) push-pull,\allowbreak{} so an external probe on J3 fights the RP2040,\allowbreak{} and serial traffic toggles Ibex TMS/\allowbreak{}RESET.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Series 0 \ensuremath{\Omega} DNP links (or resistors) on GPIO0--4,\allowbreak{} or rebuild firmware without UART on these pins,\allowbreak{} or move the Ibex JTAG to other balls.}\par
+{\scriptsize\color{black!60} Netlist: J3.6--10 = U7.2--6 = U1 SA balls. dirty\allowbreak{}Jtag.uf2 (pico SDK 1.5.1 build) + pico-dirty\allowbreak{}Jtag dirty\allowbreak{}Jtag\allowbreak{}Config.h PIN\_\allowbreak{}UART1\_\allowbreak{}TX 4; Tiny\allowbreak{}USB board\_\allowbreak{}init GPIO0 UART0 TX; RP2040.pdf p.232. (CONFIRMED,\allowbreak{} downgraded from ERROR (V5))}
+\end{tcolorbox}
+\hypertarget{f:W13}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-13} \quad{\footnotesize \texttt{R10,\allowbreak{} U7.\allowbreak{}26 (RUN),\allowbreak{} U7.\allowbreak{}31 (GPIO20)} \textbar{} \texttt{\ensuremath{\overline{\mbox{RST\_FPGA}}},\allowbreak{} JTAG\_\allowbreak{}RST}}\par\vspace{0.5mm}
+{\small RP2040 RUN is tied to the FPGA reset via R10,\allowbreak{} so every FPGA reset also resets the programmer; GPIO20 (firmware FPGA-reset pin) is unconnected,\allowbreak{} so the host cannot reset the FPGA; no RP2040 reset button. Olimex has R(100R) on GPIO20 and a separate RP-RST button.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Move R10 from RUN to GPIO20; give RUN its own pull-up/\allowbreak{}button.}\par
+{\scriptsize\color{black!60} Netlist: R10 100 \ensuremath{\Omega} U7.26↔\ensuremath{\overline{\mbox{RST\_FPGA}}}; JTAG\_\allowbreak{}RST single-pin net on U7.31. Olimex Gate\allowbreak{}Mate\allowbreak{}A1-EVB Rev C schematic (R20 on GPIO20,\allowbreak{} R52 NA). (CONFIRMED (V5))}
+\end{tcolorbox}
+\hypertarget{f:W14}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-14} \quad{\footnotesize \texttt{U4.\allowbreak{}5 output caps} \textbar{} \texttt{ISO}}\par\vspace{0.5mm}
+{\small For Vout \textless{} 3 V the MIC5219 datasheet asks for \ensuremath{\ge}22 \ensuremath{\mu}F output capacitance (start-up overshoot). +1V8 (24.6 \ensuremath{\mu}F) and +2V5 (\ensuremath{\approx}37 \ensuremath{\mu}F) now meet it; ISO in class B/\allowbreak{}C (3.0 /\allowbreak{} 1.8 V) still has only \ensuremath{\approx}7 \ensuremath{\mu}F (C63 4.7 \ensuremath{\mu}F + C38 2.2 \ensuremath{\mu}F + C76 100 n\allowbreak{}F). All output caps are MLCC though the datasheet asks for ESR \ensuremath{\approx}1 \ensuremath{\Omega} or less and warns about very low ESR.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Add \ensuremath{\approx}22 \ensuremath{\mu}F on ISO (mind U3 inrush in class A and the slower power-off,\allowbreak{} W-07),\allowbreak{} or accept and check the class C start-up on the prototype.}\par
+{\scriptsize\color{black!60} Netlist 21:28: ISO caps C38 2u2,\allowbreak{} C63 4u7,\allowbreak{} C76 100n; +1V8 C70 22u added; +2V5 C77 22u added. MIC5219.pdf p.13 §4.3. (CONFIRMED (V6))}
+\end{tcolorbox}
+\hypertarget{f:W15}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-15} \quad{\footnotesize \texttt{U12} \textbar{} \texttt{+2V5}}\par\vspace{0.5mm}
+{\small SOT-23-5 thermal limit: (5 - 2.5) V \ensuremath{\times} I with \ensuremath{\theta}JA 220 (170 with 1 in² copper) \ensuremath{^\circ}C/\allowbreak{}W allows only \ensuremath{\approx}150--190 m\allowbreak{}A at 40 \ensuremath{^\circ}C. +2V5 feeds all FPGA IO banks,\allowbreak{} VDD\_\allowbreak{}CLK,\allowbreak{} RP2040 IOVDD,\allowbreak{} flash,\allowbreak{} oscillator,\allowbreak{} LEDs and J3.1/\allowbreak{}J4.1. Real load unknown.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Budget the +2V5 load; if \textgreater{} \ensuremath{\approx}150 m\allowbreak{}A,\allowbreak{} use a buck or a larger-package LDO.}\par
+{\scriptsize\color{black!60} MIC5219.pdf p.13 Table 4-1,\allowbreak{} p.14 Eq 4-2; netlist +2V5 loads (102 pins,\allowbreak{} incl. bank EA,\allowbreak{} U8 VCCA and the ISO pull-up R47). (CONFIRMED (V6; load UNCERTAIN))}
+\end{tcolorbox}
+\hypertarget{f:W18}{}\begin{tcolorbox}[enhanced jigsaw,breakable,colback=white,colframe=sevW,boxrule=0.5pt,leftrule=2.5pt,arc=0.5mm,left=1.5mm,right=1.5mm,top=0.8mm,bottom=0.8mm,before skip=1mm,after skip=2mm]
+\colorbox{sevW}{\textcolor{white}{\scriptsize\bfseries WARNING}} \textbf{W-18} \quad{\footnotesize \texttt{IC1,\allowbreak{} U1,\allowbreak{} U2,\allowbreak{} U10,\allowbreak{} U11,\allowbreak{} Y1,\allowbreak{} C82,\allowbreak{} CFG\_\allowbreak{}FAIL1,\allowbreak{} FPGA\_\allowbreak{}RST2,\allowbreak{} buttons,\allowbreak{} CR1} \textbar{} \texttt{---}}\par\vspace{0.5mm}
+{\small LCSC numbers are now on 186 parts,\allowbreak{} and every one I could look up matches its value and package except U14 (E-11) and J2/\allowbreak{}J5 (E-12). Still missing: IC1 (TUSB1106PWR),\allowbreak{} U2 (ZD25WQ16C --- the datasheet link already names C5353597),\allowbreak{} U10/\allowbreak{}U11 (LY68S3200SLT),\allowbreak{} C82 (2u2),\allowbreak{} and U1 (CCGM1A2,\allowbreak{} not stocked \ensuremath{\rightarrow} consign). Y1's LCSC field holds ``ABRACON ABM8-272-T3'' instead of a C-number. Several LCSC fields contain extra text or spaces (CFG\_\allowbreak{}FAIL1/\allowbreak{}FPGA\_\allowbreak{}RST2 ``TJ-S1005CL4T5ALC2R-A5 C917184'',\allowbreak{} the three buttons `` C778166'',\allowbreak{} CR1 ``C2442721 ''),\allowbreak{} which can break JLCPCB's BOM matching. The ten resistor numbers C5558xxxx/\allowbreak{}C5627xxxx were not in the public JLCPCB parts mirror I could query,\allowbreak{} so their values are unverified.}\par\vspace{0.5mm}
+{\small\textbf{Fix:} Fill the missing C-numbers (e.g. JLCPCB has TUSB1106IPWRQ1 = C2671848,\allowbreak{} same TSSOP-16),\allowbreak{} clean the fields to a bare ``C123456'',\allowbreak{} and check the ten resistor numbers in the JLCPCB BOM tool.}\par
+{\scriptsize\color{black!60} JLCPCB parts data (jlcsearch mirror) for all 38 distinct C-numbers; netlist 23:04 LCSC fields. (CONFIRMED)}
+\end{tcolorbox}
+\end{multicols}
+\section{Checks and notes}\label{s:min}
+{\footnotesize Items that need a designer decision (\textcolor{sevC}{\textbf{C}}) or are notes (\textcolor{sevN}{\textbf{N}}); related items are merged. Full text of each item is in \texttt{review/REPORT.md}.\par}
+\begin{multicols}{2}\footnotesize
+\textbf{Power and supplies}
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+\item \textcolor{sevC}{\textbf{C-02}}, \textcolor{sevN}{\textbf{N-01}}: VDD\_\allowbreak{}CORE = 1.099 V (speed mode) --- confirm; never fit R61 and R64 together; specify the divider as 1 \%.
+\item \textcolor{sevC}{\textbf{C-07}}: +5V budget \ensuremath{\approx}420--750 m\allowbreak{}A vs 500 m\allowbreak{}A USB default; no fuse or TVS; class A card may get \textless{} 4.5 V on J5 power.
+\item \textcolor{sevC}{\textbf{C-21}}: SER\_\allowbreak{}RTERM needs 200 \ensuremath{\Omega} \ensuremath{\pm}1 \%; DS1001 gives VDD\_\allowbreak{}SER max as 1.10 V and 1.15 V --- confirm with Cologne Chip.
+\item \textcolor{sevC}{\textbf{C-25}}, \textcolor{sevN}{\textbf{N-18}}: VDD\_\allowbreak{}PLL/\allowbreak{}VDD\_\allowbreak{}SER filters are 1 \ensuremath{\Omega} + caps (\ensuremath{\approx}34 k\allowbreak{}Hz,\allowbreak{} the note says 1 k\allowbreak{}Hz) --- weaker than Olimex; optional ferrites.
+\item \textcolor{sevN}{\textbf{N-06}}: RP2040 USB\_\allowbreak{}VDD and ADC\_\allowbreak{}AVDD have no own 100 n\allowbreak{}F; the two DVDD pins share one.
+\item \textcolor{sevN}{\textbf{N-11}}: Q1 base drive \ensuremath{\approx}20\ensuremath{\times} more than needed (R49 10k would do); BOM fields mix two manufacturers.
+\end{itemize}\vspace{2pt}
+\textbf{ISO 7816 interface}
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+\item \textcolor{sevC}{\textbf{C-05}}, \textcolor{sevC}{\textbf{C-06}}: Gateware rules: iso\allowbreak{}V2 = Z for class B,\allowbreak{} 0 for classes C and A,\allowbreak{} never driven high; iso\allowbreak{}V0/\allowbreak{}iso\allowbreak{}V1 are held off by 10k until configuration.
+\item \textcolor{sevC}{\textbf{C-10}}: J1 symbol is drawn counter-clockwise but the footprint is odd/\allowbreak{}even --- document the cable; AS0/\allowbreak{}AS1 card contacts undocumented; no card detect.
+\item \textcolor{sevN}{\textbf{N-17}}: U3 body diode: an externally powered device on J1.2 back-feeds +5V.
+\item \textcolor{sevN}{\textbf{N-23}}: U15 symbol pins are ``unspecified'' (ERC sees nothing); keep the 1.8 V ISO setpoint \ensuremath{\ge} 1.65 V for U8.
+\end{itemize}\vspace{2pt}
+\textbf{USB}
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+\item \textcolor{sevN}{\textbf{N-24}}, \textcolor{sevN}{\textbf{N-25}}, \textcolor{sevN}{\textbf{N-26}}: Accepted by the designer: SOFTCON floats until configuration; J2 VBUS tied straight to +5V; VBUS now \ensuremath{\approx}13 \ensuremath{\mu}F nominal (probably within 10 \ensuremath{\mu}F effective).
+\item \textcolor{sevC}{\textbf{C-18}}: No VBUS sensing on J2 for self-powered operation from J5.
+\item \textcolor{sevC}{\textbf{C-08}}: No ESD/\allowbreak{}TVS on USB or headers (Olimex had none fitted either).
+\item \textcolor{sevN}{\textbf{N-04}}: RP2040 USB series resistors are 33 \ensuremath{\Omega}; 27 \ensuremath{\Omega} is specified.
+\end{itemize}\vspace{2pt}
+\textbf{Configuration,\allowbreak{} debug and headers}
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+\item \textcolor{sevC}{\textbf{C-03}}: Default DIP straps select SPI from the unfitted flash \ensuremath{\rightarrow} CFG\_\allowbreak{}FAILED; JTAG needs SW1+SW2 on --- label the switch.
+\item \textcolor{sevC}{\textbf{C-04}}: UART: FPGA R9 \ensuremath{\rightarrow} RP2040 GPIO12 (UART0 TX) looks TX-to-TX --- check against the firmware and LAB\_\allowbreak{}GUIDE.
+\item \textcolor{sevC}{\textbf{C-09}}, \textcolor{sevN}{\textbf{N-15}}: J3 (Ibex JTAG): ARM 10-pin pin-1 position and shroud orientation unverified; GNDDetect open.
+\item \textcolor{sevC}{\textbf{C-29}}: Buttons: LCSC part G-Switch GT-TC048A-H025-L1 on a Würth WS-TASV footprint --- same 4.2 \ensuremath{\times} 3.2 mm body,\allowbreak{} land pattern unverified.
+\item \textcolor{sevC}{\textbf{C-13}}: JTAG\_\allowbreak{}LED is driven by both the FPGA and the RP2040 without a series resistor.
+\item \textcolor{sevC}{\textbf{C-11}}, \textcolor{sevN}{\textbf{N-16}}: J4 exposes CLK0 (fights CR1),\allowbreak{} Ser\allowbreak{}Des without AC coupling,\allowbreak{} the reset net and unprotected 2.5 V I/\allowbreak{}O; some differential pairs are split.
+\item \textcolor{sevC}{\textbf{C-12}}: Eight single-pin labels (VGA\_\allowbreak{}HSync/\allowbreak{}VSync,\allowbreak{} SUSPEND,\allowbreak{} RCV,\allowbreak{} Extern2/\allowbreak{}14,\allowbreak{} JTAG\_\allowbreak{}RST/\allowbreak{}TRST) --- remove or connect.
+\item \textcolor{sevN}{\textbf{N-08}}: No SWD or rail test points for the RP2040.
+\end{itemize}\vspace{2pt}
+\textbf{Clock and memory}
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+\item \textcolor{sevC}{\textbf{C-19}}, \textcolor{sevN}{\textbf{N-05}}, \textcolor{sevN}{\textbf{N-12}}: CR1 is 10 MHz but its symbol says 100 MHz and uses an Abracon land pattern; Y1 load caps 18 p\allowbreak{}F \ensuremath{\rightarrow} 15 p\allowbreak{}F.
+\item \textcolor{sevC}{\textbf{C-20}}, \textcolor{sevC}{\textbf{C-23}}, \textcolor{sevN}{\textbf{N-02}}: Flash must be ZD25WQ16CSIGT (works at 2.5 V),\allowbreak{} not the W25Q16JV the symbol names --- set the MPN on U2 and U5.
+\item \textcolor{sevC}{\textbf{C-14}}, \textcolor{sevN}{\textbf{N-14}}: Both PSRAMs share CE\#/\allowbreak{}SCLK,\allowbreak{} so they only work in lockstep as one 8-bit memory; init sequence is harmless.
+\item \textcolor{sevC}{\textbf{C-22}}: U2 /\allowbreak{}WP and /\allowbreak{}HOLD have no pull-ups (fine while QE = 0).
+\end{itemize}\vspace{2pt}
+\textbf{Documentation and housekeeping}
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+\item \textcolor{sevC}{\textbf{C-24}}, \textcolor{sevN}{\textbf{N-09}}, \textcolor{sevN}{\textbf{N-19}}, \textcolor{sevN}{\textbf{N-20}}, \textcolor{sevN}{\textbf{N-21}}: Schematic notes,\allowbreak{} net names and title blocks are outdated (IO buck that no longer exists,\allowbreak{} rail notes,\allowbreak{} ``current limit'',\allowbreak{} iso\_\allowbreak{}ASO,\allowbreak{} ``Miller\allowbreak{}V1'').
+\item \textcolor{sevN}{\textbf{N-27}}: Power LED runs at \ensuremath{\approx}15 m\allowbreak{}A through R65 = 200 \ensuremath{\Omega} (\ensuremath{\rightarrow} 1 k\ensuremath{\Omega}); JTAG\_\allowbreak{}LED2/\allowbreak{}3/\allowbreak{}4 are really CFG\_\allowbreak{}DONE,\allowbreak{} power and user LEDs --- rename.
+\item \textcolor{sevN}{\textbf{N-03}}, \textcolor{sevN}{\textbf{N-07}}: Footprint libraries are not in the repo; no PWR\_\allowbreak{}FLAGs (ERC noise); U1 symbol is the A1 variant.
+\item \textcolor{sevC}{\textbf{C-16}}: DS1001 gives no VOH/\allowbreak{}VOL and no supply-order rule with POR off --- bench-check.
+\item \textcolor{black}{\textbf{INTENT-1}}, \textcolor{black}{\textbf{INTENT-2}}: DESIGN\_\allowbreak{}INTENT.md was written by the reviewer --- confirm card classes,\allowbreak{} J1/\allowbreak{}J4 use,\allowbreak{} rail loads and core mode; some schematic notes contradict each other.
+\end{itemize}\vspace{2pt}
+\end{multicols}
+\section{Appendix}\label{s:app}
+\begin{multicols}{2}\scriptsize
+\textbf{Method and scope}
+\begin{itemize}
+\item Snapshot 2026-12-07 23:04:25. All changes since the 2026-12-04 review are logged in verify/\allowbreak{}V7.md; everything fixed since then is listed in Appendix B.
+\item Scope: schematic,\allowbreak{} pinout and symbol↔footprint mapping of all 201 parts,\allowbreak{} netlist-based; layout out of scope.
+\item Method: Phase 0 scripted extraction (kicad-cli 10.0.8 netlist/\allowbreak{}ERC/\allowbreak{}BOM,\allowbreak{} PCB pad parity) \ensuremath{\rightarrow} 12 per-component reviewers \ensuremath{\rightarrow} 3 system reviewers \ensuremath{\rightarrow} 6 adversarial verifiers + 1 fresh-eyes pass.
+\item DESIGN\_\allowbreak{}INTENT.md was drafted by the reviewer from README/\allowbreak{}LAB\_\allowbreak{}GUIDE/\allowbreak{}schematic notes; intent-dependent items are listed as CHECK.
+\item Symbol↔footprint: all symbol pins of all ICs map to matching pads.
+\end{itemize}
+\textbf{Unverified}
+\begin{itemize}
+\item Würth 434133025816 push buttons and DSHP04TS-S DIP switch: no datasheet obtained (mechanical pin pairing taken from footprint only).
+\item Murata DFE252012F-1R0M (L3): Isat not verified.
+\item B5819W (actual D2 part) and JSMSEMI MMBT2222A (actual Q1 part): only substitute datasheets.
+\item LED forward voltages: no LED MPN; values assumed.
+\item Gate\allowbreak{}Mate VOH/\allowbreak{}VOL and supply-order rules with POR disabled: not in DS1001.
+\item A4 die option (R16--R19,\allowbreak{} R40): no A4 datasheet.
+\item Coverage script (scripts/\allowbreak{}coverage.py --strict): every non-passive part has a component review; every symbol pin has its own status row except 67 U1 GND balls,\allowbreak{} which are covered by an explicit enumerated "70 GND balls,\allowbreak{} all OK" group row in the U1 power review.
+\end{itemize}
+\textbf{Refuted findings}
+\begin{itemize}
+\item \textbf{R-1} Schematic/\allowbreak{}PCB desync on /\allowbreak{}CFG\_\allowbreak{}FAILED (PCB net "\{slash\}CFG\_\allowbreak{}FAILED"). \ensuremath{\rightarrow} Only an escaping difference: the schematic label is stored as "\{slash\}CFG\_\allowbreak{}FAILED"; both sides connect exactly U1.V2 and R51.1 (U1\_\allowbreak{}config review).
+\item \textbf{R-2} VDD\_\allowbreak{}CORE = 1.199 V (initial rails.md). \ensuremath{\rightarrow} R64 is DNP; fitted divider gives 1.099 V. rails.md script corrected.
+\item \textbf{R-3} VDD\_\allowbreak{}CORE out of spec with 5 \% resistors (1.036--1.169 V). \ensuremath{\rightarrow} 3.01k/\allowbreak{}6.04k are E96 values \ensuremath{\rightarrow} 1 \% parts; 1.073--1.126 V is in spec (V2). Kept as N-01.
+\item \textbf{R-4} "Olimex has a diode (1N5819) at the R76 position." \ensuremath{\rightarrow} In the Olimex design that 1N5819 discharges the delay network of an HX7027 supervisor; it is not between power-good and reset (V1). The proposed diode fix stands on its own.
+\item \textbf{R-5} ISO rail has no discharge path. \ensuremath{\rightarrow} The U4 divider R34/\allowbreak{}R35 discharges ISO (τ \ensuremath{\approx} 2 s with proposed values) (V4). W-07 kept with correction.
+\item \textbf{R-6} J2/\allowbreak{}J5 symbol pins A9/\allowbreak{}B9/\allowbreak{}A12/\allowbreak{}B12 have no footprint pad. \ensuremath{\rightarrow} GCT USB4216 shares those contacts with A4/\allowbreak{}B4/\allowbreak{}A1/\allowbreak{}B1 pads; expected (V3).
+\item \textbf{R-7} Project fp-lib-table points to non-existent libary/\allowbreak{}.pretty. \ensuremath{\rightarrow} True at the review snapshot (committed file and 23:28 export); fixed by a later edit (23:38) that points to Library/\allowbreak{}Library.pretty. Remaining reproducibility issue kept as N-03 (V6).
+\item \textbf{R-8} MIC5219 equation in the "traditional" form Vout = 1.242\ensuremath{\cdot}(1+R1/\allowbreak{}R2). \ensuremath{\rightarrow} Datasheet Eq 4-14 (p.17) is Vout = 1.242\ensuremath{\cdot}(R2/\allowbreak{}R1+1) with R1 = OUT\ensuremath{\rightarrow}ADJ because the bandgap is referenced to OUT; confirmed by two reviewers,\allowbreak{} the V1 verifier and the lead.
+\end{itemize}
+\textbf{ERC summary} (kicad-cli): warning \texttt{lib\_\allowbreak{}symbol\_\allowbreak{}issues} 278; warning \texttt{endpoint\_\allowbreak{}off\_\allowbreak{}grid} 17; error \texttt{power\_\allowbreak{}pin\_\allowbreak{}not\_\allowbreak{}driven} 12; warning \texttt{similar\_\allowbreak{}labels} 8; warning \texttt{footprint\_\allowbreak{}link\_\allowbreak{}issues} 8; warning \texttt{isolated\_\allowbreak{}pin\_\allowbreak{}label} 8; warning \texttt{pin\_\allowbreak{}to\_\allowbreak{}pin} 6; warning \texttt{ground\_\allowbreak{}pin\_\allowbreak{}not\_\allowbreak{}ground} 4; error \texttt{pin\_\allowbreak{}to\_\allowbreak{}pin} 1; warning \texttt{unconnected\_\allowbreak{}wire\_\allowbreak{}endpoint} 1; warning \texttt{lib\_\allowbreak{}symbol\_\allowbreak{}mismatch} 1.
+\begin{itemize}
+\item ERC "clean" is not proof: e.g. IC1 symbol pins are all passive,\allowbreak{} so ERC checked nothing on the TUSB1106.
+\item 278 lib\_\allowbreak{}symbol\_\allowbreak{}issues: OLIMEX\_\allowbreak{}* symbol libraries not in the project tables.
+\item 8 similar\_\allowbreak{}labels: ISO\_\allowbreak{}RST/\allowbreak{}ISO\_\allowbreak{}CLK local labels vs iso\_\allowbreak{}rst/\allowbreak{}iso\_\allowbreak{}clk globals (case only; deliberate per DESIGN\_\allowbreak{}INTENT).
+\item 6 pin\_\allowbreak{}to\_\allowbreak{}pin warnings: U15 pins are "unspecified" (N-23).
+\item 12 power\_\allowbreak{}pin\_\allowbreak{}not\_\allowbreak{}driven: 8 are missing PWR\_\allowbreak{}FLAGs (N-07),\allowbreak{} 4 are U1 U14/\allowbreak{}U16/\allowbreak{}V14/\allowbreak{}V16,\allowbreak{} which the A1-style symbol calls GND but which are open SER1 pins on the CCGM1A2 (correct,\allowbreak{} N-07).
+\item pin\_\allowbreak{}to\_\allowbreak{}pin error U3.OUT ↔ U4.OUT = W-07.
+\end{itemize}
+\end{multicols}
+\subsection*{Parts reviewed}
+{\scriptsize\begin{longtable}{P{2.8cm}P{4.4cm}P{4.8cm}P{4.4cm}}\toprule Ref & Part & Datasheet & Status\\\midrule\endhead
+U1 & Cologne Chip CCGM1A2 (FBGA-324) & Gate\allowbreak{}Mate\_\allowbreak{}DS1001.pdf + pin list CSV & reviewed (3 agents: power,\allowbreak{} config,\allowbreak{} IO)\\
+U7,\allowbreak{} Y1 & RP2040; Abracon ABM8-272-T3 & RP2040.pdf,\allowbreak{} RP2040\_\allowbreak{}hw\_\allowbreak{}design.pdf,\allowbreak{} ABM8-272-T3.pdf & reviewed\\
+IC1 & TI TUSB1106PWR & TUSB1106.pdf (SCAS818E) & reviewed\\
+U8 & TI SN74LVC2T45DCUR & sn74lvc2t45.pdf (SCES516N) & reviewed 2026-12-06\\
+U15 & TI SN74LVC2G07DBVR & sn74lvc2g07.pdf (SCES308M) & reviewed 2026-12-06\\
+U4,\allowbreak{} U9,\allowbreak{} U12,\allowbreak{} U13 & Microchip MIC5219YM5 & MIC5219.pdf (DS20006021A) & reviewed\\
+U14,\allowbreak{} L3 & TI TPS62A02ADRL; Murata DFE252012F-1R0M & TPS62A02A.pdf (SLUSEG9E); L3: none & reviewed; L3 UNVERIFIED\\
+U3 & TI TPS22919DCK & TPS22919.pdf (SLVSEN5B) & reviewed\\
+U10,\allowbreak{} U11 & Lyontek LY68S3200SLT & LY68S3200SLT.pdf (Rev 1.2) & reviewed\\
+U2,\allowbreak{} U5 & Zetta ZD25WQ16C; W25Q16 (DNP) & ZD25WQ16C.pdf; W25Q16JV.pdf (Rev D) & reviewed\\
+CR1 & ECS-TXO-3225MV-100 & ECS-TXO-3225MV.pdf & reviewed\\
+D2 & SS12 /\allowbreak{} B5819W (SOD-123) & SS12\_\allowbreak{}Vishay.pdf (SMA only) & reviewed; B5819W UNVERIFIED\\
+Q1 & MMBT2222A (SOT-23) & MMBT2222A.pdf (Diodes DS30041 Rev 18-2) & reviewed; JSMSEMI part UNVERIFIED\\
+J2,\allowbreak{} J5 & GCT USB4216-03-A & USB4216-03-A\_\allowbreak{}GCT.pdf & reviewed\\
+J3 & Samtec FTSH-105-01-L-DV-K & FTSH-105-01-L-DV-K.pdf (catalog) & reviewed; pin-1/\allowbreak{}shroud UNVERIFIED\\
+J1,\allowbreak{} J4 & generic 2.54 mm headers & --- & reviewed (pinout vs netlist)\\
+LEDs (7),\allowbreak{} FPGA\_\allowbreak{}BUT1,\allowbreak{} FPGA\_\allowbreak{}RST1,\allowbreak{} RP-BOOT1,\allowbreak{} CFG\_\allowbreak{}SET1 & 0402 LEDs; Würth 434133025816; DSHP04TS-S & none available & reviewed electrically; mechanical pinout UNVERIFIED\\
+R,\allowbreak{} C (161) & passives & --- & checked in context of the ICs they serve\\
+MH1--MH4 & mounting holes & --- & not reviewed\\
+\bottomrule\end{longtable}}
+\subsection*{Datasheets used}
+{\scriptsize\begin{longtable}{P{3.4cm}P{10.2cm}P{3.4cm}}\toprule File & Source & Revision\\\midrule\endhead
+\texttt{ABM8-272-T3.\allowbreak{}pdf} & \url{https://abracon.com/datasheets/ABM8-272-T3.pdf} & Rev B\\
+\texttt{MIC5219.\allowbreak{}pdf} & \url{https://ww1.microchip.com/downloads/en/DeviceDoc/MIC5219-500mA-Peak-Output-LDO-Regulator-DS20006021A.pdf} & DS20006021A\\
+\texttt{TPS22919.\allowbreak{}pdf} & \url{https://www.ti.com/lit/ds/symlink/tps22919.pdf} & ---\\
+\texttt{TPS62A02A.\allowbreak{}pdf} & \url{https://www.ti.com/lit/ds/symlink/tps62a02a.pdf} & SLUSEG9E (Jun 2024)\\
+\texttt{ECS-TXO-3225MV.\allowbreak{}pdf} & \url{https://ecsxtal.com/store/pdf/ECS-TXO-3225MV.pdf} & ---\\
+\texttt{TXB0108.\allowbreak{}pdf} & \url{https://www.ti.com/lit/ds/symlink/txb0108.pdf} & SCES643L (Feb 2026) --- part removed,\allowbreak{} kept for resolved items\\
+\texttt{USB4216-03-A\_\allowbreak{}GCT.\allowbreak{}pdf} & \url{https://gct.co/files/drawings/usb4216.pdf} & drawing,\allowbreak{} PDF mod. 2025-07-28\\
+\texttt{Gate\allowbreak{}Mate\_\allowbreak{}DS1001.\allowbreak{}pdf} & \url{https://colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf} & DS1001 "latest" (PDF dated 2026-11-17)\\
+\texttt{RP2040.\allowbreak{}pdf} & \url{https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf} & PDF dated 2026-11-19\\
+\texttt{SS12\_\allowbreak{}Vishay.\allowbreak{}pdf} & \url{https://www.vishay.com/docs/88746/ss12.pdf} & Vishay 88746\\
+\texttt{RP2040\_\allowbreak{}hw\_\allowbreak{}design.\allowbreak{}pdf} & \url{https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf} & PDF dated 2026-08-20\\
+\texttt{W25Q16JV.\allowbreak{}pdf} & \url{https://www.winbond.com/resource-files/w25q16jv\%20spi\%20revd\%2008122016.pdf} & Rev D\\
+\texttt{FTSH-105-01-L-DV-K.\allowbreak{}pdf} & \url{https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf} & Samtec catalog page\\
+\texttt{MMBT2222A.\allowbreak{}pdf} & \url{https://www.diodes.com/assets/Datasheets/ds30041.pdf} & ---\\
+\texttt{ZD25WQ16C.\allowbreak{}pdf} & \url{https://atta.szlcsc.com/upload/public/pdf/source/20230227/377F8688CFA586E30BAF3C1DACB7B6CC.pdf} & PDF dated 2022-12-21\\
+\texttt{LY68S3200SLT.\allowbreak{}pdf} & \url{https://datasheet.lcsc.com/datasheet/pdf/f181a6134f23b74ac675bd9263d5401f.pdf?productCode=C261882} & Rev 1.2\\
+\texttt{sn74lvc2t45.\allowbreak{}pdf} & \url{https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf} & SCES516N (Jun 2024)\\
+\texttt{sn74lvc2g07.\allowbreak{}pdf} & \url{https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf} & SCES308M (Nov 2026)\\
+\texttt{TUSB1106.\allowbreak{}pdf} & references/\allowbreak{}tusb1106.pdf (repo) & SCAS818E (Sep 2010)\\
+\texttt{ts\_\allowbreak{}102221v150000p.\allowbreak{}pdf} & references/\allowbreak{} (repo) & ETSI TS 102 221 V15.0.0\\
+\texttt{usb\_\allowbreak{}20.\allowbreak{}pdf} & references/\allowbreak{} (repo) & USB 2.0 spec\\
+\texttt{Gate\allowbreak{}Mate\allowbreak{}A1-EVB\_\allowbreak{}Rev\_\allowbreak{}C.\allowbreak{}pdf} & references/\allowbreak{} (repo) & Olimex reference schematic\\
+\texttt{ISO\_\allowbreak{}7816-3\_\allowbreak{}2006.\allowbreak{}pdf} & \textasciitilde{}/\allowbreak{}Downloads (not in repo) & ISO/\allowbreak{}IEC 7816-3:2006\\
+\bottomrule\end{longtable}}
+\section{Changes since the previous review}\label{s:chg}
+{\footnotesize Newest first. Each item: what was wrong \ensuremath{\rightarrow} how it was resolved.\par}
+\begin{multicols}{2}\scriptsize
+\begin{itemize}[topsep=1pt,itemsep=2pt]
+\item \textbf{W-16} D2 value/\allowbreak{}datasheet SS12 (SMA) did not match the SOD-123 footprint and LCSC part. \ensuremath{\rightarrow} \textit{23:04: D2 = B5819W,\allowbreak{} LCSC C84354 (B5819W-TP,\allowbreak{} SOD-123),\allowbreak{} datasheet link updated.}
+\item \textbf{C-28} U14 input cap C65 replaced by C91/\allowbreak{}C92 (2 \ensuremath{\times} 2.2 \ensuremath{\mu}F). \ensuremath{\rightarrow} \textit{23:04 PCB: C91/\allowbreak{}C92 placed 2.9 /\allowbreak{} 3.9 mm from U14.}
+\item \textbf{C-15} L3 saturation current unknown. \ensuremath{\rightarrow} \textit{LCSC data for C435392 (DFE252012F-1R0M): 3.3 A /\allowbreak{} 4.7 A,\allowbreak{} above the 2 A converter rating.}
+\item \textbf{W-20} Reset button only pulled \textasciitilde{}RST\_\allowbreak{}FPGA to \ensuremath{\approx}0.6 V against the 200 \ensuremath{\Omega} reset-LED path (RP2040 RUN VIL 0.7 V). \ensuremath{\rightarrow} \textit{22:11: R1 1k \ensuremath{\rightarrow} 100 \ensuremath{\Omega} \ensuremath{\rightarrow} \ensuremath{\approx}0.19--0.22 V while pressed,\allowbreak{} reset LED \ensuremath{\approx}1.5--1.9 m\allowbreak{}A (verify/\allowbreak{}rstbtn\_\allowbreak{}sim.cir with R1 = 100).}
+\item \textbf{E-10} CFG\_\allowbreak{}FAIL1/\allowbreak{}FPGA\_\allowbreak{}RST2/\allowbreak{}FPGA\_\allowbreak{}LED1 anodes on +5V back-drove 2.5 V FPGA pins (reset node 3.06 V). \ensuremath{\rightarrow} \textit{22:01: CFG\_\allowbreak{}FAIL1 and FPGA\_\allowbreak{}RST2 anodes back on +2V5 with 200 \ensuremath{\Omega},\allowbreak{} FPGA user LED now yellow on +2V5 with 200 \ensuremath{\Omega}; the power LED moved to +5V/\allowbreak{}GND. Side effect on the reset-button level \ensuremath{\rightarrow} W-20.}
+\item \textbf{C-27} R77 200 \ensuremath{\Omega} fitted on V15 although Ser\allowbreak{}Des 1 is unused on the CCGM1A2. \ensuremath{\rightarrow} \textit{21:28: R77 DNP (V15 open,\allowbreak{} DS1001 p.168 Case 2).}
+\item \textbf{W-17} Green LEDs on +2V5 through 2 k\ensuremath{\Omega} effectively dark. \ensuremath{\rightarrow} \textit{21:28: CFG\_\allowbreak{}DONE LED now yellow (\ensuremath{\approx}0.3 m\allowbreak{}A,\allowbreak{} dim but visible); FPGA\_\allowbreak{}LED1/\allowbreak{}CFG\_\allowbreak{}FAIL1/\allowbreak{}FPGA\_\allowbreak{}RST2 anodes moved to +5V --- which creates E-10.}
+\item \textbf{W-01} TUSB1106 \textasciitilde{}OE/\allowbreak{}SOFTCON/\allowbreak{}SUSPND floating before FPGA configuration (PHY could drive D\ensuremath{\pm}). \ensuremath{\rightarrow} \textit{21:10: R56 100k pull-up on \textasciitilde{}OE,\allowbreak{} R55 100k pull-up on SUSPND \ensuremath{\rightarrow} PHY outputs off until configured. SOFTCON pull-down deliberately left out (N-24).}
+\item \textbf{W-06} USB-C shell pads of J2/\allowbreak{}J5 numbered "0" with no net. \ensuremath{\rightarrow} \textit{21:12 PCB: shell pads renamed SH and connected to GND.}
+\item \textbf{E-03} U1 value "CCGM1A1/\allowbreak{}2/\allowbreak{}4" did not define the die; population is die-specific. \ensuremath{\rightarrow} \textit{20:49: U1 = CCGM1A2. R41--R44 DNP (U14/\allowbreak{}U16/\allowbreak{}V14/\allowbreak{}V16 open) is correct for A2 with Ser\allowbreak{}Des 1 unused (DS1001 p.168 Case 2). Remaining R77 question \ensuremath{\rightarrow} C-27.}
+\item \textbf{C-01} Which die is the production build? \ensuremath{\rightarrow} \textit{CCGM1A2 (20:49).}
+\item \textbf{W-04} U13 EN fed through 100k (EN may fall below 2.0 V on J5 power). \ensuremath{\rightarrow} \textit{20:49: R69 = 10k \ensuremath{\rightarrow} EN \ensuremath{\ge} 4.25 V - 10 k\ensuremath{\Omega}\ensuremath{\cdot}25 \ensuremath{\mu}A = 4.0 V (MIC5219.pdf p.7).}
+\item \textbf{N-13} R55 (+2V5) /\allowbreak{} R56 (+1V8) VCC(I/\allowbreak{}O) selection could short the rails. \ensuremath{\rightarrow} \textit{20:49: R56 removed,\allowbreak{} IC1 VCC(I/\allowbreak{}O) tied to +2V5; R55 is now the 100k SUSPND pull-up.}
+\item \textbf{E-04} USB device pull-up R36 fitted on D-,\allowbreak{} D+ pull-up R33 DNP \ensuremath{\rightarrow} low-speed enumeration. \ensuremath{\rightarrow} \textit{20:28: R33 fitted (VPU \ensuremath{\rightarrow} J2 D+ A6/\allowbreak{}B6),\allowbreak{} R36 DNP. Full-speed attach as the gateware expects (TUSB1106 VPU switched by SOFTCON --- see W-01 for its default state).}
+\item \textbf{E-09} ISO divider (R34/\allowbreak{}R35/\allowbreak{}R32 = 22k/\allowbreak{}10k/\allowbreak{}15.3k) could not produce class B (Z 1.81 V,\allowbreak{} low 1.59 V,\allowbreak{} high 2.58 V). \ensuremath{\rightarrow} \textit{20:14: R35 = 31.6k,\allowbreak{} R32 = 14.3k \ensuremath{\rightarrow} iso\allowbreak{}V2 Z 3.03 V (class B),\allowbreak{} low 1.80 V (class C),\allowbreak{} simulated in verify/\allowbreak{}iso\_\allowbreak{}ldo\_\allowbreak{}sim.cir. Class A gateware rule kept as C-05.}
+\item \textbf{E-07} U15 on +2V5 (VIH 1.7 V) cannot read class C card I/\allowbreak{}O highs. \ensuremath{\rightarrow} \textit{20:14: U15.5 and C83 on +1V8 \ensuremath{\rightarrow} VIH = 0.65\ensuremath{\cdot}1.8 \ensuremath{\approx} 1.17 V; U8,\allowbreak{} R47 and bank EA stay on +2V5. 1A accepts the 2.5 V FPGA drive,\allowbreak{} 2Y is pulled to +2V5 (inputs/\allowbreak{}outputs 5.5 V tolerant,\allowbreak{} no back-feed into +1V8).}
+\item \textbf{E-01} MIC5219 dividers in the traditional orientation (+1V8 = 3.97 V,\allowbreak{} +3V3 = 1.99 V,\allowbreak{} ISO 3.97/\allowbreak{}2.10 V). \ensuremath{\rightarrow} \textit{19:49: R57/\allowbreak{}R58 = 22k/\allowbreak{}10k \ensuremath{\rightarrow} +1V8 1.807 V; R70/\allowbreak{}R71 = 6.04k/\allowbreak{}10k \ensuremath{\rightarrow} +3V3 3.298 V; R67/\allowbreak{}R68 = 10k/\allowbreak{}10k \ensuremath{\rightarrow} +2V5 2.484 V; ISO divider re-dimensioned (remaining class-B problem \ensuremath{\rightarrow} E-09). Designer confirmed the datasheet reference orientation.}
+\item \textbf{E-08} iso\allowbreak{}V1 from the 1.8 V bank cannot reach the 2.0 V MIC5219 enable threshold. \ensuremath{\rightarrow} \textit{19:42: bank EA back on +2V5 (iso\allowbreak{}V1 \ensuremath{\approx} 2.5 V \ensuremath{\ge} 2.0 V,\allowbreak{} MIC5219.pdf p.7).}
+\item \textbf{E-02} R76 tied PG\_\allowbreak{}Core to the reset net (rails dropped on reset; later: reset node over-driven to 3.2--4.0 V). \ensuremath{\rightarrow} \textit{R76 removed from PG\_\allowbreak{}Core/\allowbreak{}\ensuremath{\overline{\mbox{RST\_FPGA}}} (now the AS1 series resistor); R78 (now 10k) to +2V5 fitted. Reset node is referenced to +2V5 only.}
+\item \textbf{W-03} R84 = 100k too weak for two MIC5219 EN inputs. \ensuremath{\rightarrow} \textit{R84 = 10k: PG\_\allowbreak{}Core \ensuremath{\ge} 3.75 V (verify/\allowbreak{}V7.md).}
+\item \textbf{W-09} \ensuremath{\overline{\mbox{RST\_FPGA}}} idles above input limits. \ensuremath{\rightarrow} \textit{R76 no longer connects +5V-derived PG\_\allowbreak{}Core to the reset net.}
+\item \textbf{W-10} POR disabled and nothing guaranteed an RST\_\allowbreak{}N rising edge after the supplies are stable. \ensuremath{\rightarrow} \textit{R78 fitted (10k since 20:51) to +2V5 with C4 100 n\allowbreak{}F \ensuremath{\rightarrow} τ \ensuremath{\approx} 1 ms (\ensuremath{\approx}0.8 ms with the internal pull-ups) = the RC that DS1001 p.138 requires when POR is unused; reset button (R1 100 \ensuremath{\Omega} since 22:11) pulls RST\_\allowbreak{}N to \ensuremath{\approx}0.2 V.}
+\item \textbf{E-05} TXB0108 rail order (VCCA \ensuremath{\le} VCCB) violated for class C. \ensuremath{\rightarrow} \textit{U6 replaced by U8 SN74LVC2T45 (any VCCA/\allowbreak{}VCCB 1.65--5.5 V) and U15 SN74LVC2G07.}
+\item \textbf{E-06} Open-drain card I/\allowbreak{}O through the TXB0108,\allowbreak{} no pull-up. \ensuremath{\rightarrow} \textit{U15 open-drain TX + RX buffers,\allowbreak{} R66 10k to card VCC.}
+\item \textbf{W-19} R66/\allowbreak{}R47 "To\allowbreak{}Do". \ensuremath{\rightarrow} \textit{R66 = 10k (card pull-up),\allowbreak{} R47 = 10k to +2V5.}
+\item \textbf{C-26} AS0/\allowbreak{}AS1 straight from the FPGA to J1. \ensuremath{\rightarrow} \textit{R86/\allowbreak{}R76 1 k\ensuremath{\Omega} series resistors. Residual: bank EA is 2.5 V (VIN max 2.9 V); a 5 V source on J1.6/\allowbreak{}7 would push \ensuremath{\le} 2.5 m\allowbreak{}A into the clamp --- only an issue if a card drives C4/\allowbreak{}C8.}
+\item \textbf{N-22} Level-shifter inputs floating before configuration. \ensuremath{\rightarrow} \textit{R87 100k pull-down on iso\_\allowbreak{}rst,\allowbreak{} R88 100k pull-down on iso\_\allowbreak{}IO\_\allowbreak{}tx (I/\allowbreak{}O held low while the FPGA is unconfigured --- consistent with deactivation; card VCC is off then).}
+\item \textbf{C-17} +2V5 setpoint undefined. \ensuremath{\rightarrow} \textit{R67/\allowbreak{}R68 = 10k/\allowbreak{}10k \ensuremath{\rightarrow} 2.484 V.}
+\item \textbf{W-08} TXB0108 OE tied high while VCCB switches. \ensuremath{\rightarrow} \textit{Part removed.}
+\item \textbf{N-10} TXB0108 unused channels. \ensuremath{\rightarrow} \textit{Part removed.}
+\item \textbf{C-11 (part)} SPI\_\allowbreak{}FWD exposed on J4. \ensuremath{\rightarrow} \textit{J4.23 now GND,\allowbreak{} U1.R4 no-connect.}
+\item \textbf{C-12 (part)} EA\_\allowbreak{}B8 single-pin label. \ensuremath{\rightarrow} \textit{Removed; U1.G15 no-connect.}
+\end{itemize}
+\end{multicols}
+\end{document}

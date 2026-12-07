@@ -1,0 +1,48 @@
+* MIC5219 adjustable - behavioural model following the datasheet block diagram (p.4):
+* PNP pass transistor IN->OUT, error amplifier, bandgap reference, external R1 (OUT-ADJ), R2 (ADJ-GND).
+* REFGND=0: reference sits on OUT  (datasheet block diagram: Vref between OUT and the amp input)
+* REFGND=1: reference sits on GND  (traditional LDO, what the Qucs check assumed)
+.subckt mic5219 in out adj gnd params: refgnd=0
+Vref ref gnd DC 1.242
+* error: >0 means "output too low, increase drive"
+Berr err gnd V = {refgnd} ? (V(ref,gnd)-V(adj,gnd)) : (V(adj,gnd)-(V(out,gnd)-V(ref,gnd)))
+Bdrv b gnd I = 2.5m*(1+tanh(300*V(err,gnd)))
+Rbe in b 2k
+Q1 out b in PNPPASS
+.model PNPPASS PNP(BF=150 IS=1e-13 VAF=50)
+.ends
+
+.param rtop=10k rbot=22k
+Vin in 0 PWL(0 0 1m 5)
+X1 in out adj 0 mic5219 refgnd=0
+R1 out adj {rtop}
+R2 adj 0 {rbot}
+Cout out 0 4.7u
+Rload out 0 180
+X2 in out2 adj2 0 mic5219 refgnd=1
+R1b out2 adj2 {rtop}
+R2b adj2 0 {rbot}
+Cout2 out2 0 4.7u
+Rload2 out2 0 180
+.control
+set noaskquit
+foreach case "+1V8 R57=10k R58=22k" "+3V3 R70=10k R71=6.04k" "+2V5 R67=10k R68=10k" "ISO isoV2=Z R34=10k R35=22k" "ISO isoV2=0 R34=10k R35||R32=6.875k" "+1V8 swapped 22k/10k" "+3V3 swapped 6.04k/10k"
+end
+let k=0
+compose rt values 10k 10k 10k 10k 10k 22k 6.04k
+compose rb values 22k 6.04k 10k 22k 6.875k 10k 10k
+while k < 7
+  alter R1 = rt[k]
+  alter R2 = rb[k]
+  alter R1b = rt[k]
+  alter R2b = rb[k]
+  tran 10u 5m
+  meas tran vo_ds  find v(out)  at=4.9m
+  meas tran vadj_ds find v(adj) at=4.9m
+  meas tran vo_tr  find v(out2) at=4.9m
+  meas tran vadj_tr find v(adj2) at=4.9m
+  print rt[k] rb[k] vo_ds vadj_ds vo_tr vadj_tr
+  let k = k + 1
+end
+.endc
+.end

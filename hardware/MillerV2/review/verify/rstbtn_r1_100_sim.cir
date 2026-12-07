@@ -1,0 +1,21 @@
+* Reset button pressed: red LED from +2V5 via R45 200 ohm into ~RST_FPGA
+.model RED D(Is=2.9e-19 N=2 Rs=10)
+.model REDLO D(Is=2.9e-20 N=2 Rs=10)
+V25 v25 0 2.5
+D1 v25 k RED
+R45 k n 200
+R78 n v25 10k
+Rgm n v25 50k
+Rrp n v25 50k
+R1 n 0 100
+D2 v25 k2 REDLO
+R45b k2 n2 200
+R78b n2 v25 10k
+Rgmb n2 v25 50k
+Rrpb n2 v25 50k
+R1b n2 0 100
+.control
+op
+print v(n) @d1[id] v(n2) @d2[id]
+.endc
+.end

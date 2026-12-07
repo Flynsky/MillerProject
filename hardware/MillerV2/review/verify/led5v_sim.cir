@@ -1,0 +1,46 @@
+* LED anodes on +5V, cathodes via 2k to 2.5V-bank FPGA pins
+.model RED D(Is=2.9e-19 N=2 Rs=10)
+.model GRN D(Is=1.2e-25 N=2 Rs=10)   ; InGaN green, Vf ~2.75 V @1 mA
+.model CLMP D(Is=1e-14 N=1)
+V5 v5 0 5
+V25 v25 0 2.5
+* 1) reset node idle: LED+2k, R78 10k, GateMate ~50k, RP2040 RUN ~65k, clamps to 2.5
+D1 v5 k1 RED
+R1 k1 n1 2k
+R78 n1 v25 10k
+Rgm n1 v25 50k
+Rrp n1 v25 65k
+Dc1 n1 v25 CLMP
+* 2) CFG_FAILED pin high-Z (only clamp)
+D2 v5 k2 RED
+R2 k2 n2 2k
+Dc2 n2 v25 CLMP
+* 3) CFG_FAILED driven high 2.5 V
+D3 v5 k3 RED
+R3 k3 v25 2k
+* 4) green FPGA_LED: pin high-Z, and driven high
+D4 v5 k4 GRN
+R4 k4 n4 2k
+Dc4 n4 v25 CLMP
+D5 v5 k5 GRN
+R5 k5 v25 2k
+* 5) power-up: +2V5 rail still 0 V, reset node
+D6 v5 k6 RED
+R6 k6 n6 2k
+R78b n6 0 10k
+Dc6 n6 0 CLMP
+.control
+op
+print v(n1)
+print @dc1[id]
+print @d1[id]
+print v(n2)
+print @dc2[id]
+print @d3[id]
+print v(n4)
+print @dc4[id]
+print @d5[id]
+print v(n6)
+print @dc6[id]
+.endc
+.end

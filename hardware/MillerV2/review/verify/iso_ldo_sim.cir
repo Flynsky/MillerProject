@@ -1,0 +1,73 @@
+* ISO card supply U4 (MIC5219 adj, reference on OUT per datasheet) + U3 class-A switch
+* R34 = OUT->ADJ, R35 = ADJ->GND, R32 = ADJ->isoV2 (FPGA pin, 2.5 V bank)
+.subckt mic5219 in out adj gnd en
+Vref ref gnd DC 1.242
+Berr err gnd V = V(adj,gnd)-(V(out,gnd)-V(ref,gnd))
+Bdrv b gnd I = (V(en,gnd) > 2.0) ? 2.5m*(1+tanh(300*V(err,gnd))) : 0
+Rbe in b 2k
+Q1 out b in PNPPASS
+.model PNPPASS PNP(BF=150 IS=1e-13 VAF=50)
+.ends
+.param r34=22k r35=10k r32=15.3k
+Vin in 0 5
+Ven en 0 2.5
+Vu3 u3 0 0
+X1 in iso adj 0 en mic5219
+R34 iso adj {r34}
+R35 adj 0 {r35}
+R32 adj v2 {r32}
+* isoV2 pin: Rsw selects Z (1G) or driven; Vdrv sets level
+Vdrv v2d 0 0
+Rsw v2d v2 1G
+* class-A switch U3 (90 mOhm when on)
+Su3 in iso u3 0 SWU3
+.model SWU3 SW(Ron=0.09 Roff=1G Vt=1.0 Vh=0.1)
+Cout iso 0 9.5u
+Rload iso 0 1k
+.control
+set noaskquit
+foreach vals "22k 10k 15.3k" "22k 31.6k 14.3k"
+  echo "=== R34/R35/R32 = $vals"
+end
+let r34v = vector(2)
+compose r34v values 22k 22k
+compose r35v values 10k 31.6k
+compose r32v values 15.3k 14.3k
+let k=0
+while k < 2
+  alter R34 = r34v[k]
+  alter R35 = r35v[k]
+  alter R32 = r32v[k]
+  echo "### set" $&k "R34=" $&r34v[k] "R35=" $&r35v[k] "R32=" $&r32v[k]
+  * 1) isoV2 Z, U4 on
+  alter Rsw = 1G
+  alter Ven dc = 2.5
+  alter Vu3 dc = 0
+  tran 10u 3m
+  meas tran z_iso find v(iso) at=2.9m
+  meas tran z_adj find v(adj) at=2.9m
+  * 2) isoV2 low
+  alter Rsw = 30
+  alter Vdrv dc = 0
+  tran 10u 3m
+  meas tran low_iso find v(iso) at=2.9m
+  * 3) isoV2 high 2.5 V
+  alter Vdrv dc = 2.5
+  tran 10u 3m
+  meas tran high_iso find v(iso) at=2.9m
+  * 4) class A: U3 on, U4 off, isoV2 Z -> voltage at FPGA pin side of R32 = ADJ (no load)
+  alter Rsw = 1G
+  alter Ven dc = 0
+  alter Vu3 dc = 2.5
+  tran 10u 3m
+  meas tran a_iso find v(iso) at=2.9m
+  meas tran a_adj_z find v(adj) at=2.9m
+  alter Rsw = 30
+  alter Vdrv dc = 0
+  tran 10u 3m
+  meas tran a_adj_low find v(adj) at=2.9m
+  alter Vu3 dc = 0
+  let k = k + 1
+end
+.endc
+.end

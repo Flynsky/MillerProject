@@ -1,0 +1,62 @@
+[
+ {
+  "id": "C-23",
+  "sev": "CHECK",
+  "refpin": "U2",
+  "net": "+2V5",
+  "problem": "Procurement risk on U2: the symbol is Winbond W25Q16JVSS, the root-sheet change log says \"replacement from Winbond did work\", and the V1 BOM lists W25Q16JVSSIQ, yet W25Q16JV needs 2.7–3.6 V and U2 sits on +2V5. U2 has no MPN.",
+  "evidence": "Netlist U2 lib Memory_Flash:W25Q16JVSS, value ZD25WQ16C; W25Q16JV.pdf p.5/p.57; ZD25WQ16C.pdf (1.65–3.6 V); schematic note (fresh_eyes T-table).",
+  "fix": "Set MPN ZD25WQ16CSIGT and add \"do not substitute W25Q16JV\".",
+  "verdict": "fresh-eyes (FE-4)"
+ },
+ {
+  "id": "C-24",
+  "sev": "CHECK",
+  "refpin": "U12, U14",
+  "net": "+2V5",
+  "problem": "The schematic change log describes an \"adj Buck for IO voltages\" / multi-buck PMIC and RAM on 2V5; the netlist has one buck (VDD_CORE) and all IO banks on the U12 LDO (cause of W-15), RAM on +1V8.",
+  "evidence": "Schematic text notes vs netlist (verify/fresh_eyes.md FE-2).",
+  "fix": "Update notes or reinstate the IO buck.",
+  "verdict": "fresh-eyes (FE-2)"
+ },
+ {
+  "id": "C-25",
+  "sev": "CHECK",
+  "refpin": "R39, C47, U1.P16",
+  "net": "/Power/VDD_PLL",
+  "problem": "Note says VDD_PLL filter corner \"fg ~1 kHz\", but R39 = 1 Ω with C47 = 4.7 µF gives ≈34 kHz.",
+  "evidence": "Netlist R39 1 Ω, C47 4.7 µF; fc = 1/(2π·1·4.7µ) ≈ 33.9 kHz.",
+  "fix": "Confirm intended filtering (DS1001 PLL supply noise requirement).",
+  "verdict": "fresh-eyes (FE-5)"
+ },
+ {
+  "id": "N-19",
+  "sev": "NOTE",
+  "refpin": "title blocks",
+  "net": "—",
+  "problem": "Root sheet title block says \"MillerV1\", Rev C, Olimex URL; sheets 2–5 have no title/date/revision; PCB says \"Miller Project\" V2.",
+  "evidence": "schematic.pdf",
+  "fix": "Update title blocks.",
+  "verdict": "fresh-eyes (FE-1)"
+ },
+ {
+  "id": "N-20",
+  "sev": "NOTE",
+  "refpin": "notes at U13, U9",
+  "net": "+3V3, +1V8",
+  "problem": "Notes \"Needed only for the RP2040 USB Phy\" (+3V3) and \"Needed only for RAM\" (+1V8) are wrong: +3V3 also feeds RP2040 VREG_VIN and TUSB1106; +1V8 also feeds FPGA bank WC and J4.2.",
+  "evidence": "Netlist rail loads (rails.md).",
+  "fix": "Correct notes.",
+  "verdict": "fresh-eyes (FE-3)"
+ },
+ {
+  "id": "N-21",
+  "sev": "NOTE",
+  "refpin": "note at U4",
+  "net": "ISO",
+  "problem": "ISO note calls 500 mA a \"current limit\"; MIC5219 current limit is 700 mA typ / 1000 mA max.",
+  "evidence": "MIC5219.pdf p.6 (current limit 700 mA typ / 1000 mA max).",
+  "fix": "Correct note.",
+  "verdict": "fresh-eyes (FE-7)"
+ }
+]
