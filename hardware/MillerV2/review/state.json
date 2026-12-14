@@ -1,0 +1,180 @@
+{
+  "scopes": {
+    "schematic": {
+      "ok": true,
+      "hash": "e4ebb6e466ea61bf",
+      "files": {
+        "DirtyJtag.kicad_sch": "e11e707503b8cc6b",
+        "FpgaIOs.kicad_sch": "3dcc03214b7eeba7",
+        "FpgaMisc.kicad_sch": "a1f6bd11d02bdd81",
+        "MillerV2.kicad_sch": "28d81220893c9d0e",
+        "Power.kicad_sch": "2009714f9cfdc698",
+        "sym-lib-table": "52cf0a1aada71e7a"
+      },
+      "counts": {
+        "error: pin_to_pin": 1,
+        "warning: lib_symbol_issues": 280,
+        "warning: endpoint_off_grid": 6,
+        "warning: unconnected_wire_endpoint": 1,
+        "warning: lib_symbol_mismatch": 1,
+        "warning: similar_labels": 8,
+        "warning: pin_to_pin": 6,
+        "warning: footprint_link_issues": 8,
+        "warning: isolated_pin_label": 8,
+        "error: power_pin_not_driven": 12,
+        "warning: ground_pin_not_ground": 4
+      },
+      "context": null,
+      "instructions": "2118f49c5c97b352",
+      "session_id": "becf09ad-0c23-41a6-bd60-759a5a012456",
+      "reviewed_at": "2026-12-14T01:07:08+01:00",
+      "summary": "The MillerV2 schematic is unchanged since the last review. ERC counts are identical, and all 14 earlier findings remain open: S5, S7 and S15 are should-fix, the rest are notes. None of them stops the board from working. The main risks are:\n- intermittent configuration while WP#/HOLD# float on the FPGA flash (S5);\n- J2 back-feeding +5V onto its VBUS, with no VBUS sense (S7);\n- the thermal limit of the SOT-23 MIC5219 that supplies the whole +2V5 rail (S15).\n\nAll four MIC5219 feedback dividers and the TPS62A02 feedback were re-verified against the datasheet (Eq. 4-14: the reference sits between OUT and ADJ) and are correct. Two new notes: the V1 POR_EN jumper was dropped, and the ISO LDO output capacitance is below the datasheet's 22 µF for 1.8 V operation.",
+      "duration_min": 6.4,
+      "cost_usd": 3.0495175999999997,
+      "rechecked_hash": "e9ef21315fc2fd77",
+      "rechecked_at": "2026-12-14T01:11:33+01:00"
+    },
+    "pcb": {
+      "ok": true,
+      "hash": "01ff181738ff1db3",
+      "files": {
+        "MillerV2.kicad_dru": "831c0763790e3b02",
+        "MillerV2.kicad_pcb": "bde33389a99e8646",
+        "fp-lib-table": "c0d69af8ae6183e6"
+      },
+      "counts": {
+        "warning: connection_width": 1,
+        "unconnected": 0,
+        "parity": 210
+      },
+      "context": null,
+      "instructions": "2118f49c5c97b352",
+      "session_id": "fdd770df-7e84-4abd-9396-9c58778e389d",
+      "reviewed_at": "2026-12-14T01:07:08+01:00",
+      "summary": "Nothing on the PCB has changed since the last run. The board is fully routed with no unconnected items, no shorts and no clearance errors. DRC gives one real but minor problem, a 0.113 mm neck in the +2V5 plane on In2. Of the 210 parity warnings, 207 are noise: missing DigiPartNumber fields, and the merged VBUS/GND pads of the USB-C connectors J2 and J5. The other 3 are the open U5/C37 DNP mismatch. The open should-fix items (U5/C37 marked DNP only on the PCB, U1 value CCGM1A2, 0.25 mm via drill) were checked again and are still present.",
+      "duration_min": 1.1,
+      "cost_usd": 0.5657874,
+      "rechecked_hash": "70333216007e9275",
+      "rechecked_at": "2026-12-14T01:11:33+01:00"
+    },
+    "usability": {
+      "ok": true,
+      "hash": "7963f4057ff33182",
+      "files": {
+        "DirtyJtag.kicad_sch": "e11e707503b8cc6b",
+        "FpgaIOs.kicad_sch": "3dcc03214b7eeba7",
+        "FpgaMisc.kicad_sch": "a1f6bd11d02bdd81",
+        "MillerV2.kicad_sch": "28d81220893c9d0e",
+        "Power.kicad_sch": "2009714f9cfdc698",
+        "sym-lib-table": "52cf0a1aada71e7a",
+        "MillerV2.kicad_dru": "831c0763790e3b02",
+        "MillerV2.kicad_pcb": "bde33389a99e8646",
+        "fp-lib-table": "c0d69af8ae6183e6"
+      },
+      "counts": {},
+      "context": "d9435ac52b81101f",
+      "instructions": "2118f49c5c97b352",
+      "session_id": "3f5b9eb5-b036-4611-96a2-4200cabb04b6",
+      "reviewed_at": "2026-12-14T00:47:32+01:00",
+      "summary": "One of last run's ten suggestions is done: config flash U5 and C37 are now fitted, so the board can boot from flash without a PC. The other nine still apply unchanged. The most useful remaining ones: (1) an RP2040 reset button (U1), so a bad debugger flash can be recovered without pulling both USB cables, which matters on the remote-lab board; (2) a pin legend and pin-1 mark at the ISO header J1 (U3), whose cable pinout is unknown and whose BOM value is wrong; (3) protection where users touch the board: a current limit on the card supply (U5), ESD at J1 (U8), and sturdier USB-C sockets (U9). The label suggestions cost nothing and should be on the same F.Mask layer as the existing board text.",
+      "duration_min": 2.6,
+      "cost_usd": 1.5037292,
+      "rechecked_hash": "e6efda60ef9c9823",
+      "rechecked_at": "2026-12-14T01:11:33+01:00"
+    },
+    "improvements": {
+      "ok": false,
+      "hash": "09c9aac29d86e509",
+      "files": {
+        "DirtyJtag.kicad_sch": "404d3e8557a318ea",
+        "FpgaIOs.kicad_sch": "5a898a7aded6b787",
+        "FpgaMisc.kicad_sch": "94ddb50057b945fc",
+        "MillerV2.kicad_sch": "e225af4a172168a7",
+        "Power.kicad_sch": "26f7da293f4ab814",
+        "sym-lib-table": "52cf0a1aada71e7a",
+        "MillerV2.kicad_dru": "831c0763790e3b02",
+        "MillerV2.kicad_pcb": "dfc7fca948a6d794",
+        "fp-lib-table": "c0d69af8ae6183e6"
+      },
+      "counts": {},
+      "context": "2141a4d9e51b6a2c",
+      "instructions": "2118f49c5c97b352",
+      "session_id": "462dcd09-f93e-48e0-ab00-b489523d3f4d",
+      "reviewed_at": "2026-12-10T20:23:33+01:00",
+      "summary": "The biggest win is a BOM that imports cleanly into JLC. Seven fitted parts have no LCSC number (IC1, U2, U10, U11, C82, J1, J4), the RP2040 crystal Y1 has text instead of a C-number, and seven fields are malformed. That repeats the V1 \"missing oscillator\" failure mode on the DirtyJTAG clock and boot flash. Next, restore test pads and the RP2040 SWD access that V1 had (I1), and add fiducials (I2) and JLC design rules (I7) now that assembly moves to JLC. Lower-impact items: populate U5 for standalone boot (I6), switch to JLC basic passives (I3), reuse the U14 buck block for +2V5 (I4), and fit fixed-output MIC5219s (I5). All seven previous suggestions still apply.",
+      "duration_min": 3.4,
+      "cost_usd": 1.7275010000000002,
+      "rechecked_hash": "7f09186414b79c57",
+      "rechecked_at": "2026-12-14T01:11:33+01:00"
+    }
+  },
+  "timings": {
+    "prep": [
+      33.8,
+      32.8,
+      84.6,
+      92.0,
+      34.0,
+      10.8,
+      33.1,
+      49.8,
+      43.8,
+      34.5
+    ],
+    "schematic:fresh:default": [
+      567.8,
+      497.1,
+      453.2,
+      382.4
+    ],
+    "pcb:fresh:default": [
+      678.2,
+      137.7,
+      235.2,
+      137.3,
+      66.5
+    ],
+    "report": [
+      0.9,
+      1.1,
+      1.0,
+      2.8,
+      1.7,
+      1.2,
+      0.7,
+      1.7,
+      1.1,
+      1.0
+    ],
+    "usability:fresh:default": [
+      575.2,
+      247.9,
+      132.2,
+      156.1
+    ],
+    "pcb:resume:default": [
+      86.2
+    ],
+    "schematic:resume:default": [
+      133.2,
+      96.6
+    ],
+    "improvements:fresh:default": [
+      399.2,
+      206.0
+    ],
+    "usability:recheck:default": [
+      22.4
+    ],
+    "schematic:recheck:default": [
+      31.1
+    ],
+    "improvements:recheck:default": [
+      43.3
+    ],
+    "pcb:recheck:default": [
+      51.2
+    ]
+  },
+  "last_run": "2026-12-14T01:07:08+01:00"
+}

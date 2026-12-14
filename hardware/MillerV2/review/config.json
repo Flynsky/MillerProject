@@ -1,0 +1,19 @@
+{
+  "previous_revision": "../MillerV1",
+  "read_dirs": [],
+  "model": "",
+  "effort": "",
+  "claude": "",
+  "snapshot_exclude": [
+    "review",
+    "Gerbers",
+    "gerbers",
+    "packages3D",
+    "bom",
+    "BOM",
+    "*-backups",
+    ".history",
+    "fp-info-cache",
+    "*.lck"
+  ]
+}
