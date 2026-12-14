@@ -13920,7 +13920,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P22KLCT-ND"
+		(property "DigiPartNumber" "P22.0KLCT-ND"
 			(at 123.19 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -14838,7 +14838,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P1.5KLCT-ND"
+		(property "DigiPartNumber" "P1.50KLCT-ND"
 			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -16428,7 +16428,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 69.85 149.86 90)
 			(hide yes)
 			(show_name no)
@@ -17218,7 +17218,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 92.71 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -17876,7 +17876,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 69.85 147.32 90)
 			(hide yes)
 			(show_name no)
@@ -19040,7 +19040,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 209.55 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -19879,7 +19879,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P5.1KLCT-ND"
+		(property "DigiPartNumber" "P5.10KLCT-ND"
 			(at 55.88 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -20183,7 +20183,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P1.5KLCT-ND"
+		(property "DigiPartNumber" "P1.50KLCT-ND"
 			(at 63.5 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -20658,7 +20658,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P1.5KLCT-ND"
+		(property "DigiPartNumber" "P1.50KLCT-ND"
 			(at 195.58 148.59 90)
 			(hide yes)
 			(show_name no)
@@ -21640,7 +21640,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P5.1KLCT-ND"
+		(property "DigiPartNumber" "P5.10KLCT-ND"
 			(at 53.34 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -22242,7 +22242,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 92.71 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -22724,7 +22724,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 173.99 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -24294,7 +24294,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C37616412"
+		(property "LCSC" ""
 			(at 30.48 149.86 0)
 			(hide yes)
 			(show_name no)

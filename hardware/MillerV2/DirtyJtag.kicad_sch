@@ -6561,7 +6561,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C37616412"
+		(property "LCSC" ""
 			(at 27.94 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6917,7 +6917,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 222.25 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7302,7 +7302,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P5.1KLCT-ND"
+		(property "DigiPartNumber" "P5.10KLCT-ND"
 			(at 50.8 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -7540,7 +7540,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 59.69 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -7642,7 +7642,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P5.1KLCT-ND"
+		(property "DigiPartNumber" "P5.10KLCT-ND"
 			(at 48.26 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -8054,7 +8054,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ZD25WQ16C"
+		(property "Value" "BY25Q16AWSIG(T)"
 			(at 80.518 108.458 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8109,7 +8109,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "1092-MX25R1635FM2IH2-ND"
+		(property "DigiPartNumber" "5369-BY25Q16AWSIG(T)-ND"
 			(at 83.82 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8231,7 +8231,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 59.69 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -8595,7 +8595,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 85.09 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10801,7 +10801,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 87.63 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -12055,7 +12055,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 219.71 39.37 0)
 			(hide yes)
 			(show_name no)

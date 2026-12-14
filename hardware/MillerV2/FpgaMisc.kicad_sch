@@ -18701,7 +18701,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 31.75 105.41 90)
 			(hide yes)
 			(show_name no)
@@ -18956,7 +18956,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -19135,7 +19135,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 153.67 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -19270,7 +19270,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 41.91 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -19404,7 +19404,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 248.92 34.29 90)
 			(hide yes)
 			(show_name no)
@@ -19539,7 +19539,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 167.64 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -19746,7 +19746,7 @@
 				)
 			)
 		)
-		(property "Value" "ZD25WQ16C"
+		(property "Value" "BY25Q16AWSIG(T)"
 			(at 175.006 132.334 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19798,7 +19798,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "1092-MX25R1635FM2IH2-ND"
+		(property "DigiPartNumber" "5369-BY25Q16AWSIG(T)-ND"
 			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -20049,7 +20049,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 248.92 59.69 90)
 			(hide yes)
 			(show_name no)
@@ -25440,7 +25440,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 213.36 34.29 90)
 			(hide yes)
 			(show_name no)
@@ -25660,7 +25660,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 31.75 107.95 90)
 			(hide yes)
 			(show_name no)
@@ -26042,7 +26042,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 137.16 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -26179,7 +26179,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P33LCT-ND"
+		(property "DigiPartNumber" "P33.0LCT-ND"
 			(at 173.99 36.83 90)
 			(hide yes)
 			(show_name no)
@@ -26515,7 +26515,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -27228,7 +27228,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 158.75 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -27432,7 +27432,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 31.75 110.49 90)
 			(hide yes)
 			(show_name no)
@@ -27609,7 +27609,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 31.75 102.87 90)
 			(hide yes)
 			(show_name no)
@@ -27788,7 +27788,7 @@
 				)
 			)
 		)
-		(property "DigiPartNumber" "P10KLCT-ND"
+		(property "DigiPartNumber" "311-10.0KLRCT-ND"
 			(at 132.08 95.25 0)
 			(hide yes)
 			(show_name no)

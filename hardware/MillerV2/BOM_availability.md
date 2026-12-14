@@ -71,17 +71,21 @@ LCSC stock is fine for all of them. The C-numbers for resistors and LEDs are Chi
 
 Every number was looked up on digikey.com. Wrong or missing entries:
 
+> **Re-checked 2026-12-14 evening against the live schematic.** The rows marked "Fixed (not applied)" were written here but **never made it into the schematic**: neither the working tree nor HEAD / HEAD~1 has them. The old wrong numbers are still in the fields. ⛔ marks a row that still needs a fix.
+
 | Ref | Entry | Problem | Fix |
 |---|---|---|---|
-| C70, C71, C77 (22u 0805) | 490-5858-1-ND | This is the **18 pF** 0402 cap (Murata GRM1555C1H180JA01D), the same number as C6/C7 | ✔ **Fixed:** 587-3239-1-ND (Taiyo Yuden EMK212BBJ226MG-T, 16 V X5R, 446 in stock). The rails are only +1V8/+2V5/VDD_CORE. All 25 V 22 µF parts are 0 stock until 2027. |
-| R11, R14, … (24× 10k) | P10KLCT-ND | **Doesn't exist** | ✔ **Fixed:** 311-10.0KLRCT-ND (Yageo RC0402FR-0710KL, 12.5M in stock). Panasonic P10.0KLCT-ND is 0 stock until 2027-01-15. |
-| R33, R49 (1.5k) | P1.5KLCT-ND | Doesn't exist | ✔ **Fixed:** P1.50KLCT-ND (ERJ-2RKF1501X) |
-| R34, R57 (22k) | P22KLCT-ND | Doesn't exist | ✔ **Fixed:** P22.0KLCT-ND (ERJ-2RKF2202X) |
-| R3, R8, R79, R80 (5.1k) | P5.1KLCT-ND | Doesn't exist | ✔ **Fixed:** P5.10KLCT-ND (ERJ-2RKF5101X) |
-| R6, R7, … (33R) | P33LCT-ND | Doesn't exist | ✔ **Fixed:** P33.0LCT-ND (ERJ-2RKF33R0X) |
+| C70, C71, C77 (22u 0805) | 490-5858-1-ND | This is the **18 pF** 0402 cap (Murata GRM1555C1H180JA01D), the same number as C6/C7 | ✔ **Fixed in schematic** (by hand): 1276-6687-1-ND = Samsung CL21A226KQCLRNC, 6.3 V X5R ±10 %, ~18.8k in stock. 6.3 V is enough, because the rails are only +1V8/+2V5/VDD_CORE. (The earlier suggestion was 587-3239-1-ND.) |
+| R11, R14, … (27× 10k) | P10KLCT-ND | **Doesn't exist** (27 parts) | ⛔ **Fixed (not applied)** → use 311-10.0KLRCT-ND (Yageo RC0402FR-0710KL, 12.5M in stock). Panasonic P10.0KLCT-ND is 0 stock until 2027-01-15. |
+| R33, R49 (1.5k) | P1.5KLCT-ND | Doesn't exist | ✔ **Fixed in schematic:** P1.50KLCT-ND (ERJ-2RKF1501X) |
+| R34, R57 (22k) | P22KLCT-ND | Doesn't exist | ✔ **Fixed in schematic:** P22.0KLCT-ND (ERJ-2RKF2202X) |
+| R3, R8, R79, R80 (5.1k) | P5.1KLCT-ND | Doesn't exist | ✔ **Fixed in schematic:** P5.10KLCT-ND (ERJ-2RKF5101X) |
+| R6, R7, … (33R) | P33LCT-ND | Doesn't exist | ✔ **Fixed in schematic:** P33.0LCT-ND (ERJ-2RKF33R0X) |
 | J1 (2×4, PinHeader **male** footprint, horizontal) | S5557-ND | Sullins PPPC042LJBN-RC is a **female** right-angle socket | Decide male or female, then match the footprint or the part number |
-| U14 | 296-TPS62A02ADRLRCT-ND | Correct part, but 0 stock until 2027-04 | See section 1 |
-| C47, C48, … (4u7) | 311-1734-1-ND | Yageo CC0402MRX5R6BB475 (10 V, ±20 %) is a **Marketplace** listing (third-party seller, 64 weeks lead time). Samsung CL05A475KP5NRNC (1276-1480-1-ND) is 0 stock. | ✔ **Fixed:** 478-KGM05CR51A475KHCT-ND (KYOCERA AVX KGM05CR51A475KH = 0402ZD475KAT2A, 10 V X5R ±10 %, 128 in stock, sold by DigiKey). C63 sits on ISO (up to 5 V), so ≥ 10 V is needed. |
+| U14 | 296-TLV62585PDRLRCT-ND | The field actually holds the **TLV62585PDRLR**, while the value and LCSC say TPS62A02ADRL. Checked against the datasheets (SLVSEP4, SLUSEG9E): **drop-in**. Same DRL pinout (1 GND, 2 SW, 3 VIN, 4 EN, 5 FB, **6 PG**), same 0.6 V FB, and 1 µH + 22 µF is a recommended combination. Differences: 1.5 MHz instead of 2.4 MHz, 3 A instead of 2 A, auto PSM at light load. DigiKey has ~6.6k in stock. (Do **not** use TLV62585DRL without the P: pin 6 is NC.) | Make value, LCSC and DigiKey name the same part. Either set the value to TLV62585PDRLR (then LCSC needs a new C-number), or keep the TPS62A02A and wait for the backorder. |
+| C47, C48, … (4u7) | 311-1734-1-ND | ✔ **OK.** Yageo CC0402MRX5R6BB475, 10 V X5R ±20 %, sold by DigiKey directly, 340,561 in stock (DigiKey page checked 2026-12-14). The earlier "Marketplace" finding was wrong. The 64 weeks is only the manufacturer's standard lead time. 10 V is enough for C63 on ISO (up to 5 V). | — |
+| U2, U5 | 5369-BY25Q16AWSIG(T)-ND | ✔ **New part** (replaces ZD25WQ16C / MX25R): BYTe/Boya BY25Q16AWSIG(T). Checked against the Boya datasheet Rev 2.0: 1.65–3.6 V, so +2V5 works. "S" = SOP8 208 mil, which fits `SOIC-8_5.3x5.3mm`. **Winbond-style registers:** QE = SR2 bit 1 (S9), 35h reads SR2, and 01h takes 2 bytes (SR1+SR2). So the `boot2_w25q080` in `dirtyJtag.uf2` should boot unchanged. ~9k in stock. U5 is now **fitted** (`dnp no`), so 2 pcs. Is that intended? | — |
+| U10, U11 | 706-IS66WVS4M8ALL-104NLI-ND | ✔ The part fits (checked against the ISSI datasheet Rev A2). The value and datasheet fields still say LY68S3200SLT. Only 111 in stock, and DigiKey takes no backorders. | Set the value to IS66WVS4M8ALL-104NLI and swap the datasheet |
 
 Correct and in stock: 100n Samsung CL05B104KP5VPNC (10 V), 18p Murata, 2u2 Taiyo Yuden LMK105BJ225KV-F (10 V), all three LEDs (Würth 150040RS/VS/YS73240), Würth buttons, Same Sky DIP switch, USB4216-03-A, Samtec FTSH (SAM8799-ND), J4 Sullins NPTC152KFMS-RC (30-pin SMD socket), TUSB1106PWR, RP2040, TPS22919, MIC5219, SN74LVC2T45, SN74LVC2G07, IS66WVS4M8ALL (only 111 in stock), MX25R1635FM2IH2, ABM8-272-T3, ECS TCXO, DFE252012F, MMBT2222A (Diotec), B5819W, and the other resistors. R39/R81/R82 P1.0JCT-ND is 5 %, while the LCSC part is 1 %.
 
@@ -99,3 +103,9 @@ Still unchecked, because the datasheet sites block automated access: the IS66WVS
   - VDD 1.65–1.95 V (DigiKey).
 - **U14 TPS62A02NADRLR is not a drop-in.** On the "N" variants, pin 6 is OUT (output-voltage sense) instead of PG (TI SLUSEG9E, Table 5-1). On this board, pin 6 drives PG via R85. Options: backorder the ADRLR (DigiKey, April 2027), check Mouser, or switch to TPS62A02APDDCR (SOT-23-6, LCSC C25687169 in stock), which needs a footprint change.
 - **CFG_SET1 DS05-127-2-04BK-SMT:** body 6.65 × 5.4 mm, 1.27 mm pitch. The land pattern against the KingTek footprint (pad rows at ±3.81 mm) is **still unchecked**, because the Same Sky datasheet can't be fetched automatically.
+- **U10/U11 IS66WVS4M8ALL-104NLI vs LY68S3200SLT** (ISSI datasheet Rev A2 compared with the Lyontek datasheet Rev 1.2): **compatible.**
+  - Pinout is identical: 1 CE#, 2 SO/SIO1, 3 SIO2, 4 VSS, 5 SI/SIO0, 6 CLK, 7 SIO3, 8 VDD.
+  - "N" = 8-pin SOIC 150 mil. VDD 1.65–1.95 V (ALL; **not** BLL = 3 V). Bank WC and the PSRAM VCC are both +1V8.
+  - 1 KB page wrap and 150 µs power-up on both.
+  - The same commands exist on both: 03h/0Bh/EBh (6 wait cycles), 02h/38h, 35h/F5h.
+  - Differences: the ISSI's **tCEM (max CE# low time) is 4 µs** at 85 °C (1 µs at 105 °C) instead of 5 µs, so the PSRAM controller's burst length has to stay below that. ISSI also has 66h/99h reset, 9Fh ID and C0h burst length, and allows 03h/0Bh in QPI.

@@ -6,54 +6,40 @@ Notes Claude keeps between review runs (what the design is, what was already ver
 
 # MillerV2 schematic review memory (updated 2026-12-14, review 6)
 
-## Design
-- GateMate U1 (value CCGM1A2, symbol CCGM1A1, BGA-324) on an Ibex smart-card board. Sheets: / (TUSB1106 IC1 + J2 USB-C, ISO7816 block, LEDs, J4 2x15), /Debugger/ (RP2040 U7 DirtyJtag, U2 flash, Y1, J5 USB-C via D2 B5819W to +5V, J3 Ibex JTAG), /FpgaIOs/, /FpgaMisc/ (U5 config flash, PSRAM U10/U11 on +1V8, CR1 10 MHz, CFG DIP, reset), /Power/.
-- Power: U14 TPS62A02 → VDD_CORE 1.10 V (R53 1k / R54 2k ∥ R61 3.01k; R64 DNP). MIC5219 adjustable from +5V: U9 +1V8 (R57 22k/R58 10k), U12 +2V5 (10k/10k), U13 +3V3 (R70 6.04k/R71 10k, EN R69 10k). U9/U12 EN = PG_Core (R84 **10k** to +5V, R85 0R from U14 PG, C73 DNP). VDD_PLL/SER/SER_PLL via R39/R81/R82 1 Ω.
-- MIC5219 Eq. 4-14 (DS20006021A p.17, review/datasheets/MIC5219.pdf): Vout = 1.242·(R2/R1+1), R1 = OUT→ADJ, reference relative to OUT. All dividers are VERIFIED correct (1.807 / 2.484 / 3.298 V; ISO 3.03 V with isoV2 Hi-Z, 1.80 V with isoV2 low). Do not re-flag them.
-- ISO: U3 TPS22919 (Class A 5 V, ON=isoV0, R29 pull-down) + U4 MIC5219 (ON=isoV1, R26 pull-down; FB R34 22k/R35 31.6k/R32 14.3k to isoV2) → net ISO. U8 LVC2T45 (VCCA +2V5, VCCB ISO, DIR fixed A→B) for RST/CLK, R87 pull-down on iso_rst. U15 LVC2G07 on +1V8 for I/O, R66 10k to ISO, R47 pull-up rx, R88 pull-down tx. J1 2x4, AUX pins via R86/R76 1k.
-- USB PHY: IC1 VCC(5.0)+VREG = +3V3 (bypass mode OK), VCC_IO +2V5, R37/R38 33 Ω, R33 1.5k on D+ (R36 DNP), CC 5.1k on J2 and J5.
-- Reset: RST_N = ~{RST_FPGA}: R78 10k to +2V5, C4 100n to GND, FPGA_RST1 via R1 100 Ω, FPGA_RST2 LED via R45, J4.25. POR_EN is open (V1 had it jumpered on). R10 DNP.
-- J3 FTSH footprint uses DIP/CCW pad numbering that matches the symbol; mapped to the Samtec odd/even numbering it is the standard ARM 10-pin JTAG pinout. VERIFIED OK, do not flag.
-- Datasheets live in hardware/MillerV2/review/datasheets/ (GateMate DS1001, MIC5219, TUSB1106, RP2040, TPS22919, LVC2T45/2G07, ZD25WQ16C …). Older per-part analyses are in review/components/*.md; some predate the current design (old R76→PG_Core and "ToDo" values), so do not copy those findings.
-
-## Verified OK
-- Bank voltages: WC +1V8 (PSRAM); WA/WB/SA/SB/EA/EB/NA/NB +2V5; VDD_CLK +2V5; VDD_SB N18/T18 via R16/R18 0Ω.
-- CFG_MD pull-downs + DIP to +2V5; JTAG pull-ups/downs R21/R22/R23; SER_RTERM R20 200 Ω (V1: 200R 1%).
-- RP2040: 6 IOVDD pins with 7×100n, DVDD C15/C81, QSPI CS pull-up + BOOT button, RUN R31 pull-up.
-- CR1 pinout (E/D, GND, OUT, VDD); Y1 Crystal_GND24 pin 1/3 crystal.
-- LED currents except JTAG_LED3 (S10); PWR_LED2 via Q1 OK.
-- +1V8 and +2V5 have 22 µF (C70, C77); ISO does not (new note).
-
-## Open findings (ids)
-S5, S7, S15 (should_fix); S4, S6, S8, S9, S10, S11, S12, S13, S17, S18, S19, S20, plus new notes on POR_EN and on ISO output capacitance.
-ERC baseline: 280 lib_symbol_issues, 12 power_pin_not_driven, 8 similar_labels, 8 footprint_link, 8 isolated_pin_label, 6 off-grid, 6+1 pin_to_pin, 4 ground_pin_not_ground, 1 unconnected wire, 1 lib_symbol_mismatch. If the counts change, look at what changed.
-
-## Open questions
-- Real +2V5 load current (S15); A1 vs A2 toolchain (S4); isoV2 HDL drive mode (S20); J1 cable pinout (S12).
-
 ## PCB
 
 # MillerV2 PCB review notes (2026-12-14, 6th run)
 
-## Design
-- GateMate FPGA (U1 BGA-324 0.8 mm, at 124.25/98.35), RP2040 DirtyJtag debugger (U7, Y1, J5 USB-C), TUSB1106 USB PHY (IC1, J2 USB-C), ISO7816 block (J1, U3/U4/U8/U15 area near 130-145/120-133), buck U14 TPS62A02 -> VDD_CORE (L3, C91/C92), config flashes U2 (RP2040) and U5 (FPGA).
-- 4-layer: F, In1 (+5V/GND), In2 (+2V5, VDD_CORE strip), B. Mounting holes MH1-4 (M3 pad via).
+## BOM
 
-## DRC state (unchanged in runs 5 and 6)
-- 0 unconnected, no shorts or clearance errors. 1 connection_width (+2V5 In2 neck at 64.5/73.1, uuid 80f3bd12...).
-- 210 parity: 199 DigiPartNumber (noise), 8 J2/J5 A9/B9/A12/B12 merged pads (noise), 3 U5/C37 DNP/value (real, P14).
+## BOM (review 1, 2026-12-14)
 
-## Open findings (all still present 2026-12-14)
-- P14 U5/C37 DNP + U5 value "NA" only on the PCB (should_fix, sure)
-- P2 all 557 vias 0.45/0.25; Board Setup min hole 0.25, annular 0.075 (should_fix, check)
-- P3 U1 value CCGM1A2 vs A1 toolchain (should_fix, check)
-- P5, P7, P8 (stackup 17 µm inner), P9 (203 refs hidden, silk checks ignored, no fiducials), P10/P15 Y1, P11 J1 overhang, P12 power, P13 MH1 y 132.207 vs MH4 131.8
+### Fields in use
+- LCSC (187 parts, JLC assembly planned), DigiPartNumber (197, DigiKey = single-source plan, commit "added digikey to BOM").
+- Leftover: Fieldname 1/2/3 (45, Olimex placeholders), Value 2M (C37, U5), LCSC Part (U15 duplicate), Note=PB-Free (U1/U10/U11), Mouser/Manufacturer (IC1 only, SnapEDA).
 
-## Quick re-check recipe
-- Vias: grep "^\t\t(drill 0.25)" count vs "(via" count in .kicad_pcb.
-- positions.csv: U1 value, U5 value, MH y coordinates.
-- .kicad_pro: silk_* / missing_courtyard severities, min_through_hole_diameter.
-- 19 footprints have dnp attr on the PCB; only U5/C37 mismatch the schematic.
+### Decoded / verified
+- 100n: DigiKey CL05B104KP… = 10 V X7R 0402; LCSC C1525 = Samsung 16 V X7R. OK on +5V/ISO.
+- Resistors: DigiKey P…LCT/P…JCT = Panasonic ERJ-2RKF (1%) / ERJ-2GE (0 Ω, 1 Ω) 0402. Several numbers lack 3-digit format (P10KLCT, P5.1KLCT, P33LCT, P1.5KLCT, P22KLCT): open check.
+- RP2040 C2040 / 2648-SC0914(13) OK. U1 DigiKey 4158-CCGM1A2-BGA324 OK, no LCSC (consign).
+- J2/J5 DigiKey USB4216-03-A OK; LCSC C37616412 = USB4215 (REPORT.md E-12, still open).
+- L3 C435392 DFE252012F-1R0M 3.3/4.7 A OK (REPORT C-15). D2 C84354 B5819W SOD-123 OK.
+- DNP set consistent with schematic memory (R36, R41–R44, R77, R64, R10, R17/R19, R40, C73, C79; R12/MH excluded).
+
+### Open BOM findings (this run)
+- CRIT: 490-5858-1-ND on both C6/C7 (18p) and C70/C71/C77 (22u).
+- CRIT: U14 DigiKey = TLV62585PDRLR (wrong part); LCSC C5820994 unverified as TPS62A02ADRLR.
+- CRIT (likely): J2/J5 LCSC USB4215.
+- Substitutions: U2/U5 ZD25WQ16C → MX25R1635FM2IH2 (boot2/QE/LP-mode check); U10/U11 LY68S3200SLT → IS66WVS4M8ALL-104NLI; CFG_SET1 KingTek → CUI DS05-127-2-04BK-SMT (pads).
+- Cap ratings: 2u2 C107369/587-6016, 4u7 C368809/311-1734 on +5V (C33,C64,C75,C78,C91,C92) and ISO (C38,C63) unknown, want ≥10 V.
+- MIC5219 C145689 / 576-1282-1-ND must be adjustable YM5.
+- LCSC missing: IC1, U2, U5, U10, U11, C82, J1, J4; malformed: Y1 text, CFG_FAIL1/FPGA_RST2 MPN+C917184, buttons leading space, CR1 trailing space.
+- J1 S5557-ND / J4 S5685-ND unverified; buttons LCSC G-Switch C778166 on Würth footprint (C-29).
+- U5/C37 DNP mismatch on PCB = P14.
+
+### Re-check recipe
+- bom_digest "Same part number, different value" section: the 490-5858 conflict should disappear.
+- Grep netlist for DigiPartNumber of U14 and LCSC of J2/J5/Y1/C82.
 
 ## Usability
 

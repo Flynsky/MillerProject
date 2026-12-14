@@ -1,7 +1,237 @@
 {
   "project": "MillerV2",
-  "updated": "2026-12-14T01:14:58+01:00",
+  "updated": "2026-12-14T20:59:44+01:00",
   "findings": [
+    {
+      "id": "B3",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "J2/J5 have no LCSC number after removing the USB4215 entry",
+      "severity": "should_fix",
+      "category": "BOM",
+      "sheet": "/",
+      "location": "USB-C J2 (PHY) and J5 (debugger), BOM line 21",
+      "refs": [
+        "J2",
+        "J5"
+      ],
+      "nets": [
+        "+5V"
+      ],
+      "kicad_ids": [],
+      "problem": "The wrong LCSC number C37616412 (USB4215-03-A) was removed, but no replacement was entered. With JLC assembly, both USB-C connectors would be left unplaced, so the board would have no USB on either port unless the connectors are consigned or hand-soldered.",
+      "fix": "Enter the JLC C-number of GCT USB4216-03-A on J2/J5, or mark them as consigned or hand-soldered and order them from DigiKey (2073-USB4216-03-ACT-ND).",
+      "certainty": "sure",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "notes": [
+        {
+          "at": "2026-12-14T20:31:12+01:00",
+          "text": "changed!",
+          "pending": false,
+          "answered_at": "2026-12-14T20:38:15+01:00",
+          "reply": "Thanks, the wrong USB4215 number is gone. J2/J5 now have no LCSC number, so JLC won't place them unless you add the USB4216 C-number or consign the connectors."
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "changed",
+          "note": "In the netlist, J2 and J5 now have an empty LCSC field. The wrong USB4215 number C37616412 is gone, and DigiKey 2073-USB4216-03-ACT-ND is unchanged.",
+          "notes": true,
+          "reply": "Thanks, the wrong USB4215 number is gone. J2/J5 now have no LCSC number, so JLC won't place them unless you add the USB4216 C-number or consign the connectors."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B4",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "PSRAM and CFG switch still order a different part than drawn; flash fixed",
+      "severity": "should_fix",
+      "category": "BOM",
+      "sheet": "/FpgaMisc/",
+      "location": "U10/U11 (PSRAM), CFG_SET1 (config DIP switch); U5 stale field",
+      "refs": [
+        "U10",
+        "U11",
+        "CFG_SET1",
+        "U5"
+      ],
+      "nets": [
+        "PSRAM_CS#",
+        "+1V8"
+      ],
+      "kicad_ids": [],
+      "problem": "U2/U5 are fixed: Value and DigiKey are both BY25Q16AWSIG(T), a 208-mil, 1.65–3.6 V, Winbond-style 16 Mbit flash (checked against the BY25Q80AW family datasheet). Two substitutions remain. (1) U10/U11 have Value LY68S3200SLT and symbol LY68S3200SLT(SOIC-8_150mil), but the order is DigiKey 706-IS66WVS4M8ALL-104NLI-ND (ISSI 32 Mbit 1.8 V QSPI PSRAM). The voltage matches +1V8, but the package, pinout and quad-mode commands have not been checked against the footprint and the PSRAM controller gateware. (2) CFG_SET1 has a KingTek DSHP04TS footprint, but the order is DigiKey 2223-DS05-127-2-04BK-SMT-CT-ND (Same Sky). The land pattern has not been compared. Minor: U5 still has the old field 'Value 2M=ZD25WQ16CSIGT(SOIC-8_208mils)'.",
+      "fix": "For U10/U11, either set Value/MPN to IS66WVS4M8ALL-104NLI and confirm the SOIC-8 150-mil pinout and command set against the LY68S3200 footprint and the gateware, or order LY68S3200SLT. For CFG_SET1, compare the DS05-127-2-04BK-SMT pads with the KingTek DSHP04TS footprint; if they differ, change the footprint or order the KingTek part (LCSC C319050). Delete or update the stale 'Value 2M' field on U5.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:58:13+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "Unchanged: U2/U5 still have value ZD25WQ16C with DigiKey 1092-MX25R1635FM2IH2-ND, U10/U11 still have LY68S3200SLT with 706-IS66WVS4M8ALL-104NLI-ND, and CFG_SET1 still has the KingTek footprint with 2223-DS05-127-2-04BK-SMT-CT-ND."
+        },
+        {
+          "at": "2026-12-14T20:58:13+01:00",
+          "kind": "recheck",
+          "status": "changed",
+          "note": "The flash part of B4 is fixed. U2 and U5 now have Value BY25Q16AWSIG(T) and DigiKey 5369-BY25Q16AWSIG(T)-ND, so value and order match, and the 16 Mbit size matches the drawn ZD25WQ16C. Per the BY25Q80AW family datasheet (~/Downloads/BY25Q80AW.pdf), S = 208 mil SOP-8 (fits the 5.3 mm footprint), W = 1.65–3.6 V (OK on +2V5), and QE is in SR2 with 35h/31h (works with Pico-SDK boot2_w25q080). The pins on U2/U5 are unchanged. Two items are still open: U10/U11 still have Value LY68S3200SLT but order IS66WVS4M8ALL, and CFG_SET1 still has the KingTek DSHP04TS footprint but orders Same Sky DS05-127. U5 also still carries a stale \"Value 2M=ZD25WQ16CSIGT\" field."
+        }
+      ],
+      "last_checked": "2026-12-14T20:58:13+01:00",
+      "session_id": "859500bc-4cd5-4fd3-af18-317ef8d838f2",
+      "chat": [
+        {
+          "at": "2026-12-14T20:54:50+01:00",
+          "q": "5369-BY25Q80AWSIG(T)-ND does this work?",
+          "a": "The answer is **probably not as a direct swap**. The likely blocker is the package size, and the flash size needs one check.\n\nI couldn't open the DigiKey or Boya pages from here, and there's no Boya datasheet in `references/`. So the part data below comes from Boya's normal part naming and is marked **check**. The board data comes from `_review_inputs/schematic_digest.md`, `bom_digest.md` and `MillerV2.kicad_pcb`.\n\n## What the board needs (U2 and U5)\n\n- **Footprint:** both use `Package_SO:SOIC-8_5.3x5.3mm_P1.27mm` (208 mil). The pads sit at x = ±3.5875 mm and are 1.625 mm long, so each pad runs from about 2.78 mm to 4.40 mm out from the centre (`MillerV2.kicad_pcb` lines 14077 and 46232).\n- **Supply:** pin 8 of both chips is on **+2V5**.\n- **U2** is the RP2040 boot flash. Its nets are `/Debugger/CSn`, `/Debugger/IO0`–`IO3` and `/Debugger/CLK`.\n- **U5** is the GateMate config flash. Its nets are `/FpgaMisc/FPGA_SPI_CSN`, `/FpgaMisc/FPGA_SPI_D0`–`D3` and `/FpgaMisc/FPGA_SPI_CLK`.\n- **Size:** what's drawn is a 16 Mbit part (ZD25WQ16C, the same as on the Olimex EVB).\n\n## BY25Q80AWSIG against that\n\n| Point | Assessment |\n|---|---|\n| **Package** | In Boya's naming, the \"S\" in `…AW-S-IG` normally means SOP-8 **150 mil**, and 8 Mbit parts are rarely sold in 208 mil. A 150 mil SOIC has its feet at about 1.9–3.0 mm from the centre. That overlaps the 208 mil pads (which start at 2.78 mm) by only about 0.2 mm, so it can't be assembled reliably. **If DigiKey's package field says 0.154\" / 3.90 mm, it doesn't fit.** (check) |\n| **Voltage** | \"AW\" is Boya's wide-voltage range, 1.65–3.6 V, which covers +2V5. A 2.7–3.6 V variant (BS) would **not** work on +2V5. (check against the datasheet) |\n| **Commands (U2, RP2040)** | BY25Q parts work like Winbond chips: the QE bit is in status register 2, they accept the 0x35/0x31 commands and EBh quad reads. So the Pico-SDK `boot2_w25q080` should work, which is better than the MX25R1635F. Boya flash is common on RP2040 boards. The maximum clock at 2.5 V still needs checking against the datasheet. (likely OK) |\n| **Size (U2)** | 8 Mbit = 1 MB is plenty for DirtyJtag. |\n| **Size (U5, GateMate)** | This is half of what's drawn. RIGSoC puts its firmware into BRAM init, so the bitstream can be large. Check that the biggest bitstream (RIGSoC `Impl/impl.bit` after `make soc`) is **under 1,048,576 bytes**. If it isn't, or you aren't sure, use a 16 Mbit part. (check) |\n| **openFPGALoader** | It may report the flash as unknown, but generic SPI programming usually still works. (check) |\n\n## Recommendation\n\n- **If you want to keep the 208 mil footprint:** use a 16 Mbit, wide-voltage, Winbond-style flash in 208 mil. That's the drawn **ZD25WQ16C** (ZD25WQ16CSIGT is the 208 mil version, as noted in U5's BOM field), or a Boya/Winbond equivalent explicitly listed as SOIC-8 208 mil and rated 1.65–3.6 V.\n- **If you really want the BY25Q80AWSIG:**\n  1. Change the U2/U5 footprints to `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` and re-route.\n  2. Confirm the RIGSoC bitstream is under 1 MB.\n  3. Set Value (or an MPN field) to `BY25Q80AWSIG` so the BOM matches what you order. That mismatch is what finding B4 is about.",
+          "refreshed": false
+        },
+        {
+          "at": "2026-12-14T20:56:19+01:00",
+          "q": "you can find the datasheet in the Downloads folder",
+          "a": "Yes, **BY25Q80AWSIG works on U2 and U5 as drawn**. I was wrong last time: in Boya's code **S means 208 mil, not 150 mil**, so the package fits. The only open point is whether 8 Mbit is enough for the FPGA bitstream on U5.\n\nBased on `~/Downloads/BY25Q80AW.pdf` (BYTe Semiconductor, Rev 2.7), the schematic digest and `MillerV2.kicad_pcb`.\n\n| Check | Datasheet | Board | Result |\n|---|---|---|---|\n| **Package** | p.72–73: order code `BY25Q80AW·S·I·G(T)`, where **S = SOP8 208 mil** (T = 150 mil), I = −40…85 °C, (T) = tube. p.67: E = 7.85–7.98 mm, L = 0.60–0.70 mm, so each lead foot sits about 3.3–4.0 mm from the centre. | `SOIC-8_5.3x5.3mm_P1.27mm` pads sit about 2.78–4.40 mm from the centre. | ✅ fits |\n| **Pinout** | p.6: 1 /CS, 2 SO/IO1, 3 /WP/IO2, 4 VSS, 5 SI/IO0, 6 SCLK, 7 /HOLD/IO3, 8 VCC. | U2 and U5 pins 1–8 are on the same functions (for example U5.1 = `/FpgaMisc/FPGA_SPI_CSN`, U5.8 = `+2V5`). | ✅ |\n| **Supply** | p.59: 1.65–3.6 V (\"W\" suffix). | Both chips on +2V5. | ✅ |\n| **QE / status registers (U2, RP2040 boot2)** | p.13–14, 26: QE is SR2 bit S9. SR2 is read with 35h and written with 31h or with 01h plus 2 bytes. EBh quad read with continuous-read mode bits (p.33). | This is the Winbond scheme that Pico-SDK `boot2_w25q080` expects. | ✅ likely boots DirtyJtag. The MX25R problem from finding B4 goes away. |\n| **Speed** | p.63, 2.3–3.6 V: 03h up to 85 MHz, EBh/6Bh/BBh up to 100 MHz. | The RP2040 default boot2 clock is 62.5 MHz. | ✅ |\n| **Size (U2)** | 8 Mbit = 1 MB | DirtyJtag is much smaller | ✅ |\n| **Size (U5, GateMate config)** | 8 Mbit = 1 MB | The drawn part is 16 Mbit (ZD25WQ16C, like the Olimex EVB). | ⚠️ **check**: the largest bitstream must be under 1,048,576 bytes. RIGSoC puts its firmware in BRAM, so check the size of `Impl/impl.bit` after `make soc`. I don't know the full CCGM1A1 bitstream size, and the GateMate datasheet isn't in the files. |\n\nTwo smaller points I couldn't verify from the files (**check**):\n- **GateMate SPI read command:** I don't know which command GateMate uses for SPI boot in your CFG_MD setting. The flash supports 03h, 0Bh, 3Bh, 6Bh, BBh and EBh, so a standard command should work.\n- **openFPGALoader:** it may not know the flash's JEDEC ID and print a warning, but it should still program it with generic commands.\n\n**What to change:**\n- Set U2's (and U5's, if you use it there) Value or MPN field to `BY25Q80AWSIG` and the DigiKey field to `5369-BY25Q80AWSIG(T)-ND`. That fixes the \"value doesn't match the part ordered\" part of B4 for these two chips.\n- If the bitstream size is borderline or unknown, put the 8 Mbit part on U2 only. Keep a 16 Mbit, 208 mil, 1.65–3.6 V part on U5. The same datasheet family has a 16 Mbit version (order code density \"16\"), but its order code isn't in this PDF, so check on DigiKey that it exists.",
+          "refreshed": false
+        },
+        {
+          "at": "2026-12-14T20:59:44+01:00",
+          "q": "i added the 5369-BY25Q16AWSIG(T)-ND for 16MBit, datasheet in download",
+          "a": "Yes. **BY25Q16AWSIG(T) works for both U2 and U5**, and the flash part of finding B4 is now closed. I checked it against `~/Downloads/BY25Q16AW.pdf` (BYTe QA-DT-067 Rev 2.0), the current `bom_digest.md` and `schematic_digest.md`, and the U2/U5 pads in `MillerV2.kicad_pcb`.\n\n| Check | Datasheet | Board (U2, U5) | Result |\n|---|---|---|---|\n| **Part code** | p.75–76: `BY25Q16AW·S·I·G(T)` means 16 Mbit, 1.65–3.6 V, **S = SOP8 208 mil**, I = −40…85 °C, G = halogen-free, (T) = tube. BY25Q16AWSIG is listed as a valid part number. | Value and DigiKey field are both `BY25Q16AWSIG(T)` / `5369-BY25Q16AWSIG(T)-ND`. | ✅ value and order match |\n| **Package** | p.70: E = 7.70–8.10 mm, L = 0.50–0.80 mm, so each lead foot sits about 3.05–4.05 mm from the centre. | `SOIC-8_5.3x5.3mm_P1.27mm`: pads at ±3.5875 mm, 1.625 mm long, so they cover about 2.78–4.40 mm from the centre. | ✅ fits |\n| **Pinout** | p.6: 1 /CS, 2 SO/IO1, 3 /WP/IO2, 4 VSS, 5 SI/IO0, 6 SCLK, 7 /HOLD/IO3, 8 VCC. | U2: 1 = `/Debugger/CSn` … 8 = `+2V5`. U5: 1 = `/FpgaMisc/FPGA_SPI_CSN` … 8 = `+2V5`. Nothing changed. | ✅ |\n| **Supply** | p.2: 1.65–3.6 V | +2V5 | ✅ |\n| **Quad enable (QE) / status registers** | p.13–14: QE is SR2 bit S9, default 0. SR3 bit S23 (HOLD/RST) defaults to 0, so pin 7 starts as /HOLD (it becomes IO3 once QE = 1). This is the Winbond register layout. | RP2040 Pico-SDK `boot2_w25q080` sets QE in SR2. | ✅ RP2040 should boot DirtyJtag. I didn't re-read the 16 Mbit write-status page; the register layout matches the 8 Mbit part, where 01h with 2 bytes and 31h are confirmed. |\n| **Speed** | p.66, 2.3–3.6 V: fC = 100 MHz for 0Bh/3Bh/6Bh/BBh/EBh, fR = 85 MHz for 03h. | RP2040 default boot2 runs at 62.5 MHz. | ✅ |\n| **Size** | 16 Mbit | Same as the drawn ZD25WQ16C and the Olimex EVB. | ✅ the bitstream-size question from my earlier answer is resolved |\n\nThe old GateMate open point remains: I don't know which read command GateMate uses for SPI boot in your CFG_MD setting, because its datasheet isn't in the files. The flash supports all the standard read commands, so this is low risk.\n\n**Still open in finding B4** (unchanged in the current BOM):\n1. **U5 has a stale field:** `Value 2M=ZD25WQ16CSIGT(SOIC-8_208mils)` still names the old part. Delete it or update it to `BY25Q16AWSIG`.\n2. **U10/U11 (PSRAM_CS#, +1V8):** the Value is `LY68S3200SLT` but the order is `706-IS66WVS4M8ALL-104NLI-ND`. Either set Value/MPN to the ISSI part and check its pinout and quad commands against the PSRAM controller, or order the LY68S3200SLT.\n3. **CFG_SET1:** the footprint is KingTek `DSHP04TS`, but the order is Same Sky `2223-DS05-127-2-04BK-SMT-CT-ND`. Compare the land patterns, or order the KingTek part (LCSC C319050 is already in the fields).",
+          "refreshed": false
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "0402 caps on +5V and ISO (5 V) have an unknown voltage rating",
+      "severity": "should_fix",
+      "category": "BOM",
+      "sheet": "/Power/",
+      "location": "+5V input caps and ISO card-supply caps",
+      "refs": [
+        "C33",
+        "C64",
+        "C75",
+        "C78",
+        "C91",
+        "C92",
+        "C38",
+        "C63"
+      ],
+      "nets": [
+        "+5V",
+        "ISO"
+      ],
+      "kicad_ids": [],
+      "problem": "The 2u2 parts (LCSC C107369 / DigiKey 587-6016-1-ND, Taiyo Yuden) and the 4u7 parts (C368809 / 311-1734-1-ND, Yageo) are used on +5V, and on ISO, which carries 5 V for class A cards. The values don't state the voltage or dielectric, and I can't decode these numbers to a rating. 0402 2.2/4.7 µF parts are often rated 6.3 V or even 4 V. At 6.3 V the margin on a hot-plugged USB 5 V rail is thin, and DC bias leaves well under half the capacitance, which matters for the U14 input and the U4/U3 output. The 100n parts are fine: CL05B104KP… is 10 V X7R, and LCSC C1525 is the Samsung 16 V X7R.",
+      "fix": "Check the rating of C107369 and C368809 in the LCSC/DigiKey data. On +5V and ISO use ≥10 V X5R/X7R (a separate BOM line if needed), and keep 6.3 V for the 1.1–3.3 V rails. Put the voltage and dielectric in the value (e.g. 2u2/10V/X5R).",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "Unchanged: 2u2 is still 587-6016-1-ND / C107369 (including C33, C38, C64, C75, C78, C91, C92) and 4u7 is still 311-1734-1-ND / C368809 (including C63). The values still give no voltage rating."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B6",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "Confirm the MIC5219 part numbers are the adjustable version",
+      "severity": "should_fix",
+      "category": "BOM",
+      "sheet": "/Power/",
+      "location": "U4 (ISO), U9 (+1V8), U12 (+2V5), U13 (+3V3)",
+      "refs": [
+        "U4",
+        "U9",
+        "U12",
+        "U13"
+      ],
+      "nets": [
+        "+1V8",
+        "+2V5",
+        "+3V3",
+        "ISO"
+      ],
+      "kicad_ids": [],
+      "problem": "All four regulators use pin 4 as ADJ with external dividers. Only the adjustable MIC5219YM5 has ADJ on pin 4. On the fixed MIC5219-x.xYM5 versions pin 4 is BYP, so a fixed part would give the wrong rail voltage (e.g. 3.3 V on the PSRAM rail). I could not decode LCSC C145689 or DigiKey 576-1282-1-ND to the exact suffix.",
+      "fix": "In the distributor data, confirm that C145689 and 576-1282-1-ND are MIC5219YM5(-TR), the adjustable version without a voltage code.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U4, U9, U12 and U13 still have DigiKey 576-1282-1-ND and LCSC C145689. Still not confirmed as the adjustable MIC5219YM5."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B7",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "LCSC numbers missing or malformed on several placed parts",
+      "severity": "should_fix",
+      "category": "BOM",
+      "sheet": "/",
+      "location": "Whole BOM, LCSC field",
+      "refs": [
+        "Y1",
+        "IC1",
+        "U2",
+        "U5",
+        "U10",
+        "U11",
+        "C82",
+        "J1",
+        "J4",
+        "CFG_FAIL1",
+        "FPGA_RST2",
+        "FPGA_BUT1",
+        "FPGA_RST1",
+        "RP-BOOT1",
+        "CR1",
+        "U1"
+      ],
+      "nets": [],
+      "kicad_ids": [],
+      "problem": "Assembly is planned at JLCPCB (LCSC numbers). Missing: IC1, U2, U5, U10, U11, J1, J4 and C82. C82 is the same 2u2 as the other 19, only the field is empty. Malformed: Y1's field holds 'ABRACON ABM8-272-T3' instead of a C-number, so JLC wouldn't place the RP2040 crystal. CFG_FAIL1/FPGA_RST2 have 'TJ-S1005CL4T5ALC2R-A5 C917184'. The three buttons have ' C778166' with a leading space, and CR1 has 'C2442721 ' with a trailing space. JLC's BOM import may not match these, and those parts would then be left off silently. U1 isn't stocked at JLC and has to be consigned.",
+      "fix": "Enter bare C-numbers: C107369 on C82, a real C-number for the ABM8-272-T3 on Y1, and C5353597 (ZD25WQ16CSIGT) on U2/U5. Use a JLC equivalent such as C2671848 (TUSB1106IPWRQ1, TSSOP-16) on IC1 if acceptable. Strip the text and spaces from the LED, button and CR1 fields. Mark U1, U10/U11 (and J1/J4 if hand-soldered) as consigned.",
+      "certainty": "sure",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "Still open: Y1's LCSC field is 'ABRACON ABM8-272-T3'. C82 has no LCSC. CFG_FAIL1/FPGA_RST2 have ' TJ-S1005CL4T5ALC2R-A5 C917184'. The buttons have ' C778166' and CR1 has 'C2442721 '. IC1, U2, U5, U10, U11, J1 and J4 still have no LCSC, and J2/J5 have now lost theirs too (see B3)."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
     {
       "id": "P2",
       "scope": "pcb",
@@ -25,7 +255,7 @@
       "problem": "All 557 vias are still 0.45 mm pad with a 0.25 mm drill, which leaves a 0.1 mm annular ring. MillerV1 (same BGA, made by Aisler) and this project's own netclass default use 0.45/0.3. Board Setup still allows a 0.25 mm minimum hole and a 0.075 mm annular ring, so a clean DRC doesn't prove the vias meet the fab's limits. If 0.25 mm is below Aisler's 4-layer standard, the order will be rejected or cost more.",
       "fix": "Look up Aisler's current 4-layer minimum drill and annular ring. If 0.25 mm is not standard, change the vias to 0.45/0.3 (Edit → Edit Track & Via Properties), refill the zones and rerun DRC. Either way, enter Aisler's values as min_through_hole_diameter and min_via_annular_width in Board Setup.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "session_id": "dca37874-3afe-461d-9653-dd3250c5edbb",
       "history": [
@@ -40,9 +270,328 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "All 557 vias still have a 0.25 mm drill (557 matches for drill 0.25, none for 0.3). The .kicad_pro still sets min_through_hole_diameter to 0.25 and min_via_annular_width to 0.075."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "All 557 vias still use a 0.25 mm drill. Board Setup still has min_through_hole_diameter 0.25 and min_via_annular_width 0.075."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "P7",
+      "scope": "pcb",
+      "status": "open",
+      "first_seen": "2026-12-09T20:14:08+01:00",
+      "title": "Parity: U14 DigiPartNumber names TLV62585P but the part is TPS62A02A; other field mismatches",
+      "severity": "should_fix",
+      "category": "Schematic parity",
+      "sheet": "PCB",
+      "location": "Whole board; J2 and J5",
+      "refs": [
+        "U14",
+        "C70",
+        "C71",
+        "C77",
+        "J2",
+        "J5"
+      ],
+      "nets": [
+        "VDD_CORE",
+        "+5V",
+        "GND"
+      ],
+      "kicad_ids": [
+        "2c737f1c-010c-4ca5-943b-4dd090cc5770",
+        "7e1d9a06-11cf-464a-a112-fb29d51f1021"
+      ],
+      "problem": "In the schematic, U14's value, symbol and datasheet are TPS62A02ADRL, but its DigiPartNumber is 296-TLV62585PDRLRCT-ND. The PCB still has 296-TPS62A02ADRLRCT-ND. A DigiKey order built from the schematic BOM would buy a different buck converter. It has not been checked whether that part is pin- and function-compatible with this circuit. C70, C71 and C77 have different DigiPartNumbers on the PCB (490-5858-1-ND) and in the schematic (1276-6687-1-ND). On the PCB, J2 and J5 have LCSC C37616412, but the schematic field is empty. These differences only matter for ordering. The 8 J2/J5 'no pad for A9/B9/A12/B12' warnings are still harmless.",
+      "fix": "Choose the part U14 should be and make the value, symbol, LCSC and DigiPartNumber agree (most likely 296-TPS62A02ADRLRCT-ND). Enter the J2/J5 LCSC number in the schematic and confirm which 22u part C70, C71 and C77 should use. Then run Update PCB from Schematic (F8). If you like, exclude the 8 J2/J5 pad warnings in the DRC dialog.",
+      "certainty": "likely",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T01:11:33+01:00",
+          "kind": "recheck_all",
+          "status": "changed",
+          "note": "There are now 213 parity warnings. 199 are 'Missing symbol field DigiPartNumber' and 8 are the merged USB-C pads on J2/J5 (A9/B9/A12/B12); these remain harmless. The other 6 are the real mismatches in P14 (U5 value; DNP on U5, C37, R24, R27, R28)."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "changed",
+          "note": "The 199 'Missing symbol field DigiPartNumber' warnings are gone, and the 8 harmless J2/J5 A9/B9/A12/B12 pad warnings remain. There are 6 new field-mismatch warnings. In the netlist, U14's value, symbol and datasheet are TPS62A02ADRL, but its DigiPartNumber is 296-TLV62585PDRLRCT-ND, which is a different part."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "S7",
+      "scope": "schematic",
+      "status": "open",
+      "first_seen": "2026-12-09T20:14:08+01:00",
+      "title": "J2 (PHY USB-C) VBUS hard-wired to +5V: back-drives host, no VBUS sense",
+      "severity": "should_fix",
+      "category": "USB",
+      "sheet": "/",
+      "location": "Root sheet, J2 VBUS / +5V",
+      "refs": [
+        "J2",
+        "D2",
+        "J5",
+        "IC1"
+      ],
+      "nets": [
+        "+5V"
+      ],
+      "kicad_ids": [],
+      "problem": "Unchanged. The root-sheet note says the backfeed is 'not an issue' because of the diode drop on the debugger side. That covers the case where both hosts are powered. It does not cover two other cases:\n1. With the board powered from J5, J2 drives about 4.6 V into an unpowered host or hub on J2. A USB device must not do this.\n2. J2's VBUS is merged into +5V, so the FPGA cannot tell whether a host is attached to J2. That leaves no correct moment to assert SOFTCON (D+ pull-up via R33).",
+      "fix": "Feed +5V from J2 through an ideal diode (e.g. a load switch with reverse blocking). This keeps about 5 V for Class A cards; see S19. Add a VBUS sense divider (e.g. 100k/100k from J2's VBUS) into a spare 2.5 V FPGA ball in bank WB or EA.",
+      "certainty": "likely",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T01:11:33+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J2 VBUS pins A4/A9/B4/B9 still connect directly to +5V. There is no reverse-blocking switch and no VBUS sense divider."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J2 VBUS pins A4/A9/B4/B9 still connect directly to +5V. No ideal diode was added and there is no VBUS sense net to the FPGA."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "S15",
+      "scope": "schematic",
+      "status": "open",
+      "first_seen": "2026-12-10T20:15:48+01:00",
+      "title": "U12 linear 5 V→2.5 V LDO in SOT-23-5 carries the whole +2V5 rail",
+      "severity": "should_fix",
+      "category": "Power",
+      "sheet": "/Power/",
+      "location": "Power, U12 (+2V5)",
+      "refs": [
+        "U12",
+        "U1",
+        "U7",
+        "U5",
+        "U2",
+        "IC1",
+        "CR1",
+        "J4"
+      ],
+      "nets": [
+        "+2V5",
+        "+5V"
+      ],
+      "kicad_ids": [],
+      "problem": "Unchanged. +2V5 feeds:\n- every GateMate I/O bank except WC, plus VDD_CLK and VDD_SB;\n- RP2040 IOVDD;\n- flashes U2 and U5, and oscillator CR1;\n- TUSB1106 VCC_IO, U8 VCCA and the LEDs;\n- J4 pin 1 for external loads.\nU12 is a linear MIC5219 dropping 2.5 V. In SOT-23-5 (θJA ≈ 220 °C/W) it reaches Tj 125 °C at about 0.45 W, which is only about 180 mA at 25 °C ambient. The datasheet says the part is 'designed for 150–200 mA'. Beyond that, thermal shutdown takes down the FPGA I/O and the debugger. V1 used a buck here.",
+      "fix": "Estimate the +2V5 budget. If it can exceed about 150 mA, use a buck (a second TPS62A02, as in V1). Give U12 a generous copper pour in every case.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T01:11:33+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U12 is still a MIC5219YM5 (SOT-23-5) running from +5V and producing +2V5."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U12 is still a MIC5219YM5 in SOT-23-5 (IN=+5V, OUT=+2V5, EN=PG_Core). No buck converter was added for +2V5."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B2",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "U14 orders TLV62585P (pin-compatible substitute), BOM still says TPS62A02ADRL",
+      "severity": "nice_to_have",
+      "category": "BOM",
+      "sheet": "/Power/",
+      "location": "Power, VDD_CORE buck (BOM line 62)",
+      "refs": [
+        "U14",
+        "L3"
+      ],
+      "nets": [
+        "VDD_CORE",
+        "+5V"
+      ],
+      "kicad_ids": [],
+      "problem": "U14's DigiKey number is TLV62585PDRLR. The value, symbol and LCSC field (C5820994, still unconfirmed) are for TPS62A02ADRL. Per the TPS62A02A datasheet the parts are pin-to-pin compatible on SOT-563. They are not identical, though. The TLV62585 switches at about 1.5 MHz instead of 2.4 MHz, is rated 3 A, and uses power-save mode at light load instead of forced PWM. A DigiKey build and a JLC build would therefore fit different regulators on VDD_CORE without the BOM saying so.",
+      "fix": "Record the substitution, e.g. Value 'TPS62A02ADRL / TLV62585PDRLR' or an MPN field. From the TLV62585 datasheet, confirm that the 'P' variant has PG on pin 6 (PG_Core is used) and the same 0.6 V FB reference, and that L3 (1 µH) and C71 meet its requirements. In the JLC part search, confirm that C5820994 is a DRL-package part of one of the two types.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "notes": [
+        {
+          "at": "2026-12-14T20:31:47+01:00",
+          "text": "this is a pin compaitble replacement, needed as Digikey is out of stock",
+          "pending": false,
+          "answered_at": "2026-12-14T20:38:15+01:00",
+          "reply": "You're right: TI's TPS62A02A datasheet lists the TLV62585 (DRL) as pin-to-pin compatible, so this is no longer critical. The BOM should still say which part is ordered, and the two parts behave differently in a few points."
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "changed",
+          "note": "The TPS62A02A datasheet (review/datasheets/TPS62A02A.pdf, p.1 Features) says 'Pin-to-pin compatible with the TLV62585 (DRL)', so the DigiKey TLV62585PDRLR fits the footprint and the netlist. What remains: the BOM value and symbol still say TPS62A02ADRL, LCSC C5820994 is unverified, and the two parts behave differently.",
+          "notes": true,
+          "reply": "You're right: TI's TPS62A02A datasheet lists the TLV62585 (DRL) as pin-to-pin compatible, so this is no longer critical. The BOM should still say which part is ordered, and the two parts behave differently in a few points."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B8",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "Several Panasonic DigiKey numbers don't follow the 1% ERJ-2RKF naming",
+      "severity": "nice_to_have",
+      "category": "BOM",
+      "sheet": "/",
+      "location": "Resistor lines 29, 30, 32–34, 40, 41",
+      "refs": [
+        "R11",
+        "R14",
+        "R3",
+        "R6",
+        "R33",
+        "R34"
+      ],
+      "nets": [],
+      "kicad_ids": [],
+      "problem": "DigiKey names Panasonic 0402 1% parts with three significant digits: P10.0KLCT-ND, P5.10KLCT-ND, P33.0LCT-ND, P1.50KLCT-ND, P22.0KLCT-ND. The BOM uses P10KLCT-ND (27 parts), P5.1KLCT-ND, P33LCT-ND, P1.5KLCT-ND and P22KLCT-ND, which may not exist. Other lines (P1.00KLCT, P2.00KLCT, P14.3KLCT, P100KLCT, P0.0JCT, P1.0JCT) follow the scheme.",
+      "fix": "Run the BOM through DigiKey's BOM manager and correct the numbers that don't resolve.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The BOM still uses P10KLCT-ND, P5.1KLCT-ND, P33LCT-ND, P1.5KLCT-ND and P22KLCT-ND."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B9",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "Connectors J1/J4: values are symbol defaults and DigiKey numbers unverified",
+      "severity": "nice_to_have",
+      "category": "BOM",
+      "sheet": "/",
+      "location": "J1 ISO header, J4 2x15 expansion socket",
+      "refs": [
+        "J1",
+        "J4"
+      ],
+      "nets": [],
+      "kicad_ids": [],
+      "problem": "J1's value is 'Conn_02x04_Counter_Clockwise' and J4's is 'Conn_02x15_Odd_Even' (symbol names). Their DigiKey numbers S5557-ND and S5685-ND (Sullins) have to be a 2×4 right-angle male header and an SMD 2×15 socket to match the footprints (PinHeader_2x04 Horizontal, PinSocket_2x15 Vertical_SMD).",
+      "fix": "Confirm the two Sullins parts and set a real value or MPN.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J1 (value Conn_02x04_Counter_Clockwise, S5557-ND) and J4 (value Conn_02x15_Odd_Even, S5685-ND) are unchanged."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B10",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "Button LCSC part (G-Switch) on a Würth footprint, land pattern unchecked",
+      "severity": "nice_to_have",
+      "category": "BOM",
+      "sheet": "/FpgaMisc/",
+      "location": "FPGA_BUT1, FPGA_RST1, RP-BOOT1",
+      "refs": [
+        "FPGA_BUT1",
+        "FPGA_RST1",
+        "RP-BOOT1"
+      ],
+      "nets": [],
+      "kicad_ids": [],
+      "problem": "Value and DigiKey (732-13663-1-ND) are the Würth 434133025816, but LCSC C778166 is a G-Switch tact switch (REPORT.md C-29). The body is the same size, but the pads were not compared.",
+      "fix": "Compare the G-Switch drawing with the Würth WS-TASV footprint, or put a JLC number for the Würth part.",
+      "certainty": "check",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "FPGA_BUT1, FPGA_RST1 and RP-BOOT1 still have the Würth 434133025816 footprint and value with LCSC ' C778166' (G-Switch)."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B11",
+      "scope": "bom",
+      "status": "open",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "Template and leftover fields clutter the BOM and split identical lines",
+      "severity": "nice_to_have",
+      "category": "BOM",
+      "sheet": "/",
+      "location": "Fields Fieldname 1/2/3, Value 2M, LCSC Part, Note, Mouser fields",
+      "refs": [
+        "C37",
+        "U5",
+        "U15",
+        "IC1",
+        "C4",
+        "C84"
+      ],
+      "nets": [],
+      "kicad_ids": [],
+      "problem": "45 parts carry Olimex placeholder fields 'Fieldname 1/2/3 = Value 1/2/3'. These split identical parts into separate BOM lines (lines 1/2, 4/5, 28/46, 30/33, 32/34, 37/38). C37's 'Value 2M' says 100nF/10V/20%/X5R, which contradicts its X7R part numbers. U5's 'Value 2M' is ZD25WQ16CSIGT, while DigiKey orders an MX25R. U15 has a duplicate 'LCSC Part' field. IC1 alone has SnapEDA Mouser/Manufacturer fields, and U1/U10/U11 have 'Note=PB-Free'. D2's symbol is SS12, but the part is a B5819W. The C40–C61 '_tiny' footprint is the same 0402 part and is harmless.",
+      "fix": "Delete Fieldname 1/2/3, Value 2M, LCSC Part and Note with the Symbol Fields Table. Add one MPN/Manufacturer field for all parts.",
+      "certainty": "sure",
+      "last_seen": "2026-12-14T20:38:15+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The bom_digest still shows Fieldname 1/2/3 on 45 parts, Value 2M on C37 ('100nF/10V/20%/X5R') and U5, the duplicate 'LCSC Part' on U15, the SnapEDA Mouser/Manufacturer fields on IC1, and Note=PB-Free on U1/U10/U11."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P3",
@@ -73,7 +622,7 @@
       "problem": "The designer chose the CCGM1A2 on purpose, and its ball-out fits this footprint. Its only differences from the A1 are SerDes-1 on U14, U16, V14, V16 and V15, and R41–R44 and R77 there are DNP. Some files still assume the A1. FPGA_DEVICE = CCGM1A1 is set in software/4-bit-counter/Makefile and software/sys_verilog_test/Makefile, so nextpnr would build for the wrong device. LAB_GUIDE.md expects idcode 0x20000001. U1 still uses the A1 symbol, where U14, U16, V14 and V16 are named GND, so someone could fit R41–R44 and short SerDes-1 TX/RX to GND.",
       "fix": "Change FPGA_DEVICE to CCGM1A2 in the Makefiles, and in the RIGSoC flow too. Check the A2 idcode and openFPGALoader support at bring-up. Keep R41–R44 DNP, and add a schematic note that on the A2, U14, U16, V14, V16 and V15 are SerDes-1 and must not be grounded.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:14:58+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -87,9 +636,15 @@
           "kind": "recheck",
           "status": "changed",
           "note": "In the regenerated bom.csv, positions.csv and schematic_digest.md, U1 is still CCGM1A2 (DigiKey 4158-CCGM1A2-BGA324-ND), and the designer has confirmed the A2 is deliberate, so the BOM value is no longer an error. The A1 and A2 ball-outs match on all GPIO, power and config balls. The only differences are SerDes-1 on U14, U16, V14, V16 and V15, and on this board R41–R44 and R77 there are still DNP, which leaves those balls open as the A2 needs. What remains is the toolchain: software/4-bit-counter/Makefile and software/sys_verilog_test/Makefile still set FPGA_DEVICE = CCGM1A1, and LAB_GUIDE.md still expects the A1 idcode."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U1 is CCGM1A2 in positions.csv. software/4-bit-counter/Makefile and software/sys_verilog_test/Makefile still set FPGA_DEVICE = CCGM1A1."
         }
       ],
-      "last_checked": "2026-12-14T01:14:58+01:00",
+      "last_checked": "2026-12-14T20:38:15+01:00",
       "session_id": "4f5652ea-2f5a-44f9-98bc-dc9aaba6a38a",
       "chat": [
         {
@@ -99,126 +654,6 @@
           "refreshed": false
         }
       ]
-    },
-    {
-      "id": "P14",
-      "scope": "pcb",
-      "status": "open",
-      "first_seen": "2026-12-14T00:21:17+01:00",
-      "title": "Flash U5, C37 and the SPI resistors R24/R27/R28 are DNP on the PCB but populated in the schematic",
-      "severity": "should_fix",
-      "category": "Schematic parity",
-      "sheet": "PCB",
-      "location": "U5 (99.85, 101.85) and C37 (106.0, 99.6), next to the FPGA",
-      "refs": [
-        "U5",
-        "C37",
-        "R24",
-        "R27",
-        "R28"
-      ],
-      "nets": [
-        "/FpgaMisc/FPGA_SPI_CLK",
-        "/FpgaMisc/FPGA_SPI_CSN",
-        "/FpgaMisc/FPGA_SPI_D0",
-        "/FpgaMisc/FPGA_SPI_D1",
-        "/FpgaMisc/FPGA_SPI_D2",
-        "/FpgaMisc/FPGA_SPI_D3",
-        "+2V5"
-      ],
-      "kicad_ids": [
-        "4be0a2c4-6348-44cb-aef8-de77035ec552",
-        "01af19df-14a0-4a9d-bce5-385f4829242c"
-      ],
-      "problem": "Parity reports a DNP mismatch for U5, C37, R24, R27 and R28, plus a value mismatch for U5 (\"NA\" on the PCB, positions.csv line 191). In the schematic all five are populated (dnp no): U5 is the ZD25WQ16C configuration flash, C37 is its 100n bypass cap, and R24/R27/R28 are the 10k resistors on FPGA_SPI_CLK/D3/D2. A BOM, placement file or iBOM made from the PCB would leave them all off, so the FPGA would have no standalone boot and the flash's WP/HOLD lines would float.",
-      "fix": "Run Tools → Update PCB from Schematic (F8) with value and attribute updates enabled. Rerun DRC and check that the six DNP/value parity warnings for U5, C37, R24, R27 and R28 are gone. If leaving any of these parts off is deliberate, set DNP in the schematic instead.",
-      "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
-      "unknown_refs": [],
-      "history": [
-        {
-          "at": "2026-12-14T01:11:33+01:00",
-          "kind": "recheck_all",
-          "status": "changed",
-          "note": "U5 and C37 are unchanged: dnp no in FpgaMisc.kicad_sch, (attr smd dnp) on the PCB, and U5 has the value \"NA\" on the PCB. Parity now also flags R24, R27 and R28 (FPGA_SPI_CLK/D3/D2 resistors) with the same DNP mismatch. All three are dnp no in the schematic."
-        }
-      ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
-    },
-    {
-      "id": "S7",
-      "scope": "schematic",
-      "status": "open",
-      "first_seen": "2026-12-09T20:14:08+01:00",
-      "title": "J2 (PHY USB-C) VBUS hard-wired to +5V: back-drives host, no VBUS sense",
-      "severity": "should_fix",
-      "category": "USB",
-      "sheet": "/",
-      "location": "Root sheet, J2 VBUS / +5V",
-      "refs": [
-        "J2",
-        "D2",
-        "J5",
-        "IC1"
-      ],
-      "nets": [
-        "+5V"
-      ],
-      "kicad_ids": [],
-      "problem": "Unchanged. The root-sheet note says the backfeed is 'not an issue' because of the diode drop on the debugger side. That covers the case where both hosts are powered. It does not cover two other cases:\n1. With the board powered from J5, J2 drives about 4.6 V into an unpowered host or hub on J2. A USB device must not do this.\n2. J2's VBUS is merged into +5V, so the FPGA cannot tell whether a host is attached to J2. That leaves no correct moment to assert SOFTCON (D+ pull-up via R33).",
-      "fix": "Feed +5V from J2 through an ideal diode (e.g. a load switch with reverse blocking). This keeps about 5 V for Class A cards; see S19. Add a VBUS sense divider (e.g. 100k/100k from J2's VBUS) into a spare 2.5 V FPGA ball in bank WB or EA.",
-      "certainty": "likely",
-      "last_seen": "2026-12-14T01:11:33+01:00",
-      "unknown_refs": [],
-      "history": [
-        {
-          "at": "2026-12-14T01:11:33+01:00",
-          "kind": "recheck_all",
-          "status": "still_open",
-          "note": "J2 VBUS pins A4/A9/B4/B9 still connect directly to +5V. There is no reverse-blocking switch and no VBUS sense divider."
-        }
-      ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
-    },
-    {
-      "id": "S15",
-      "scope": "schematic",
-      "status": "open",
-      "first_seen": "2026-12-10T20:15:48+01:00",
-      "title": "U12 linear 5 V→2.5 V LDO in SOT-23-5 carries the whole +2V5 rail",
-      "severity": "should_fix",
-      "category": "Power",
-      "sheet": "/Power/",
-      "location": "Power, U12 (+2V5)",
-      "refs": [
-        "U12",
-        "U1",
-        "U7",
-        "U5",
-        "U2",
-        "IC1",
-        "CR1",
-        "J4"
-      ],
-      "nets": [
-        "+2V5",
-        "+5V"
-      ],
-      "kicad_ids": [],
-      "problem": "Unchanged. +2V5 feeds:\n- every GateMate I/O bank except WC, plus VDD_CLK and VDD_SB;\n- RP2040 IOVDD;\n- flashes U2 and U5, and oscillator CR1;\n- TUSB1106 VCC_IO, U8 VCCA and the LEDs;\n- J4 pin 1 for external loads.\nU12 is a linear MIC5219 dropping 2.5 V. In SOT-23-5 (θJA ≈ 220 °C/W) it reaches Tj 125 °C at about 0.45 W, which is only about 180 mA at 25 °C ambient. The datasheet says the part is 'designed for 150–200 mA'. Beyond that, thermal shutdown takes down the FPGA I/O and the debugger. V1 used a buck here.",
-      "fix": "Estimate the +2V5 budget. If it can exceed about 150 mA, use a buck (a second TPS62A02, as in V1). Give U12 a generous copper pour in every case.",
-      "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
-      "unknown_refs": [],
-      "history": [
-        {
-          "at": "2026-12-14T01:11:33+01:00",
-          "kind": "recheck_all",
-          "status": "still_open",
-          "note": "U12 is still a MIC5219YM5 (SOT-23-5) running from +5V and producing +2V5."
-        }
-      ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
     },
     {
       "id": "P5",
@@ -240,7 +675,7 @@
       "problem": "One neck in the +2V5 zone is 0.1127 mm wide, below the 0.125 mm minimum connection width. Connectivity is not broken, but a sliver this thin can etch away or flake off.",
       "fix": "Raise the zone's minimum width to about 0.15–0.2 mm and refill, or move whatever forms the neck. Use the DRC marker to find it.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -248,47 +683,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "DRC still reports one connection_width warning: the +2V5 zone on In2.Cu is 0.1127 mm wide against a 0.125 mm minimum, at (64.473, 73.146) [uuid 80f3bd12-6ac5-43a7-b1b5-cdb51ebdf742]."
-        }
-      ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
-    },
-    {
-      "id": "P7",
-      "scope": "pcb",
-      "status": "open",
-      "first_seen": "2026-12-09T20:14:08+01:00",
-      "title": "207 of the 213 parity warnings are harmless (DigiPartNumber; USB-C merged pads)",
-      "severity": "nice_to_have",
-      "category": "Schematic parity",
-      "sheet": "PCB",
-      "location": "Whole board; J2 and J5",
-      "refs": [
-        "J2",
-        "J5"
-      ],
-      "nets": [
-        "+5V",
-        "Net-(D2-A)",
-        "GND"
-      ],
-      "kicad_ids": [
-        "2c737f1c-010c-4ca5-943b-4dd090cc5770",
-        "7e1d9a06-11cf-464a-a112-fb29d51f1021"
-      ],
-      "problem": "199 warnings say 'Missing symbol field DigiPartNumber'. The field has not been copied from the schematic to the PCB and has no electrical effect. 8 warnings say J2/J5 have no pad for A9/B9/A12/B12. Their 16-pin USB-C footprint merges VBUS into A4/B4 and GND into A1/B1, and those pads carry the correct nets. The remaining 6 warnings are the real problem in P14.",
-      "fix": "The F8 update for P14 also clears the DigiPartNumber warnings. Optionally exclude the 8 J2/J5 pad warnings in the DRC dialog.",
-      "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
-      "unknown_refs": [],
-      "history": [
+        },
         {
-          "at": "2026-12-14T01:11:33+01:00",
+          "at": "2026-12-14T20:38:15+01:00",
           "kind": "recheck_all",
-          "status": "changed",
-          "note": "There are now 213 parity warnings. 199 are 'Missing symbol field DigiPartNumber' and 8 are the merged USB-C pads on J2/J5 (A9/B9/A12/B12); these remain harmless. The other 6 are the real mismatches in P14 (U5 value; DNP on U5, C37, R24, R27, R28)."
+          "status": "still_open",
+          "note": "DRC still reports a 0.1127 mm neck in the +2V5 zone on In2.Cu at (64.473, 73.146), against a 0.125 mm minimum (uuid 80f3bd12-6ac5-43a7-b1b5-cdb51ebdf742)."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P8",
@@ -322,7 +725,7 @@
       "problem": "Board Setup still lists 17 µm inner copper. Aisler's 4-layer stackup uses 35 µm on all layers and a different prepreg. The USB lines are uncoupled 0.15 mm tracks over the +5V zone on In1. That is acceptable at full speed, but any impedance or current calculation from this stackup will be wrong.",
       "fix": "Enter the Aisler stackup in Board Setup. If the USB lines are rerouted, run them as coupled 90 Ω pairs over GND on In1.",
       "certainty": "likely",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -330,9 +733,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The PCB stackup still lists 0.017 mm (17 µm) copper on both inner layers. Nothing indicates the USB routing changed."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The stackup still lists 0.017 mm copper on both inner layers, with 0.035 mm on the outer layers."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P9",
@@ -350,7 +759,7 @@
       "problem": "All 203 Reference fields are still hidden. silk_overlap, silk_edge_clearance and missing_courtyard are set to ignore. There are no fiducials, even though the board has a 0.8 mm BGA and parts on both sides.",
       "fix": "Show references at least for connectors, buttons, LEDs and ICs, or supply a Fab drawing or iBOM. Set the silk checks back to warning. Ask the assembler whether fiducials are needed.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -358,9 +767,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "All 203 Reference fields on F/B.SilkS still have (hide yes). The .kicad_pro still sets silk_overlap, silk_edge_clearance and missing_courtyard to ignore."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "All 203 Reference fields are still hidden. silk_overlap, silk_edge_clearance and missing_courtyard are still set to ignore. There are still no fiducial footprints."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P10",
@@ -388,7 +803,7 @@
       "problem": "Unchanged. Y1 is about 12 mm from U7, and XIN and XOUT run close together in parallel. The RP2040 hardware design guide places the crystal right next to the chip. The oscillator will probably start, but with less margin.",
       "fix": "If there is room, move Y1, C6, C7 and R9 closer to U7 and put GND between XIN and XOUT.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -396,9 +811,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "Y1 is still at (100.75, 115.5) and U7 at (88.55, 116.35), about 12.2 mm apart."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "Y1 at (100.75, 115.5) and U7 at (88.55, 116.35) have not moved, so they are still about 12.2 mm apart."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P11",
@@ -418,7 +839,7 @@
       "problem": "Unchanged. About 1.4 mm of the horizontal 2x04 header's plastic body hangs past the board edge at y = 136.5. The courtyard was trimmed, so DRC cannot check this.",
       "fix": "Confirm this is intended. Otherwise move J1 about 1.4 mm towards -y.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -426,9 +847,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "J1 (PinHeader_2x04 Horizontal) is still at (137.985, 131.2725) rotated -90°, so the body overhang past the bottom edge is unchanged."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J1 has not moved; it is still at (137.985, 131.2725, -90°), with the same horizontal 2x04 footprint."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P12",
@@ -457,7 +884,7 @@
       "problem": "Not re-measured, because nothing has moved. C91 is about 2.5 mm of trace from U14's VIN pin. VDD_CORE reaches U1 through a roughly 40 mm strip on In2, while the regulator's feedback is taken locally, so the drop along the strip is not corrected.",
       "fix": "Put a 100 nF capacitor directly at U14's VIN and GND pins. Check the core current against the VDD_CORE tolerance; if the margin is tight, widen the strip or sense the feedback at U1.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -465,9 +892,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "U14, C91 (81.9, 102.05), C92 (80.7, 102.05) and L3 (84.17, 100.45) have not moved, so the power layout situation is unchanged."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U14 (84.1, 103.9125), C91 and C71 are unchanged in positions.csv. Nothing in this area has moved."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P13",
@@ -490,7 +923,7 @@
       "problem": "The bottom pair of holes is offset by 0.41 mm in Y, while MH2 and MH3 are aligned at y = 80.25.",
       "fix": "Align MH1 and MH4 in Y if the hole pattern is meant to be rectangular.",
       "certainty": "likely",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -498,9 +931,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "positions.csv still puts MH1 at y = 132.207 and MH4 at y = 131.8."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "MH1 is still at y = 132.207 and MH4 at y = 131.8. MH2 and MH3 are still both at y = 80.25."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P15",
@@ -523,7 +962,7 @@
       "problem": "Y1 is an ABM8-272-T3 crystal on Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm_HandSoldering. The pad grid matches, but the hand-soldering pads differ from the ABM8 land pattern.",
       "fix": "Compare the pads with the ABM8 datasheet land pattern, or switch to Crystal_SMD_3225-4Pin_3.2x2.5mm.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -531,9 +970,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "positions.csv still shows Y1 (ABRACON ABM8-272-T3) on Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm_HandSoldering."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "Y1 still uses Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm_HandSoldering."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S4",
@@ -564,7 +1009,7 @@
       "problem": "Unchanged. Keeping R41–R44 and R77 DNP is intended for the A2 (sheet notes). What remains:\n- The symbol is still CCGM1A1 and names those balls GND. This causes the 4 ground_pin_not_ground and 4 power_pin_not_driven ERC errors.\n- The software flow (--device=CCGM1A1, idcode 0x20000001, .ccf files) targets the A1. An A1 bitstream will not load on an A2.",
       "fix": "Use a CCGM1A2 symbol, or rename those pins. Switch the Makefiles, .ccf files and docs to CCGM1A2, and check the used balls against the A2 pin list.",
       "certainty": "likely",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "session_id": "d0d97ac8-0800-4ef0-982e-23e4ca71679d",
       "chat": [
@@ -581,9 +1026,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "U1's value is CCGM1A2, but its symbol is still CCGM1A1(FBGA-324). ERC still reports the 4 ground_pin_not_ground and 4 GND power_pin_not_driven errors on U14/U16/V14/V16."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U1 value is CCGM1A2 but the lib symbol is still CCGM1A1(FBGA-324). ERC still shows 4 ground_pin_not_ground and 4 matching power_pin_not_driven errors on U14/U16/V14/V16."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S6",
@@ -610,7 +1061,7 @@
       "problem": "Unchanged. R10 is DNP. JTAG_RST (U7 GPIO20) is a single-pin label, so the RP2040 cannot reset the FPGA as it could in V1. JTAG configuration does not need this reset.",
       "fix": "Optionally connect JTAG_RST to ~{RST_FPGA} through 100 Ω–1 kΩ. Otherwise put a no-connect on it.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -618,9 +1069,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "R10 is still DNP, and JTAG_RST (U7.31) is still a single-pin net."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R10 is still DNP. ERC still reports JTAG_RST as an isolated label, and in the netlist the net has only U7 pin 31 (GPIO20)."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S8",
@@ -655,7 +1112,7 @@
       "problem": "ERC counts are unchanged and these entries are harmless:\n- lib_symbol_issues (280, OLIMEX libraries not in the table).\n- footprint_link_issues (8, 'New_Libary' nickname).\n- lib_symbol_mismatch on U3.\n- power_pin_not_driven on +5V(_USB), GND and VDD_CORE (no PWR_FLAG), on the 0 Ω-fed VDD_SB and on the 1 Ω-fed VDD_PLL/SER/SER_PLL.\n- The pin_to_pin error on the deliberate U3/U4 shared output on ISO.\n- The six U15 'Unspecified' pin_to_pin warnings.\n- similar_labels iso_rst/ISO_RST and iso_clk/ISO_CLK. These are deliberately separate nets on either side of U8.\n- endpoint_off_grid at IC1 and the wire stub at (93.98, 173.99).\nThe U1 GND-ball errors are S4. The isolated labels are S6/S9.",
       "fix": "Fix the lib tables (OLIMEX libs, New_Libary → Library) and update U3 from the library. Add PWR_FLAGs. Rename the card-side labels (CARD_RST/CARD_CLK) and delete the stub.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -663,9 +1120,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The ERC counts are the same as before: 280 lib_symbol_issues, 8 footprint_link_issues, 12 power_pin_not_driven, the U3/U4 pin_to_pin error, 6 U15 pin_to_pin warnings, similar labels for iso_rst/iso_clk, the off-grid endpoints at IC1, and the wire stub at (93.98, 173.99)."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "ERC counts are unchanged: 280 lib_symbol_issues, 8 footprint_link_issues ('New_Libary'), 12 power_pin_not_driven, 1 U3/U4 pin_to_pin error, 6 U15 warnings, 8 similar_labels, 1 lib_symbol_mismatch on U3, and the wire stub at (93.98, 173.99). All are the same harmless noise as before."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S9",
@@ -695,7 +1158,7 @@
       "problem": "Unchanged. These are stale V1/VGA labels on bank WB. Extern2 (F16) and Extern14 (D15) are not routed to J4. JTAG_TRST is an unused label on RP2040 GPIO21.",
       "fix": "Delete the labels or use no-connect flags. Route Extern2/14 to J4 or drop them.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -703,9 +1166,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The single-pin list still has SUSPEND, RCV, VGA_HSync, VGA_VSync, Extern2, Extern14 and JTAG_TRST."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "ERC still lists isolated labels SUSPEND, RCV, VGA_HSync, VGA_VSync, Extern2, Extern14, JTAG_RST and JTAG_TRST."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S10",
@@ -729,7 +1198,7 @@
       "problem": "Unchanged. R65 is 200 Ω, giving about 15 mA through an 0402 LED. The note assumes 2 kΩ (Iyellow = Ired = 1.5 mA).",
       "fix": "Set R65 to 2k.",
       "certainty": "sure",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -737,9 +1206,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "R65 is still 200 Ω, in series with JTAG_LED3."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R65 is still 200 Ω."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S11",
@@ -769,7 +1244,7 @@
       "problem": "Unchanged. The RP2040 reference design uses 15 pF load caps and a 1 kΩ XOUT resistor with the ABM8-272-T3, and 27 Ω USB series resistors.",
       "fix": "Change C6/C7 to 15 pF and R9 to 1k; optionally R6/R7 to 27 Ω.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -777,9 +1252,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "C6/C7 are still 18p, R9 is still 100 Ω, and R6/R7 are still 33 Ω."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "C6/C7 are still 18p, R9 is still 100 Ω (XOUT), and R6/R7 are still 33 Ω."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S12",
@@ -811,7 +1292,7 @@
       "problem": "Unchanged. There is no TVS on the user connectors. J1 AUX pins 6/7 reach 2.5 V FPGA I/Os through only 1 kΩ. J1's pin order differs from V1. Its value still reads 'Conn_02x04_Counter_Clockwise', although the symbol is Odd_Even.",
       "fix": "Add a USB ESD array at J2/J5 and protection on the J1 lines. Check the J1 order against the adapter cable, and update J1's value.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -819,9 +1300,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "There is still no ESD/TVS part on J2, J5 or J1. J1 still has the value 'Conn_02x04_Counter_Clockwise' on an Odd_Even symbol."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "No ESD parts were added on the J2/J5 D+/D− nets or on the J1 lines. J1's value still reads 'Conn_02x04_Counter_Clockwise' although the symbol is Odd_Even."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S13",
@@ -848,7 +1335,7 @@
       "problem": "Unchanged. VDD_CORE is 1.10 V and the minimum for VDD_SER is 0.95 V. SerDes current above about 150 mA through 1 Ω falls out of spec. V1 used ferrite beads here.",
       "fix": "If SerDes is used, replace R81/R82 with a ferrite bead or 0 Ω.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -856,9 +1343,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "R81 and R82 are still 1 Ω, feeding VDD_SER_PLL and VDD_SER from VDD_CORE."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R81 and R82 are still 1 Ω."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S17",
@@ -885,7 +1378,7 @@
       "problem": "Unchanged. U15 is a non-inverting open-drain buffer. With R88 to GND, an undriven or tristated iso_IO_tx makes 1Y sink /ISO_IO low. Any HDL that receives by tristating TX will block the card's answer.",
       "fix": "Move R88 to +2V5 (idle = release I/O), or document that the HDL must drive iso_IO_tx high while receiving.",
       "certainty": "likely",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -893,9 +1386,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "R88 (100k) still connects iso_IO_tx to GND."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R88 (100k) still connects iso_IO_tx to GND."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S18",
@@ -920,7 +1419,7 @@
       "problem": "Unchanged. SUSPND and ~OE have 100k pull-ups (R55/R56), but SOFTCON has no defined level. Before the FPGA is configured, R33 (1.5k) may be switched onto D+ at random, and a host on J2 would then see a device that does not answer.",
       "fix": "Add 100k from TranFTCO_N to GND. Check the TUSB1106 internal pull-down and how unconfigured GateMate pins behave.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -928,9 +1427,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "TranFTCO_N still connects only IC1 pin 2 and U1 ball K1, with no pull-down."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "In the netlist, net TranFTCO_N still has only IC1 pin 2 and U1 K1. There is no pull-down."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S19",
@@ -956,7 +1461,7 @@
       "problem": "Unchanged. The root-sheet note confirms that J2 is the intended 5 V source for Class A. Powered from J5 alone, +5V is VBUS (4.75 V minimum) minus 0.3–0.45 V across D2. That can fall below the ISO 7816 Class A minimum of 4.5 V.",
       "fix": "Document that Class A needs J2 power, or use an ideal diode in place of D2. That also fixes S7.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -964,9 +1469,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "D2 is still a B5819W Schottky feeding +5V. U3 still switches +5V onto ISO."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J5 VBUS still reaches +5V through D2 (B5819W Schottky). No ideal diode was added."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S20",
@@ -994,7 +1505,7 @@
       "problem": "With MIC5219 Eq. 4-14 (reference between OUT and ADJ, verified in the datasheet):\n- isoV2 Hi-Z: ISO = 3.03 V (Class B).\n- isoV2 low: ISO = 1.80 V (Class C).\n- isoV2 driven high (2.5 V from ball G18): R32 injects current into FB_I. ADJ rises to about 2.28 V and ISO to about 3.5 V, above the Class B maximum of 3.3 V.\nA plain push-pull output in the HDL would therefore overvolt a Class B card. An enabled FPGA pull-up on G18 also shifts ISO up.",
       "fix": "Document it in the .ccf/HDL: drive isoV2 as open-drain (0 or Z), never 1, with no pull-up. Alternatively, drive the resistor through a small NMOS so a high level cannot reach FB_I.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1002,9 +1513,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "R32 (14.3k) still connects isoV2 directly to /FB_I. The divider is unchanged: R34 22k, R35 31.6k."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R32 (14.3k) still runs from /FB_I to isoV2 with R34 = 22k and R35 = 31.6k. The divider is unchanged and there is no NMOS isolation."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S21",
@@ -1028,7 +1545,7 @@
       "problem": "In V1, POR_EN went through closed jumper POR_EN1 to the supply net, so the power-on reset was enabled. In V2 the ball is unconnected, and per the sheet note its internal pull-down disables the POR. Reset then depends only on the R78 (10k) / C4 (100n) RC on RST_N, which starts charging when +2V5 rises after VDD_CORE PG. That is τ = 1 ms with no supervisor. It works if every rail is stable within about 1 ms of +2V5, but the margin is thin. The FpgaMisc note 'AND-gate with reset-button && VCC' is stale: R76 no longer connects PG_Core to reset.",
       "fix": "Add a 0 Ω or jumper option from POR_EN to VDD_WA (+2V5), as in V1, or increase C4 to about 1 µF for a longer reset. Update the note.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1036,9 +1553,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "U1's POR_EN/IO_WA_A3 ball is still unconnected. Reset is still only the R78 10k / C4 100n RC."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R78 (10k) and C4 (100n) are unchanged. No POR_EN connection or jumper was added to the design."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S22",
@@ -1063,7 +1586,7 @@
       "problem": "ISO has C38 2u2 + C63 4u7 + C76 100n. MIC5219 DS20006021A §4.3 (p.13) asks for 22 µF minimum when Vout < 3 V, to limit start-up overshoot. It also warns that ultra-low-ESR (all-MLCC) outputs can ring. In Class C (1.8 V, isoV2 low) the card VCC limit is 1.62–1.98 V, so an overshoot can exceed it. The +1V8 and +2V5 rails already have 22 µF (C70, C77); ISO does not.",
       "fix": "Add a 22 µF (0805, ≥10 V because Class A puts 5 V on ISO) on ISO near U4. Optionally use a low-ESR tantalum or polymer cap, or put about 0.5 Ω in series with the bulk MLCC.",
       "certainty": "check",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1071,9 +1594,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "ISO still has only C38 2u2, C63 4u7 and C76 100n. No 22 µF capacitor has been added."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "In the netlist, net ISO still has only C38 2u2, C63 4u7 and C76 100n. No 22 µF bulk cap was added."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U1",
@@ -1102,7 +1631,7 @@
       "fix": "Add one more 434133025816 button (same BOM line as RP-BOOT1) from /Debugger/RP_RST to GND, labelled \"rp.rst\" next to \"rp.boot\" on the same F.Mask layer. R31 already pulls RUN up. Space left of RP-BOOT1 is tight because of MH1 at (75.1, 132.2). If no button fits, two 1.5 mm pads (RP_RST and GND) to short with tweezers are an acceptable fallback. Optionally connect U7.31 (JTAG_RST) to ~{RST_FPGA} through 1 kΩ so the debugger can reset the FPGA. First check that the DirtyJTAG firmware leaves GPIO20 high-Z when it is not used.",
       "certainty": "check",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1110,9 +1639,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The digest still shows /Debugger/RP_RST with only R31 (10k to +2V5) and the DNP R10 to ~{RST_FPGA}. The BOM has no second 434133025816 button besides RP-BOOT1 and FPGA_RST1, and JTAG_RST is still a one-pin net (U7.31 only)."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "/Debugger/RP_RST still connects only to R31 (10k to +2V5) and to R10, which is DNP. No reset button or pads were added; only the \"rp.boot\" text exists. JTAG_RST is still a one-pin net (U7.31)."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U3",
@@ -1143,7 +1678,7 @@
       "fix": "Change the J1 Value to e.g. \"ISO7816_2x04\". On the same layer as the existing labels (F.Mask), at 0.8–1 mm, label each pad GND, VCC(C1), CLK(C3), RST(C2), I/O(C7), AUX, AUX, GND, and add a pin-1 mark. This costs nothing. Optional: use a keyed right-angle box header (Connector_IDC:IDC-Header_2x04_P2.54mm_Horizontal, same numbering) and an IDC ribbon cable. It is about 9 mm deep, so U8, U15, R47 and R66 would have to move a few mm.",
       "certainty": "sure",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1151,9 +1686,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The J1 value in the BOM is still \"Conn_02x04_Counter_Clockwise\". The PCB still has only the \"ISO\\nInter\\nface\" text and no gr_text for pin names or a pin-1 mark."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The J1 Value is still \"Conn_02x04_Counter_Clockwise\" with the Conn_02x04_Odd_Even symbol and the same pin mapping. The only nearby board text is still \"ISO\\nInter\\nface\", with no per-pin labels and no pin-1 mark."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U4",
@@ -1185,7 +1726,7 @@
       "fix": "Use the same F.Mask style as the other labels, 0.8–1 mm. On J4: a pin-1 mark, \"+2V5\", \"+1V8\", \"GND\" and \"RST\" at those pins, and \"I/O 2.5 V max\". Optionally add the Extern number per pin, since the team maps them in .ccf files. Next to CFG_SET1: switch-to-MD mapping, ON=1, and the SPI-flash and JTAG settings. Confirm the mode codes (previous review: 0000 = SPI active, 1100 = JTAG) against the GateMate datasheet before printing them. This costs nothing.",
       "certainty": "check",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1193,9 +1734,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The PCB gr_text list (v.usb, JTAG, v.core, reset, stat.led, cnf.done, cnf.fail, rp.boot, button, USB DEB/PHY, ISO Interface, title) has no J4 pin or voltage labels and no CFG_SET1 mode legend."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J4 still has no board text. The PCB gr_text list has no +2V5/GND/RST or 2.5 V labels and no CFG_SET1 mode legend."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U5",
@@ -1223,7 +1770,7 @@
       "fix": "Add a current-limited switch in the +5V feed to U3.IN and U4.IN, e.g. TI TPS2553DBVR (SOT-23-6), with R_ILIM set to about 100–150 mA and EN tied high. Pull its open-drain FAULT output up to +2V5 and route it to a free FPGA ball so the firmware can report \"card short\". This covers all three card classes. Cost: 1 IC plus 2–3 passives (about 0.5 €), and a new placement next to U3/U4. Before committing, check the TPS22919 short-circuit behaviour and the TPS2553 minimum ILIM setting in the datasheets. Neither was available for this review.",
       "certainty": "check",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1231,9 +1778,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "U3.1 (IN) and U4.1 (IN) are still connected directly to +5V. The BOM and digest have no current-limited switch such as the TPS2553."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U3.IN (TPS22919) and U4.IN (MIC5219) are still fed straight from +5V, and the positions have no current-limit switch."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U6",
@@ -1268,7 +1821,7 @@
       "fix": "Add 1–1.5 mm SMD test pads (TestPoint:TestPoint_Pad_D1.5mm) with names for +5V, VDD_CORE, +1V8, +2V5, +3V3 and ISO, plus two GND pads (or a GND loop for the scope clip). Optionally add pads for CLK0 and ~{RST_FPGA}. Copper and mask/silk only.",
       "certainty": "sure",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1276,9 +1829,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The BOM and the schematic digest still contain no TestPoint parts."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "There are still no TestPoint footprints or TP references in the digest or positions.csv."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U8",
@@ -1314,7 +1873,7 @@
       "fix": "Fit a TI TPD4E1U06DCKR (4 channels, SC-70-6, about 0.2 €) at J1 on ISO, /ISO_RST, /ISO_CLK and /ISO_IO. Optionally add ST USBLC6-2SC6 on the D± lines of J2 and J5. That needs space at the crowded left edge, so combine it with the USB-C re-place (U9).",
       "certainty": "likely",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1322,9 +1881,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The BOM still has no ESD/TVS part (no TPD4E1U06 or USBLC6). J1 and the USB D± lines are unprotected as before."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "There is still no ESD part (TPD4E…/USBLC6…) in the design. The J1 lines and the D± lines of J2 and J5 are unchanged."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U9",
@@ -1350,7 +1915,7 @@
       "fix": "Use a USB 2.0 Type-C receptacle with through-hole shell stakes, e.g. GCT USB4105-GF-A (KiCad: Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal). This needs a re-place of J2/J5 and of the D± and CC fan-out (R6/R7/R37/R38, R3/R8/R79/R80). Keep the shell holes clear of inner-layer traces. The part costs about the same.",
       "certainty": "likely",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1358,9 +1923,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "J2 and J5 still use the LovelyLittleLibary:USB421603A footprint (BOM lines 87/90)."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J2 and J5 still use the LovelyLittleLibary:USB421603A footprint."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U7",
@@ -1389,7 +1960,7 @@
       "fix": "BOM-only change: set R65 to 2k (about 1.5 mA, matching PWR_LED2/R83) and make JTAG_LED3 green, the same part as PWR_LED2. Rename \"v.core\" to \"pwr.ok\" or \"2v5\". Then green = power, yellow = status, red = reset/fail. Keep the LEDs driven from 2.5 V (JTAG_LED1/2/4) yellow or red, because green or blue parts with Vf ≥ 2.8 V would not light.",
       "certainty": "sure",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1397,9 +1968,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "R65 is still 200 Ω and JTAG_LED3 is still YELLOW in the BOM. The PCB text still reads \"v.core\"."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "R65 is still 200 Ω and JTAG_LED3 is still YELLOW. The PCB text still reads \"v.core\" for the Q1/+2V5-driven PWR_LED2 indicator."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "U10",
@@ -1426,7 +2003,7 @@
       "fix": "Switch the footprint to Connector_PinSocket_2.54mm:PinSocket_2x15_P2.54mm_Vertical (THT). The top-layer traces to the pads can stay. Move whatever runs under J4 on the inner layers and B.Cu out of the 1 mm drills and keep the plane clearances. The part costs about the same.",
       "certainty": "likely",
       "severity": "usability",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1434,9 +2011,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "J4 is still Connector_PinSocket_2.54mm:PinSocket_2x15_P2.54mm_Vertical_SMD in the BOM."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "J4 still uses Connector_PinSocket_2.54mm:PinSocket_2x15_P2.54mm_Vertical_SMD."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I1",
@@ -1479,7 +2062,7 @@
       "fix": "Add bare SMD test pads (e.g. TestPoint_Pad_D1.0mm, no BOM line, no assembly cost), top side, near the board edge where possible:\n- rails: +5V, VDD_CORE, +1V8, +2V5, +3V3, ISO, plus 2× GND for a probe ground;\n- signals: CLK0 (after R5), ~{RST_FPGA}, CFG_DONE, PG_Core;\n- RP2040: SWCLK (pin 24), SWDIO (pin 25) and /Debugger/RP_RST, as a 3-pad cluster with GND (or a DNP 1.27 mm 3-pin footprint), so a Pico debug probe can load code into RAM or reflash U2.\nEffort: about 1–2 h of layout. Turns the stage-1 smoke test into a 5-minute check and saves hours per bring-up fault.",
       "certainty": "sure",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1487,9 +2070,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The .kicad_pcb and positions.csv still have no TestPoint footprints (the only grep hits are inside embedded base64 data). The netlist still lists U7 pins 24/25 as unconnected-(U7-SWCLK-Pad24) and unconnected-(U7-SWDIO-Pad25)."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The .kicad_pcb has no TestPoint footprints, and positions.csv has no TP refs. The netlist still lists U7 pins 24/25 as unconnected-(U7-SWCLK-Pad24) and unconnected-(U7-SWDIO-Pad25)."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I8",
@@ -1525,7 +2114,7 @@
       "fix": "1. Look up and enter C-numbers for Y1, U2/U5 (one shared ZD25WQ16C line), U10, U11 and C82. C82 can reuse the 2u2 line C107369. Check each number on lcsc.com. Also correct or remove the MX25R1635F DigiKey number on U2/U5.\n2. For IC1, add an LCSC number if JLC stocks TUSB1106PWR, otherwise consign it like U1.\n3. Mark J1 and J4 as \"exclude from BOM/position files\" or hand-solder them on purpose.\n4. Remove the spaces and extra text from the malformed fields, and delete U15's duplicate field.\n5. Run the JLC BOM/CPL import once before ordering, and require 0 unexplained unmatched lines.\nEffort: about 1 h.",
       "certainty": "sure",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1533,9 +2122,15 @@
           "kind": "recheck_all",
           "status": "changed",
           "note": "Nothing listed was fixed: Y1 still has \"ABRACON ABM8-272-T3\", CR1 \"C2442721 \", the buttons \" C778166\", CFG_FAIL1/FPGA_RST2 \" TJ-S1005CL4T5ALC2R-A5 C917184\", and U15 both LCSC and \"LCSC Part\". U2, IC1, U10/U11, C82, J1 and J4 still have no LCSC field. U5 is now fitted as ZD25WQ16C and also has no LCSC number."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "bom_digest is unchanged. These parts still have no LCSC field: IC1, U2, U5, U10/U11, C82, J1, J4. Y1 still has LCSC=\"ABRACON ABM8-272-T3\". U2/U5 still carry the MX25R1635F DigiKey number. The malformed values \" C778166\", \"C2442721 \" and \" TJ-S1005CL4T5ALC2R-A5 C917184\" are unchanged, and U15 still has both LCSC and \"LCSC Part\"."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I2",
@@ -1558,7 +2153,7 @@
       "fix": "Place 3 fiducials per side (1 mm copper dot, 2 mm mask opening, e.g. Fiducial_1mm_Mask2mm), asymmetric, near three corners and clear of MH1–MH4. No BOM cost; about 30 min of work.",
       "certainty": "sure",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1566,9 +2161,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "There is still no Fiducial footprint in the .kicad_pcb or positions.csv."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The .kicad_pcb has no fiducial footprints, and positions.csv has no FID refs."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I3",
@@ -1602,7 +2203,7 @@
       "fix": "In JLC's parts library, filter on \"Basic\" and swap each standard value (0, 33, 100, 200, 1k, 1.5k, 2k, 5.1k, 10k, 22k, 100k and, if available, 2.2 µF, 4.7 µF, 22 µF 0805, 18 pF C0G) to its basic equivalent. Keep ≥10 V ratings for the caps on +5V (C64, C75, C78, C91, C92). Leave the precision divider values (3.01k, 6.04k, 14.3k, 31.6k, 1 Ω) as extended. Effort: about 1 h. Saves about $30–45 per assembly order.",
       "certainty": "check",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1610,9 +2211,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "The resistors still use the same high-numbered LCSC parts: 10k C55584110, 1k C54920633, 100 C55585290, 200 C54920644, 33 C49652826, 0 C5140078, and so on. No change toward basic parts."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "The same extended LCSC numbers are still in bom_digest (20 lines match, e.g. 10k = C55584110 on 24 parts), so no swap to basic parts has been made. Whether these parts are basic or extended still has to be checked on JLC."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I4",
@@ -1644,7 +2251,7 @@
       "fix": "Replace U12 with a second TPS62A02 (same LCSC line C5820994, inductor C435392 and 22 µF cap as U14), with FB resistors set for 2.5 V and EN on PG_Core to keep the sequencing.\n- Cost: roughly neutral, and only one new FB value.\n- Benefit: about 85 % less dissipation on the main rail.\n- Trade-off: CR1 and VDD_CLK then sit on a switched rail. Feed them through a ferrite bead + 2.2 µF.\nEffort: about half a day. Keep the PMIC for V3.",
       "certainty": "check",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1652,9 +2259,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "U12 is still a MIC5219YM5 LDO in the BOM. There is only one TPS62A02 (U14)."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U12 is still MIC5219YM5 (SOT-23-5) in the BOM, the same line as U4/U9/U13. No second TPS62A02 has been added."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I7",
@@ -1682,7 +2295,7 @@
       "fix": "Add JLC's 4-layer rules (and the JLC stackup, e.g. JLC04161H-7628, if the USB pairs should be impedance-controlled) and rerun DRC. If any decap or BGA pad under U1 has a via in it, order epoxy-filled, capped vias (POFV), or move the vias off the pads. Effort: about 1 h.",
       "certainty": "check",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1690,9 +2303,15 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "MillerV2.kicad_dru is still the AISLER rule set (header \"# AISLER custom DRC rules\"). No JLC rules or stackup were added."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "MillerV2.kicad_dru is the only rules file, and it still starts with \"# AISLER custom DRC rules\". There are no JLC rules and no JLC stackup."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "I5",
@@ -1723,7 +2342,7 @@
       "fix": "Fit MIC5219-3.3YM5 on U13. It uses the same SOT-23-5 footprint: pin 4 becomes BYP (leave it open or fit an optional 470 pF), and R70/R71 are removed. Do the same for U9 if a fixed 1.8 V variant with EN is in stock, and use MIC5219-2.5YM5 on U12 if it stays an LDO. U4 (ISO, 3.0/1.8 V) keeps the adjustable version. Effect: 2–6 fewer resistors, no divider errors to make. Effort: under 1 h.",
       "certainty": "check",
       "severity": "improvement",
-      "last_seen": "2026-12-14T01:11:33+01:00",
+      "last_seen": "2026-12-14T20:38:15+01:00",
       "unknown_refs": [],
       "history": [
         {
@@ -1731,9 +2350,67 @@
           "kind": "recheck_all",
           "status": "still_open",
           "note": "U9, U12 and U13 are still the adjustable MIC5219YM5. R70 (6.04k), R71 (10k), R57 (22k) and R58 (10k) are still fitted."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "still_open",
+          "note": "U9, U12 and U13 are still the adjustable MIC5219YM5 (LCSC C145689). R70 (6.04k) and R71/R58 (10k) are still fitted."
         }
       ],
-      "last_checked": "2026-12-14T01:11:33+01:00"
+      "last_checked": "2026-12-14T20:38:15+01:00"
+    },
+    {
+      "id": "B1",
+      "scope": "bom",
+      "status": "fixed",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "22 µF bulk caps C70/C71/C77 carry the DigiKey number of the 18 pF crystal caps",
+      "severity": "critical",
+      "category": "BOM",
+      "sheet": "/Power/",
+      "location": "BOM lines 3 and 9 (C6/C7 18p 0402, C70/C71/C77 22u 0805)",
+      "refs": [
+        "C70",
+        "C71",
+        "C77",
+        "C6",
+        "C7"
+      ],
+      "nets": [
+        "+1V8",
+        "VDD_CORE",
+        "+2V5",
+        "/Debugger/XIN"
+      ],
+      "kicad_ids": [],
+      "problem": "DigiPartNumber 490-5858-1-ND (Murata) is on the 18 pF 0402 crystal caps C6/C7 and also on the 22 µF 0805 bulk caps C70/C71/C77. One number cannot be both parts. The LCSC numbers differ (C106202 vs C6119899), so this is a copy-paste error in the DigiKey column. If the DigiKey BOM is used, either the bulk caps on +1V8/VDD_CORE/+2V5 become 18 pF (or don't fit), or 22 µF 0805 parts end up on the RP2040 crystal, which then does not oscillate. Without the crystal there is no USB and no DirtyJtag.",
+      "fix": "Look up which part 490-5858-1-ND really is and put it only on the matching line. For the other line, enter a correct number: 18 pF C0G 0402 ≥25 V for C6/C7, and 22 µF X5R/X7R 0805 ≥6.3 V for C70/C71/C77.",
+      "certainty": "sure",
+      "last_seen": "2026-12-14T20:05:08+01:00",
+      "unknown_refs": [],
+      "notes": [
+        {
+          "at": "2026-12-14T20:36:22+01:00",
+          "text": "updated",
+          "pending": false,
+          "answered_at": "2026-12-14T20:38:15+01:00",
+          "reply": "Confirmed: the shared number is gone and the 22 µF line has its own Samsung DigiKey number. Before ordering, check in DigiKey that 490-5858-1-ND really is an 18 pF C0G 0402 part."
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "fixed",
+          "note": "The 'Same part number, different value' section no longer lists 490-5858-1-ND. C70/C71/C77 (22u 0805) now carry DigiKey 1276-6687-1-ND with LCSC C6119899. Only C6/C7 (18p) keep 490-5858-1-ND with LCSC C106202. I did not decode either DigiKey number to an exact MPN.",
+          "notes": true,
+          "reply": "Confirmed: the shared number is gone and the 22 µF line has its own Samsung DigiKey number. Before ordering, check in DigiKey that 490-5858-1-ND really is an 18 pF C0G 0402 part."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00",
+      "fixed_note": "The 'Same part number, different value' section no longer lists 490-5858-1-ND. C70/C71/C77 (22u 0805) now carry DigiKey 1276-6687-1-ND with LCSC C6119899. Only C6/C7 (18p) keep 490-5858-1-ND with LCSC C106202. I did not decode either DigiKey number to an exact MPN.",
+      "fixed_at": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "S1",
@@ -2021,6 +2698,59 @@
       "fixed_at": "2026-12-14T00:21:17+01:00"
     },
     {
+      "id": "P14",
+      "scope": "pcb",
+      "status": "fixed",
+      "first_seen": "2026-12-14T00:21:17+01:00",
+      "title": "Flash U5, C37 and the SPI resistors R24/R27/R28 are DNP on the PCB but populated in the schematic",
+      "severity": "should_fix",
+      "category": "Schematic parity",
+      "sheet": "PCB",
+      "location": "U5 (99.85, 101.85) and C37 (106.0, 99.6), next to the FPGA",
+      "refs": [
+        "U5",
+        "C37",
+        "R24",
+        "R27",
+        "R28"
+      ],
+      "nets": [
+        "/FpgaMisc/FPGA_SPI_CLK",
+        "/FpgaMisc/FPGA_SPI_CSN",
+        "/FpgaMisc/FPGA_SPI_D0",
+        "/FpgaMisc/FPGA_SPI_D1",
+        "/FpgaMisc/FPGA_SPI_D2",
+        "/FpgaMisc/FPGA_SPI_D3",
+        "+2V5"
+      ],
+      "kicad_ids": [
+        "4be0a2c4-6348-44cb-aef8-de77035ec552",
+        "01af19df-14a0-4a9d-bce5-385f4829242c"
+      ],
+      "problem": "Parity reports a DNP mismatch for U5, C37, R24, R27 and R28, plus a value mismatch for U5 (\"NA\" on the PCB, positions.csv line 191). In the schematic all five are populated (dnp no): U5 is the ZD25WQ16C configuration flash, C37 is its 100n bypass cap, and R24/R27/R28 are the 10k resistors on FPGA_SPI_CLK/D3/D2. A BOM, placement file or iBOM made from the PCB would leave them all off, so the FPGA would have no standalone boot and the flash's WP/HOLD lines would float.",
+      "fix": "Run Tools → Update PCB from Schematic (F8) with value and attribute updates enabled. Rerun DRC and check that the six DNP/value parity warnings for U5, C37, R24, R27 and R28 are gone. If leaving any of these parts off is deliberate, set DNP in the schematic instead.",
+      "certainty": "sure",
+      "last_seen": "2026-12-14T01:11:33+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T01:11:33+01:00",
+          "kind": "recheck_all",
+          "status": "changed",
+          "note": "U5 and C37 are unchanged: dnp no in FpgaMisc.kicad_sch, (attr smd dnp) on the PCB, and U5 has the value \"NA\" on the PCB. Parity now also flags R24, R27 and R28 (FPGA_SPI_CLK/D3/D2 resistors) with the same DNP mismatch. All three are dnp no in the schematic."
+        },
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "fixed",
+          "note": "There are no DNP or value parity warnings left for U5, C37, R24, R27 or R28. positions.csv now lists U5 as ZD25WQ16C, and the three resistors as 10k."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00",
+      "fixed_note": "There are no DNP or value parity warnings left for U5, C37, R24, R27 or R28. positions.csv now lists U5 as ZD25WQ16C, and the three resistors as 10k.",
+      "fixed_at": "2026-12-14T20:38:15+01:00"
+    },
+    {
       "id": "S5",
       "scope": "schematic",
       "status": "fixed",
@@ -2059,6 +2789,39 @@
       "last_checked": "2026-12-14T01:11:33+01:00",
       "fixed_note": "R24, R27 and R28 (10k from +2V5 to FPGA_SPI_CLK, FPGA_SPI_D3 and FPGA_SPI_D2) are now fitted, no longer DNP, so WP#/HOLD# on U5 have defined high levels.",
       "fixed_at": "2026-12-14T01:11:33+01:00"
+    },
+    {
+      "id": "B12",
+      "scope": "bom",
+      "status": "fixed",
+      "first_seen": "2026-12-14T20:05:08+01:00",
+      "title": "DNP set is consistent; U5/C37 fitted in BOM but DNP on PCB (see P14)",
+      "severity": "nice_to_have",
+      "category": "BOM",
+      "sheet": "/",
+      "location": "DNP / excluded parts",
+      "refs": [
+        "U5",
+        "C37"
+      ],
+      "nets": [],
+      "kicad_ids": [],
+      "problem": "The DNP parts make sense: C73, C79, R10, R17, R19, R36 (D− pull-up), R40–R44 (A2 SerDes balls left open), R64, R77, plus R12 'NA' and MH1–4 excluded. Nothing needed is left out. U5 and C37 are on the BOM as fitted, but the PCB still marks them DNP (PCB finding P14), so a CPL export from the board would leave the FPGA config flash unplaced.",
+      "fix": "Run Update PCB from Schematic so the DNP attributes match before exporting the BOM/CPL.",
+      "certainty": "sure",
+      "last_seen": "2026-12-14T20:05:08+01:00",
+      "unknown_refs": [],
+      "history": [
+        {
+          "at": "2026-12-14T20:38:15+01:00",
+          "kind": "recheck_all",
+          "status": "fixed",
+          "note": "In MillerV2.kicad_pcb, the U5 footprint (uuid 4be0a2c4…) and C37 (uuid 01af19df…) now have '(attr smd)' without dnp. This matches the schematic and BOM, so a CPL export would place the config flash."
+        }
+      ],
+      "last_checked": "2026-12-14T20:38:15+01:00",
+      "fixed_note": "In MillerV2.kicad_pcb, the U5 footprint (uuid 4be0a2c4…) and C37 (uuid 01af19df…) now have '(attr smd)' without dnp. This matches the schematic and BOM, so a CPL export would place the config flash.",
+      "fixed_at": "2026-12-14T20:38:15+01:00"
     },
     {
       "id": "P6",
