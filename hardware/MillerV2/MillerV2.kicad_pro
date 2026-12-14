@@ -155,7 +155,7 @@
         "allow_microvias": true,
         "max_error": 0.005,
         "min_clearance": 0.125,
-        "min_connection": 0.127,
+        "min_connection": 0.125,
         "min_copper_edge_clearance": 0.3048,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.125,
@@ -1260,8 +1260,8 @@
         },
         {
           "group_by": false,
-          "label": "LCSC",
-          "name": "LCSC",
+          "label": "DigiPartNumber",
+          "name": "DigiPartNumber",
           "show": true
         },
         {
@@ -1389,14 +1389,20 @@
           "label": "LCSC Part",
           "name": "LCSC Part",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "LCSC",
+          "name": "LCSC",
+          "show": true
         }
       ],
       "filter_string": "",
       "group_symbols": true,
-      "include_excluded_from_bom": true,
+      "include_excluded_from_bom": false,
       "name": "",
-      "sort_asc": true,
-      "sort_field": "Reference"
+      "sort_asc": false,
+      "sort_field": "DigiPartNumber"
     },
     "bus_aliases": {
       "Ext-BUS": [

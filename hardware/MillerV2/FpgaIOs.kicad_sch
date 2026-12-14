@@ -11856,6 +11856,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 54.61 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a0a70a95-020a-4197-8b6a-595bf21bda03")
 		)
@@ -12021,6 +12032,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "587-6016-1-ND"
+			(at 48.26 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "db2485d9-4d3a-495d-8ee6-dfbf0788539e")
 		)
@@ -12174,6 +12196,17 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 100.33 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
 			(at 100.33 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -12446,6 +12479,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 184.15 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "aaabb973-465d-427d-9d46-d14bf7e23550")
 		)
@@ -12537,6 +12581,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 72.39 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "4158-CCGM1A2-BGA324-ND"
 			(at 72.39 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -13613,6 +13668,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "4158-CCGM1A2-BGA324-ND"
+			(at 142.24 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "U11"
 			(uuid "8b883316-d7a3-48c1-85fe-df588b943661")
 		)
@@ -14668,6 +14734,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P0.0JCT-ND"
+			(at 91.44 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0c699a96-35b5-4b9e-9c80-f8aed03458be")
 		)
@@ -14758,6 +14835,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 76.2 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "4158-CCGM1A2-BGA324-ND"
 			(at 76.2 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -15896,6 +15984,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P200LCT-ND"
+			(at 93.98 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "20287a3e-d356-400b-9454-b58449b9f0ad")
 		)
@@ -15975,6 +16074,17 @@
 			)
 		)
 		(property "LCSC" "C107369"
+			(at 118.11 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "587-6016-1-ND"
 			(at 118.11 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -16313,6 +16423,17 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 148.59 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
 			(at 148.59 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -16756,6 +16877,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 160.02 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "af67b850-7513-4ebb-a51f-a1caceb09499")
 		)
@@ -16834,6 +16966,17 @@
 			)
 		)
 		(property "LCSC" "C107369"
+			(at 106.68 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "587-6016-1-ND"
 			(at 106.68 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -17242,6 +17385,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P200LCT-ND"
+			(at 91.44 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "208e29bd-4ef4-4aec-be6a-6a63dba54d20")
 		)
@@ -17407,6 +17561,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "587-6016-1-ND"
+			(at 190.5 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d7b6fda6-88c3-44cd-915a-673730a1613d")
 		)
@@ -17485,6 +17650,17 @@
 			)
 		)
 		(property "LCSC" "C107369"
+			(at 166.37 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "587-6016-1-ND"
 			(at 166.37 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -17660,6 +17836,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 166.37 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "4158-CCGM1A2-BGA324-ND"
 			(at 166.37 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -18724,6 +18911,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P0.0JCT-ND"
+			(at 93.98 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2a8f079b-5473-43e4-8e0e-5afde1f63262")
 		)
@@ -18977,6 +19175,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "587-6016-1-ND"
+			(at 142.24 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9c982093-7ad3-4be0-9792-1a74b7a0bd64")
 		)
@@ -19067,6 +19276,17 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 124.46 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
 			(at 124.46 125.73 0)
 			(hide yes)
 			(show_name no)

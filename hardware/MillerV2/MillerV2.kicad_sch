@@ -667,7 +667,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_02x04_Counter_Clockwise"
+		(symbol "Connector_Generic:Conn_02x04_Odd_Even"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -687,7 +687,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_02x04_Counter_Clockwise"
+			(property "Value" "Conn_02x04_Odd_Even"
 				(at 1.27 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -719,7 +719,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, double row, 02x04, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -752,7 +752,7 @@
 					)
 				)
 			)
-			(symbol "Conn_02x04_Counter_Clockwise_1_1"
+			(symbol "Conn_02x04_Odd_Even_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 3.81 -6.35)
@@ -871,7 +871,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at 7.62 2.54 180)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -889,7 +889,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -907,7 +907,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -5.08 0)
+					(at 7.62 0 180)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -925,7 +925,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -5.08 180)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_5"
 						(effects
@@ -961,7 +961,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_7"
 						(effects
@@ -979,7 +979,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 2.54 180)
+					(at 7.62 -5.08 180)
 					(length 3.81)
 					(name "Pin_8"
 						(effects
@@ -5797,7 +5797,7 @@
 		)
 		(uuid "fff372ed-2c82-4588-8be5-f1e2c38cd8a6")
 	)
-	(text_box "Concept:\nThis Board uses an GateMate FPGA in combination with an USB PHY\nand ab ISO 7816 Interface to simulate an.\nSupports A2 as default configuration and A2 and A4 with some DNP changes.\nThe footprints are the same.\n  \nChanges in this Revision:\n- Combine the two USB-C 5V LEDs into one \n- PR2040 Flash now 2V5 version\n- Power supply structure rework\n- simplified reset structure\n- removed header, 1nF caps, voltage selector\n- reformed power sturcture\n- fixed interface (open drain IO, fixed LDO)"
+	(text_box "Concept:\nThis Board uses an GateMate FPGA in combination with an USB PHY\nand ab ISO 7816 Interface to simulate an.\nSupports A2 as default configuration and A1 and A4 with some DNP changes.\nThe footprints are the same.\n  \nChanges in this Revision:\n- Combine the two USB-C 5V LEDs into one \n- PR2040 Flash now 2V5 version\n- Power supply structure rework\n- simplified reset structure\n- removed header, 1nF caps, voltage selector\n- reformed power sturcture\n- fixed interface (open drain IO, fixed LDO)"
 		(exclude_from_sim no)
 		(at 15.24 12.7 0)
 		(size 60.96 60.96)
@@ -5920,6 +5920,12 @@
 		(uuid "6f6184a1-da9d-48d9-b661-3ef90d1f0cda")
 	)
 	(junction
+		(at 260.35 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "708e013e-7c7c-45b3-99f0-31b542fb46b5")
+	)
+	(junction
 		(at 96.52 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5960,12 +5966,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a733f267-7072-4951-a12c-ef221ab5f14e")
-	)
-	(junction
-		(at 227.33 50.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ae77fa4b-69f7-4a29-adf8-4a3c4b4dee90")
 	)
 	(junction
 		(at 120.65 86.36)
@@ -6131,7 +6131,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 53.34) (xy 254 54.61)
+			(xy 246.38 52.07) (xy 246.38 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6161,7 +6161,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 48.26) (xy 265.43 48.26)
+			(xy 240.03 58.42) (xy 238.76 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6178,16 +6178,6 @@
 			(type default)
 		)
 		(uuid "11d24856-1b78-4964-9ac1-14250efea540")
-	)
-	(wire
-		(pts
-			(xy 238.76 45.72) (xy 240.03 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1287621c-15b4-40e8-bbd9-5feb33e40923")
 	)
 	(wire
 		(pts
@@ -6291,7 +6281,7 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 50.8) (xy 227.33 52.07)
+			(xy 260.35 52.07) (xy 260.35 53.34)
 		)
 		(stroke
 			(width 0)
@@ -6328,16 +6318,6 @@
 			(type default)
 		)
 		(uuid "20483883-e367-441f-8176-6e5aaee04b9c")
-	)
-	(wire
-		(pts
-			(xy 252.73 50.8) (xy 256.54 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20eaf8e2-8dde-4bc9-a873-d60fad2a53d0")
 	)
 	(wire
 		(pts
@@ -6541,16 +6521,6 @@
 	)
 	(wire
 		(pts
-			(xy 254 53.34) (xy 252.73 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36616e9a-6eae-4c56-b6f6-ad0418dc20df")
-	)
-	(wire
-		(pts
 			(xy 60.96 128.27) (xy 60.96 130.81)
 		)
 		(stroke
@@ -6578,6 +6548,16 @@
 			(type default)
 		)
 		(uuid "3a5afa8f-7dfe-43c0-a9f4-106c3f251470")
+	)
+	(wire
+		(pts
+			(xy 245.11 58.42) (xy 248.92 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b0f0c33-a1db-44b6-b45e-d8e0cbe730a0")
 	)
 	(wire
 		(pts
@@ -6821,6 +6801,16 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 63.5) (xy 251.46 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59665b76-43cf-4c7b-bc15-3cf8254807ca")
+	)
+	(wire
+		(pts
 			(xy 68.58 165.1) (xy 74.93 165.1)
 		)
 		(stroke
@@ -6911,16 +6901,6 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 48.26) (xy 256.54 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6399109c-65d0-48f2-b814-409f1ba9e684")
-	)
-	(wire
-		(pts
 			(xy 259.08 119.38) (xy 259.08 120.65)
 		)
 		(stroke
@@ -6941,16 +6921,6 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 50.8) (xy 240.03 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6838e2e0-e010-4e7a-9426-9d5371f54836")
-	)
-	(wire
-		(pts
 			(xy 177.8 21.59) (xy 177.8 22.86)
 		)
 		(stroke
@@ -6958,6 +6928,16 @@
 			(type default)
 		)
 		(uuid "683ab45a-82f3-44d0-b18b-780858d31474")
+	)
+	(wire
+		(pts
+			(xy 251.46 35.56) (xy 251.46 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c212660-6806-4f29-8022-880412313ee7")
 	)
 	(wire
 		(pts
@@ -7051,6 +7031,16 @@
 	)
 	(wire
 		(pts
+			(xy 255.27 31.75) (xy 248.92 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74d447ff-86a0-4848-801f-39f32e51f2ce")
+	)
+	(wire
+		(pts
 			(xy 153.67 151.13) (xy 153.67 139.7)
 		)
 		(stroke
@@ -7111,13 +7101,13 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 48.26) (xy 240.03 48.26)
+			(xy 248.92 31.75) (xy 248.92 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7f8c14e9-f2b9-4f94-a9e7-67c838419055")
+		(uuid "80192f4e-ea6e-4200-bd09-6c8f85183e94")
 	)
 	(wire
 		(pts
@@ -7251,7 +7241,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 50.8) (xy 265.43 50.8)
+			(xy 240.03 35.56) (xy 238.76 35.56)
 		)
 		(stroke
 			(width 0)
@@ -7361,16 +7351,6 @@
 	)
 	(wire
 		(pts
-			(xy 254 45.72) (xy 252.73 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "978ac169-96d7-42ac-967d-47a272e41930")
-	)
-	(wire
-		(pts
 			(xy 179.07 114.3) (xy 171.45 114.3)
 		)
 		(stroke
@@ -7408,16 +7388,6 @@
 			(type default)
 		)
 		(uuid "9952ebfc-aaf4-4f75-81b8-283cc9a2daf5")
-	)
-	(wire
-		(pts
-			(xy 227.33 49.53) (xy 227.33 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9cc26d15-1678-4713-b5e7-042578c857a4")
 	)
 	(wire
 		(pts
@@ -7501,6 +7471,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 52.07) (xy 254 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2f5f791-d80e-4949-bd8c-f9dd28c111b6")
+	)
+	(wire
+		(pts
 			(xy 245.11 148.59) (xy 242.57 148.59)
 		)
 		(stroke
@@ -7528,6 +7508,16 @@
 			(type default)
 		)
 		(uuid "a56ad14f-c29b-4e27-b4ad-1bd6ed8e436c")
+	)
+	(wire
+		(pts
+			(xy 251.46 63.5) (xy 251.46 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6d6c795-9926-40c1-9197-882e7087c2d3")
 	)
 	(wire
 		(pts
@@ -7681,7 +7671,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 53.34) (xy 240.03 53.34)
+			(xy 257.81 38.1) (xy 254 38.1)
 		)
 		(stroke
 			(width 0)
@@ -7718,6 +7708,16 @@
 			(type default)
 		)
 		(uuid "b5462476-0530-4ce4-93ad-f23d58be77ed")
+	)
+	(wire
+		(pts
+			(xy 246.38 35.56) (xy 246.38 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b54cc9f5-c286-46c4-bde1-9616ddd4e2b4")
 	)
 	(wire
 		(pts
@@ -7931,6 +7931,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 38.1) (xy 254 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4ed0e90-49d1-46ef-956a-d8ae32f463cf")
+	)
+	(wire
+		(pts
 			(xy 96.52 80.01) (xy 96.52 76.2)
 		)
 		(stroke
@@ -8028,6 +8038,16 @@
 			(type default)
 		)
 		(uuid "ce8114bd-f8ae-409b-a74a-9204f2cd3bf8")
+	)
+	(wire
+		(pts
+			(xy 245.11 35.56) (xy 246.38 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce8dc085-0f9f-4da8-8695-7e3b0ba00eb0")
 	)
 	(wire
 		(pts
@@ -8181,6 +8201,26 @@
 	)
 	(wire
 		(pts
+			(xy 260.35 53.34) (xy 260.35 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0419d26-dd8d-4fd7-ae75-64e6c972e157")
+	)
+	(wire
+		(pts
+			(xy 248.92 58.42) (xy 248.92 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e13b334f-4779-49cb-9cc5-9fda46649186")
+	)
+	(wire
+		(pts
 			(xy 165.1 147.32) (xy 162.56 147.32)
 		)
 		(stroke
@@ -8261,7 +8301,17 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 53.34) (xy 238.76 54.61)
+			(xy 260.35 53.34) (xy 254 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecc6371f-c33f-4914-b890-d43ab89f0bc9")
+	)
+	(wire
+		(pts
+			(xy 257.81 38.1) (xy 257.81 39.37)
 		)
 		(stroke
 			(width 0)
@@ -8288,6 +8338,16 @@
 			(type default)
 		)
 		(uuid "f367e966-137c-41a2-95db-51e022ac6cac")
+	)
+	(wire
+		(pts
+			(xy 255.27 35.56) (xy 251.46 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f56d3e63-bc28-4d3a-afba-a14366a25d9d")
 	)
 	(wire
 		(pts
@@ -12190,16 +12250,6 @@
 		)
 		(uuid "32b871d1-9ed3-4762-9957-621161790a5f")
 	)
-	(label "ISO_RST"
-		(at 238.76 45.72 180)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify right bottom)
-		)
-		(uuid "4416c09b-4f8a-465a-bd11-a38bc132061a")
-	)
 	(label "VPU(3.3)"
 		(at 62.23 125.73 0)
 		(effects
@@ -12222,25 +12272,25 @@
 		)
 		(uuid "5f37bb88-e201-4f6a-ae8f-fae7afccd28e")
 	)
-	(label "ISO_IO"
-		(at 254 45.72 0)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left bottom)
-		)
-		(uuid "6a17f837-4715-45f2-a1b8-fafecc6752fc")
-	)
-	(label "ISO_CLK"
-		(at 238.76 48.26 180)
+	(label "ISO_RST"
+		(at 241.3 63.5 180)
 		(effects
 			(font
 				(size 1.524 1.524)
 			)
 			(justify right bottom)
 		)
-		(uuid "ab3c8139-53ee-45a7-ae4c-246b4f3d3815")
+		(uuid "66c3fee7-ed06-4db0-ab3c-c4e4fd4bd9da")
+	)
+	(label "ISO_IO"
+		(at 255.27 31.75 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "b42b9f7b-0b88-4f26-a2ec-3d3e821306ed")
 	)
 	(label "ISO_CLK"
 		(at 207.01 41.91 0)
@@ -12252,6 +12302,16 @@
 			(justify left bottom)
 		)
 		(uuid "bb8f53ce-0c5c-4c61-8695-53ddd9d7e989")
+	)
+	(label "ISO_CLK"
+		(at 255.27 35.56 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf905568-9f86-4313-a7c1-347cdc7e5c15")
 	)
 	(label "ISO_RST"
 		(at 207.01 36.83 0)
@@ -12518,17 +12578,17 @@
 	)
 	(global_label "iso_AS1"
 		(shape input)
-		(at 265.43 50.8 0)
+		(at 238.76 35.56 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "5f8c7be1-a23d-4124-8099-8cf4e2913cf8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 277.7202 50.8 0)
+			(at 229.1719 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12536,7 +12596,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -13154,17 +13214,17 @@
 	)
 	(global_label "iso_ASO"
 		(shape input)
-		(at 265.43 48.26 0)
+		(at 238.76 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "df3f84ea-5f05-4dbb-9559-1a6e213b2217")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 277.8654 48.26 0)
+			(at 229.0509 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13172,7 +13232,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -13570,6 +13630,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P200LCT-ND"
+			(at 181.61 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e2771831-eaed-4df0-9bcb-98730cf09e33")
 		)
@@ -13735,6 +13806,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 182.88 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "368d968e-6010-4c8f-96ce-a3886c32756f")
 		)
@@ -13838,6 +13920,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P22KLCT-ND"
+			(at 123.19 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "498ce376-a777-451e-b070-833bd3e36190")
 		)
@@ -13855,7 +13948,8 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_Power:GND")
-		(at 254 54.61 0)
+		(at 246.38 53.34 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13865,7 +13959,7 @@
 		(dnp no)
 		(uuid "101356d4-f873-4b67-a44b-054bf66ac61f")
 		(property "Reference" "#PWR0198"
-			(at 254 60.96 0)
+			(at 246.38 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13876,7 +13970,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 254 57.15 90)
+			(at 246.38 55.88 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13888,7 +13982,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 254 54.61 0)
+			(at 246.38 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13898,7 +13992,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 54.61 0)
+			(at 246.38 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13908,7 +14002,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 254 54.61 0)
+			(at 246.38 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14030,6 +14124,17 @@
 			)
 		)
 		(property "LCSC" "C55585245"
+			(at 207.01 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P2.00KLCT-ND"
 			(at 207.01 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -14244,6 +14349,17 @@
 			)
 		)
 		(property "LCSC" "C20608782"
+			(at 181.61 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "732-11993-1-ND"
 			(at 181.61 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -14533,6 +14649,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P200LCT-ND"
+			(at 153.67 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ebf3653a-09e3-4e51-ad5a-2665e2054e7d")
 		)
@@ -14701,6 +14828,17 @@
 			)
 		)
 		(property "LCSC" "C55585271"
+			(at 60.96 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P1.5KLCT-ND"
 			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -14932,6 +15070,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 67.31 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "296-21923-1-ND"
 			(at 67.31 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -15379,6 +15528,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "S5685-ND"
+			(at 252.73 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "0f054748-0f3b-4818-9954-e7dc03570a8c")
 		)
@@ -15640,6 +15800,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P100KLCT-ND"
+			(at 110.49 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a08b13af-91ce-427d-98a8-ac51d578c732")
 		)
@@ -15657,7 +15828,8 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_Power:+3V3")
-		(at 227.33 49.53 0)
+		(at 260.35 52.07 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15667,7 +15839,7 @@
 		(dnp no)
 		(uuid "2e9f854b-476f-4ad0-b430-e74055dcff94")
 		(property "Reference" "#PWR0115"
-			(at 227.33 53.34 0)
+			(at 260.35 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15678,7 +15850,7 @@
 			)
 		)
 		(property "Value" "ISO"
-			(at 227.33 45.466 0)
+			(at 260.35 48.006 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15688,7 +15860,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 227.33 49.53 0)
+			(at 260.35 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15698,7 +15870,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 49.53 0)
+			(at 260.35 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15708,7 +15880,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 227.33 49.53 0)
+			(at 260.35 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15892,6 +16064,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P31.6KLCT-ND"
+			(at 123.19 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ace5d6a6-6eab-48b9-884d-79f879c896d1")
 		)
@@ -16018,6 +16201,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P200LCT-ND"
+			(at 195.58 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0395238d-e2be-431e-98cb-a053397bfd31")
 		)
@@ -16122,6 +16316,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P100KLCT-ND"
+			(at 177.8 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ef0bcb44-d5c3-4ee0-8b27-a9d7e1c3335b")
 		)
@@ -16213,6 +16418,17 @@
 			)
 		)
 		(property "LCSC" "C49652826"
+			(at 69.85 149.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P33LCT-ND"
 			(at 69.85 149.86 90)
 			(hide yes)
 			(show_name no)
@@ -16350,6 +16566,17 @@
 			)
 		)
 		(property "LCSC" "C20608782"
+			(at 153.67 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "732-11993-1-ND"
 			(at 153.67 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -16727,6 +16954,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "732-11991-1-ND"
+			(at 146.05 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c0d098d0-28d7-4a60-8733-8f02ce58bc4d")
 		)
@@ -16980,6 +17218,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P10KLCT-ND"
+			(at 92.71 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "be91d28e-fc14-448d-85b0-bc0d6a4ecef0")
 		)
@@ -17154,7 +17403,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "5efc85e9-532e-4285-bf39-e6e3c1536a65")
 		(property "Reference" "MH3"
@@ -17214,6 +17463,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 158.75 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" ""
 			(at 158.75 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -17501,6 +17761,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "4878-MMBT2222ACT-ND"
+			(at 204.47 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "3ef4a06a-e4a8-40c2-a544-d95448401e5c")
 		)
@@ -17595,6 +17866,17 @@
 			)
 		)
 		(property "LCSC" "C49652826"
+			(at 69.85 147.32 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P33LCT-ND"
 			(at 69.85 147.32 90)
 			(hide yes)
 			(show_name no)
@@ -17814,6 +18096,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "587-6016-1-ND"
+			(at 130.81 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "afb1da0c-af8e-4550-9f22-952fb637ee61")
 		)
@@ -17894,6 +18187,17 @@
 			)
 		)
 		(property "LCSC" "C145689"
+			(at 109.22 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "576-1282-1-ND"
 			(at 109.22 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -18080,6 +18384,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 203.2 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5eb5407d-1b3b-4e0e-b202-731a3a43c157")
 		)
@@ -18245,6 +18560,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 88.9 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "35750ee4-df5a-49a9-813c-30372336223d")
 		)
@@ -18325,6 +18651,17 @@
 			)
 		)
 		(property "LCSC" "C2149796"
+			(at 106.68 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "296-TPS22919DCKRCT-ND"
 			(at 106.68 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -18589,6 +18926,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 177.8 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b5a17074-103a-4b4c-8e2f-0deb00fc8e9f")
 		)
@@ -18682,6 +19030,17 @@
 			)
 		)
 		(property "LCSC" "C55584110"
+			(at 209.55 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P10KLCT-ND"
 			(at 209.55 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -18830,6 +19189,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "732-11991-1-ND"
+			(at 162.56 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ed68cda3-c70c-4043-b8cb-0e0bc387d54b")
 		)
@@ -18847,8 +19217,7 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_Power:GND")
-		(at 238.76 54.61 0)
-		(mirror y)
+		(at 257.81 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18858,7 +19227,7 @@
 		(dnp no)
 		(uuid "888fea4d-b1c1-492c-b2ea-674fccc66915")
 		(property "Reference" "#PWR0113"
-			(at 238.76 60.96 0)
+			(at 257.81 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18869,7 +19238,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 238.76 57.15 90)
+			(at 257.81 41.91 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18881,7 +19250,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 54.61 0)
+			(at 257.81 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18891,7 +19260,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 54.61 0)
+			(at 257.81 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18901,7 +19270,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 238.76 54.61 0)
+			(at 257.81 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18988,6 +19357,17 @@
 			)
 		)
 		(property "LCSC" "C55585290"
+			(at 265.43 153.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P100LCT-ND"
 			(at 265.43 153.67 90)
 			(hide yes)
 			(show_name no)
@@ -19161,6 +19541,17 @@
 			)
 		)
 		(property "LCSC" "C55585290"
+			(at 238.76 153.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P100LCT-ND"
 			(at 238.76 153.67 90)
 			(hide yes)
 			(show_name no)
@@ -19387,6 +19778,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "587-6016-1-ND"
+			(at 96.52 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "15980cce-abeb-49c3-993e-db6052ac27a1")
 		)
@@ -19477,6 +19879,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P5.1KLCT-ND"
+			(at 55.88 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "70aecefe-cd52-4c25-8225-374a5ce76246")
 		)
@@ -19494,7 +19907,8 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_Power:GND")
-		(at 227.33 57.15 0)
+		(at 260.35 59.69 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19504,7 +19918,7 @@
 		(dnp no)
 		(uuid "9251937c-38f4-45b6-9d39-f2f5d18bc653")
 		(property "Reference" "#PWR0114"
-			(at 227.33 63.5 0)
+			(at 260.35 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19515,7 +19929,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 227.33 60.706 0)
+			(at 260.35 63.246 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19526,7 +19940,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 227.33 57.15 0)
+			(at 260.35 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19536,7 +19950,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 57.15 0)
+			(at 260.35 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19546,7 +19960,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 227.33 57.15 0)
+			(at 260.35 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19656,6 +20070,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P100KLCT-ND"
+			(at 176.53 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4a9d960e-489c-4c43-8bb6-2da6c9c09791")
 		)
@@ -19748,6 +20173,17 @@
 			)
 		)
 		(property "LCSC" "C55585271"
+			(at 63.5 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P1.5KLCT-ND"
 			(at 63.5 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -19971,6 +20407,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "732-11993-1-ND"
+			(at 195.58 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "500baf1e-00f2-4cf4-a848-a83fa599cf91")
 		)
@@ -20108,6 +20555,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "732-11993-1-ND"
+			(at 171.45 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6a43a17f-0b03-4977-9523-d6ae5194d77d")
 		)
@@ -20200,6 +20658,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P1.5KLCT-ND"
+			(at 195.58 148.59 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "428befd7-df9e-411c-844e-06358ca02abf")
 		)
@@ -20217,8 +20686,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 259.08 48.26 90)
-		(mirror x)
+		(at 242.57 58.42 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20228,7 +20696,7 @@
 		(dnp no)
 		(uuid "a36789d6-9dcd-4725-9ead-d7ab0f35d7ed")
 		(property "Reference" "R86"
-			(at 256.794 47.244 90)
+			(at 240.792 56.642 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20239,7 +20707,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 261.366 47.244 90)
+			(at 243.84 60.452 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20250,7 +20718,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 259.08 48.26 0)
+			(at 242.57 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20261,7 +20729,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 259.08 48.26 0)
+			(at 242.57 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20272,7 +20740,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 259.08 48.26 0)
+			(at 242.57 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20283,7 +20751,7 @@
 			)
 		)
 		(property "Value 2M" ""
-			(at 259.08 48.26 0)
+			(at 242.57 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20294,7 +20762,18 @@
 			)
 		)
 		(property "LCSC" "C54920633"
-			(at 259.08 48.26 90)
+			(at 242.57 58.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P1.00KLCT-ND"
+			(at 242.57 58.42 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20382,6 +20861,17 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 74.93 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
 			(at 74.93 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -20490,7 +20980,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "aa48814d-bfa5-460d-8a0b-592f1a1efdf8")
 		(property "Reference" "MH2"
@@ -20550,6 +21040,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 153.67 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" ""
 			(at 153.67 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -20650,6 +21151,17 @@
 			)
 		)
 		(property "LCSC" "C37708"
+			(at 193.04 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "296-13494-1-ND"
 			(at 193.04 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -20863,6 +21375,17 @@
 			)
 		)
 		(property "LCSC" "C54920644"
+			(at 162.56 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P200LCT-ND"
 			(at 162.56 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -21117,6 +21640,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P5.1KLCT-ND"
+			(at 53.34 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ffc804a5-1357-42e7-856e-ffadf86f5326")
 		)
@@ -21140,7 +21674,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b9b96005-6b27-47c3-a925-7fe31e143720")
 		(property "Reference" "MH1"
@@ -21200,6 +21734,17 @@
 			)
 		)
 		(property "Value 2M" ""
+			(at 148.59 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" ""
 			(at 148.59 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -21360,6 +21905,17 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 49.53 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
 			(at 49.53 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -21573,6 +22129,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P200LCT-ND"
+			(at 146.05 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d67ba57a-4048-49a9-95cc-00bdb14d8dc3")
 		)
@@ -21675,6 +22242,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "P10KLCT-ND"
+			(at 92.71 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e90bd28c-6101-4135-8786-6c53a86ef056")
 		)
@@ -21767,6 +22345,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "296-17014-1-ND"
+			(at 193.04 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "6f697eef-6005-4109-8e1d-27a4ff1e1962")
 		)
@@ -21808,7 +22397,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "d675e148-d0d1-4d06-9ffc-0ffa9d9fe961")
 		(property "Reference" "MH4"
@@ -21878,6 +22467,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" ""
+			(at 163.83 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "80f17e1d-8972-4f07-ba90-f6be7cfe253e")
 		)
@@ -21892,8 +22492,7 @@
 	)
 	(symbol
 		(lib_id "OLIMEX_RCL:C")
-		(at 227.33 54.61 0)
-		(mirror y)
+		(at 260.35 57.15 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21903,7 +22502,7 @@
 		(dnp no)
 		(uuid "db38ebeb-0933-430f-818e-66260a33b0b7")
 		(property "Reference" "C63"
-			(at 226.06 52.578 0)
+			(at 261.62 55.118 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21914,7 +22513,7 @@
 			)
 		)
 		(property "Value" "4u7"
-			(at 226.06 56.642 0)
+			(at 261.62 59.182 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21925,7 +22524,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21936,7 +22535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21946,7 +22545,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21956,7 +22555,7 @@
 			)
 		)
 		(property "Fieldname 1" "Value 1"
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21967,7 +22566,7 @@
 			)
 		)
 		(property "Fieldname2" "Value2"
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21978,7 +22577,7 @@
 			)
 		)
 		(property "Fieldname3" "Value3"
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21989,7 +22588,7 @@
 			)
 		)
 		(property "Value 2M" ""
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22000,7 +22599,18 @@
 			)
 		)
 		(property "LCSC" "C368809"
-			(at 227.33 54.61 0)
+			(at 260.35 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "311-1734-1-ND"
+			(at 260.35 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22104,6 +22714,17 @@
 			)
 		)
 		(property "LCSC" "C55584110"
+			(at 173.99 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P10KLCT-ND"
 			(at 173.99 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -22434,6 +23055,17 @@
 			)
 		)
 		(property "LCSC" "C3016059"
+			(at 120.65 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P14.3KLCT-ND"
 			(at 120.65 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -22885,6 +23517,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "732-11992-1-ND"
+			(at 207.01 129.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "81495dd6-9146-463c-af6d-b90286842d59")
 		)
@@ -23001,6 +23644,17 @@
 			)
 		)
 		(property "LCSC" "C54920644"
+			(at 171.45 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P200LCT-ND"
 			(at 171.45 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -23177,9 +23831,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_02x04_Counter_Clockwise")
-		(at 245.11 50.8 0)
-		(mirror x)
+		(lib_id "Connector_Generic:Conn_02x04_Odd_Even")
+		(at 251.46 44.45 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23189,7 +23842,7 @@
 		(dnp no)
 		(uuid "f208d3f3-ec88-4229-a195-592168140d8c")
 		(property "Reference" "J1"
-			(at 246.38 42.672 0)
+			(at 243.332 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23199,7 +23852,7 @@
 			)
 		)
 		(property "Value" "Conn_02x04_Counter_Clockwise"
-			(at 246.38 57.15 0)
+			(at 257.81 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23210,7 +23863,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Horizontal"
-			(at 245.11 50.8 0)
+			(at 251.46 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23221,7 +23874,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 245.11 50.8 0)
+			(at 251.46 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23232,7 +23885,7 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x04, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 245.11 50.8 0)
+			(at 251.46 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23243,13 +23896,24 @@
 			)
 		)
 		(property "Value 2M" ""
-			(at 245.11 50.8 0)
+			(at 251.46 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiPartNumber" "S5557-ND"
+			(at 251.46 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
 				)
 			)
 		)
@@ -23363,6 +24027,17 @@
 			)
 		)
 		(property "LCSC" "C55584114"
+			(at 113.03 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P100KLCT-ND"
 			(at 113.03 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -23630,6 +24305,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "2073-USB4216-03-ACT-ND"
+			(at 30.48 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "A4"
 			(uuid "e6c63326-3fb8-4289-968f-300c9fdacbc0")
 		)
@@ -23803,6 +24489,17 @@
 				)
 			)
 		)
+		(property "DigiPartNumber" "1276-CL05B104KP5VPNCCT-ND"
+			(at 96.52 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "23aad4fc-d8b9-479c-b066-a969e7beb29d")
 		)
@@ -23820,7 +24517,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 259.08 50.8 90)
+		(at 242.57 35.56 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -23831,7 +24528,7 @@
 		(dnp no)
 		(uuid "f92269e1-017f-409a-b785-3e438ce8da9c")
 		(property "Reference" "R76"
-			(at 256.794 49.784 90)
+			(at 241.046 34.036 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23842,7 +24539,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 261.366 49.784 90)
+			(at 243.84 37.592 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23853,7 +24550,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 259.08 50.8 0)
+			(at 242.57 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23864,7 +24561,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 259.08 50.8 0)
+			(at 242.57 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23875,7 +24572,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 259.08 50.8 0)
+			(at 242.57 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23886,7 +24583,7 @@
 			)
 		)
 		(property "Value 2M" ""
-			(at 259.08 50.8 0)
+			(at 242.57 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23897,7 +24594,18 @@
 			)
 		)
 		(property "LCSC" "C54920633"
-			(at 259.08 50.8 90)
+			(at 242.57 35.56 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "DigiPartNumber" "P1.00KLCT-ND"
+			(at 242.57 35.56 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
